@@ -25,5 +25,7 @@
  "Leen Premium": "صوت ممتاز من كلام مسجَّل حقيقي: مجموعة Leen Arabic Dataset من مشروع BayanTTS لـ PlanetBlindTech، عشرة آلاف جملة.",
  "Zayd Premium": "صوت ممتاز من كلام مسجَّل حقيقي: تسجيلات زيد التي شاركتها PlanetBlindTech مع فصيح، قرابة 12.5 ساعة.",
  "Jana": "صوت نسائي شاب، مدرَّب على نحو 11.7 ساعة من مجموعة MSA Duplex Assistant Turns من oddadmix (Apache-2.0)، شُكِّلت آليًّا وأُبقي منها فقط ما اتفق عليه برق وراوي.",
- "Jana Premium": "صوت ممتاز من الكلام المسجَّل نفسه لجنى: نحو 11.7 ساعة من مجموعة MSA Duplex Assistant Turns من oddadmix (Apache-2.0)."
+ "Jana Premium": "صوت ممتاز من الكلام المسجَّل نفسه لجنى: نحو 11.7 ساعة من مجموعة MSA Duplex Assistant Turns من oddadmix (Apache-2.0).",
+ "Samar": "صوت نسائي، مدرَّب على نحو 7.7 ساعات من نص فصيح المرقّم للتسجيل، ولّدها عبد المجيد البقمي بصوت دُرّب على نموذج Drama3 من Fish Audio.",
+ "Samar Premium": "صوت ممتاز من الكلام المسجَّل نفسه لسمر: نحو 7.7 ساعات من نص فصيح المرقّم للتسجيل، ولّدها عبد المجيد البقمي بصوت دُرّب على نموذج Drama3 من Fish Audio."
 }
