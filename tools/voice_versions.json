@@ -195,6 +195,42 @@
   "sha256": "8c88e7df4df4f1a1886b9f391dec01e5d7edd8041c0cf495a2126dd4fe0ebdc2",
   "version": "2.0"
  },
+ "Jana": {
+  "entry": {
+   "dataMd5": "LEtoV/PkabfvXuYCKln2Xw==",
+   "dataUrl": "https://github.com/riadassoum/Fasih/releases/download/voices/Fasih-voice-Jana.zip",
+   "description": "A young female voice, trained on about 11.7 hours of oddadmix's MSA Duplex Assistant Turns (Apache-2.0), diacritized automatically and kept only where Barq and Rawi agree.",
+   "description_ar": "\u0635\u0648\u062a \u0646\u0633\u0627\u0626\u064a \u0634\u0627\u0628\u060c \u0645\u062f\u0631\u064e\u0651\u0628 \u0639\u0644\u0649 \u0646\u062d\u0648 11.7 \u0633\u0627\u0639\u0629 \u0645\u0646 \u0645\u062c\u0645\u0648\u0639\u0629 MSA Duplex Assistant Turns \u0645\u0646 oddadmix (Apache-2.0)\u060c \u0634\u064f\u0643\u0650\u0651\u0644\u062a \u0622\u0644\u064a\u064b\u0651\u0627 \u0648\u0623\u064f\u0628\u0642\u064a \u0645\u0646\u0647\u0627 \u0641\u0642\u0637 \u0645\u0627 \u0627\u062a\u0641\u0642 \u0639\u0644\u064a\u0647 \u0628\u0631\u0642 \u0648\u0631\u0627\u0648\u064a.",
+   "gender": "female",
+   "id": "jana",
+   "name": "Jana",
+   "name_ar": "\u062c\u0646\u0649",
+   "quality": "compact",
+   "sampleUrl": "https://github.com/riadassoum/Fasih/releases/download/voices/Fasih-sample-Jana.wav",
+   "size": 17164021,
+   "version": "1.0"
+  },
+  "sha256": "e3b3dcbffa2738d43d97d1e53015af81a41ea150df44dec5c79b71fe63d4dca0",
+  "version": "1.0"
+ },
+ "Jana Premium": {
+  "entry": {
+   "dataMd5": "TnYfz6Cpt3yOLSYgCTnr2A==",
+   "dataUrl": "https://github.com/riadassoum/Fasih/releases/download/voices/Fasih-voice-Jana-Premium.zip",
+   "description": "A premium voice from Jana's own recorded speech: about 11.7 hours of oddadmix's MSA Duplex Assistant Turns (Apache-2.0).",
+   "description_ar": "\u0635\u0648\u062a \u0645\u0645\u062a\u0627\u0632 \u0645\u0646 \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0645\u0633\u062c\u064e\u0651\u0644 \u0646\u0641\u0633\u0647 \u0644\u062c\u0646\u0649: \u0646\u062d\u0648 11.7 \u0633\u0627\u0639\u0629 \u0645\u0646 \u0645\u062c\u0645\u0648\u0639\u0629 MSA Duplex Assistant Turns \u0645\u0646 oddadmix (Apache-2.0).",
+   "gender": "female",
+   "id": "jana-premium",
+   "name": "Jana Premium",
+   "name_ar": "\u062c\u0646\u0649 \u0627\u0644\u0645\u0645\u062a\u0627\u0632",
+   "quality": "premium",
+   "sampleUrl": "https://github.com/riadassoum/Fasih/releases/download/voices/Fasih-sample-Jana-Premium.wav",
+   "size": 188120345,
+   "version": "1.0"
+  },
+  "sha256": "b0591f72b4042534b2b3e3b22dde773a7c266461532aff1b60ecf64cc48d03fe",
+  "version": "1.0"
+ },
  "Karim": {
   "entry": {
    "dataMd5": "A/rdccSsSAJ9mW4bGyARtw==",
