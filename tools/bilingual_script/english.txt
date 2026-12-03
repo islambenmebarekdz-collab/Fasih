@@ -1,0 +1,483 @@
+The quick brown fox jumps over the lazy dog.
+Please open the settings menu and choose accessibility.
+Press the Windows key to bring up the start menu.
+My computer restarted itself in the middle of the night.
+Could you read that paragraph again, a little more slowly?
+The screen reader announces every heading on the page.
+I usually listen to the news while I make breakfast.
+She has been teaching English for nearly twenty years.
+The library closes at six on weekdays and at four on Saturdays.
+We missed the last train and had to take a taxi home.
+It rained all morning, but the afternoon was bright and warm.
+Have you finished the report, or do you need another day?
+The children were laughing in the garden behind the house.
+He forgot his umbrella, so he arrived soaking wet.
+There's a small bakery on the corner that sells fresh bread.
+I'd like a cup of tea with a splash of milk, please.
+The meeting has been moved from Tuesday to Thursday.
+Turn left at the roundabout and then take the second exit.
+This software update fixes several bugs and improves performance.
+Make sure you save your work before you close the window.
+The battery is almost empty, so plug in the charger.
+Why don't we go for a walk along the river after lunch?
+Nobody knew exactly where the old map had come from.
+The museum was crowded with tourists from all over the world.
+Her voice was calm, clear and surprisingly gentle.
+They built the bridge in less than eighteen months.
+A cold wind was blowing in from the sea.
+I can't remember where I put my keys.
+The doctor told him to rest and drink plenty of water.
+We're planning a trip to Scotland in the summer holidays.
+The film was much better than I had expected.
+Every morning, the postman whistles the same cheerful tune.
+Is this seat taken, or may I sit here?
+The price of petrol has gone up again this month.
+He spoke so quietly that I could barely hear him.
+Please spell your surname for me, letter by letter.
+Thousands of birds gathered on the edge of the lake.
+My neighbour's dog barks whenever someone walks past.
+The exam results will be published next Friday.
+Honestly, I think the first version was clearer.
+The kettle has just boiled, would you like some coffee?
+She played the violin beautifully at the concert.
+Mind the gap between the train and the platform.
+We'll need at least three volunteers for the event.
+The new teacher introduced herself to the class.
+Do you prefer reading paper books or listening to audiobooks?
+I'm afraid the shop is closed for the bank holiday.
+The garden looks lovely now that the roses are in bloom.
+He apologised for being late and sat down quietly.
+Our flight was delayed by nearly three hours.
+Please turn the volume down, it's far too loud.
+This keyboard shortcut copies the selected text.
+Use the arrow keys to move between the items in the list.
+The link opens in a new tab.
+That button doesn't have a label, so the screen reader just says button.
+Images without alternative text are a real problem for blind users.
+Good accessibility helps everyone, not only disabled people.
+I learned Braille when I was six years old.
+The synthesiser reads Arabic and English without stopping.
+The speech rate is a bit too fast for beginners.
+Lower the pitch slightly and try again.
+Which voice do you like best, the deep one or the bright one?
+The download will finish in about two minutes.
+Your password must contain at least eight characters.
+We sent a verification code to your phone.
+The file couldn't be found, please check the name.
+Are you sure you want to delete this folder?
+Your changes have been saved successfully.
+There is no internet connection at the moment.
+Restart the router and wait for the lights to settle.
+Back up your files regularly, just in case.
+The weather forecast says there may be thunder tonight.
+I'd rather stay in and read than go to the party.
+He's been learning Arabic for two years and speaks it quite well.
+The waiter brought us the bill without being asked.
+What time does the next bus to the city centre leave?
+The castle on the hill dates back to the twelfth century.
+Our grandparents grew up without television or telephones.
+A good night's sleep makes a huge difference.
+She whispered the answer so that no one else could hear.
+The judge listened carefully to both sides of the argument.
+They painted the kitchen a pale shade of yellow.
+My brother is an engineer, and my sister is a nurse.
+The orchestra played until well after midnight.
+I've never seen so many stars in the sky.
+Could you pass the salt, please?
+The car wouldn't start, so we called a mechanic.
+It's important to drink enough water when it's hot.
+The book was translated into more than forty languages.
+He threw the ball over the fence by mistake.
+The puppy chewed one of my favourite shoes.
+We usually have lunch at about one o'clock.
+The road was closed because of the flooding.
+I'll pick you up from the station at half past seven.
+Her brother joined the navy when he was eighteen.
+The village is famous for its cheese and its cider.
+Please switch off your mobile phones during the performance.
+The lecture was interesting, but far too long.
+The leaves turn red and gold in the autumn.
+I need to buy eggs, butter, flour and sugar.
+Somebody left the front door wide open.
+The pilot announced that we would land in twenty minutes.
+Learning a language takes patience and a lot of practice.
+Thank you so much for your help, I really appreciate it.
+That's a brilliant idea, let's try it.
+Oh no, I think I've lost my wallet.
+Wow, what a view!
+Really? I had no idea.
+Well, it depends on what you mean by easy.
+Of course you can borrow my pen.
+Excuse me, is there a chemist near here?
+Sorry to bother you, but could you help me with this form?
+I'm looking forward to seeing you next week.
+See you tomorrow, and drive safely.
+Happy birthday! I hope you have a wonderful day.
+Congratulations on your new job.
+Take a deep breath and count to ten.
+Whose jacket is this on the chair?
+Which of these two options would you choose?
+How long have you lived in this city?
+Where exactly did you hear that?
+When will the results be ready?
+Who's going to tell him the news?
+Why is the sky blue during the day and red at sunset?
+What would you do if you won the lottery?
+How much does a return ticket to Manchester cost?
+Shall we order a pizza tonight?
+Wouldn't it be easier to send them an email?
+Isn't it strange how quickly time goes by?
+The measure of a good voice is how long you can listen to it without getting tired.
+Usually, the treasure was hidden beneath the floor of the old cottage.
+Television changed the way families spent their evenings.
+The vision of the project was ambitious but realistic.
+Her decision surprised everyone in the room.
+The garage door makes a strange noise when it opens.
+Casual clothes are fine for Friday's meeting.
+He gave a precise explanation of the whole procedure.
+The joy on her face was obvious.
+The boy enjoyed the toys he received for his birthday.
+Avoid noisy places when you need to concentrate.
+The oil in the engine needs changing.
+How about going out for a meal on Saturday?
+The crowd shouted loudly when the band appeared.
+Our house is about a mile south of the town.
+The owl hooted somewhere in the dark wood.
+I thought the theatre tickets were three pounds each, not thirty.
+Both of them think that the theory is worth testing.
+The athletes ran through the thick mist at dawn.
+My mother and father rather enjoyed the weather there.
+This, that, these and those are demonstratives.
+Breathe in, then breathe out slowly through your mouth.
+The thing is, nothing ever happens on Thursdays.
+They gathered together in the northern part of the hall.
+The judge urged the jury to ignore the gossip.
+George's huge orange jacket was hanging on the edge of the door.
+Children chose cheap chocolate from the kitchen cupboard.
+Which watch did Charlie choose in the end?
+She should show the shop assistant her receipt.
+The ship was washed onto the shore during the storm.
+Fresh fish is usually sold early in the morning.
+The singer sang a long song about spring.
+Thinking about the ring, he kept looking at the ceiling.
+The young king was angry and hungry after the long journey.
+The yellow yacht sailed towards the harbour.
+Yesterday you said you'd help with the yard.
+Why were we waiting at the wrong window?
+Will you wear the white wool sweater tonight?
+The whale swam away from the waves.
+Red roses really do grow well in rich soil.
+Ruth wrote a really interesting report about railways.
+Lovely little lambs leapt along the lane.
+Please leave the letter on the table in the hall.
+The hen hid her head under her wing.
+How happy he was to have his health back.
+A horse and a hare were having a race on the hill.
+Vivid violet flowers covered the valley in May.
+Very few visitors ever visit the village in the winter.
+Five favourite films were shown at the festival.
+Fifty friendly farmers offered fresh fruit.
+Peter picked a pair of purple pears.
+Put the paper in the printer and press print.
+Bob brought a big bag of bread back from the bakery.
+The baby was born on a bright blue morning.
+Ten tired tourists took the train to town.
+Ted told Tom that it was too late to try.
+Daniel's dad drove down to the dock at dawn.
+Did David decide to do the dishes?
+Kate kept the keys in her coat pocket.
+The cat caught a cold and couldn't come out.
+Greg's grandmother grows green grapes in the garden.
+A good guide gave us a great tour of the gallery.
+Simon sent seven short stories to the same magazine.
+The sun set slowly over the silent sea.
+Zoe's zebra was the size of a small horse.
+The zoo is closed on Mondays and Tuesdays.
+Easy peasy, lemon squeezy, as the children say.
+Mike's music was much too modern for my mum.
+Many men and women marched through the main square.
+Nine new nurses started work on Monday night.
+Nobody noticed the note on the notice board.
+She's seen the sheep in the field near the beach.
+Please keep the green tea in the freezer.
+The big pig was sitting in the middle of the ditch.
+This is the fifth time I've visited the city.
+Get the bread and the eggs from the shelf.
+Ten red pens and seven heavy bells.
+The black cat sat on Pat's lap.
+That man has a bad habit of slamming doors.
+Father parked the car in the dark yard.
+Calm down, the alarm is only a test.
+Hot dogs are not on the lunch menu.
+John often wanted to stop and watch the clock.
+Four tall horses walked across the lawn.
+The sport was taught in the autumn term.
+Could you look at this book I took from Mum's room?
+The cook put the sugar in a wooden bowl.
+Blue shoes and a new suit for the school photo.
+Who knew that the moon looked so huge from June's room?
+Love comes in many shapes and colours.
+The young couple won the money just before Sunday.
+Her first word was bird, and her third was purple.
+The nurse turned the burner off at the worst moment.
+A day away by the bay was just what they needed.
+Make the cake and bake it for eight minutes.
+My nice white kite flew high in the bright sky.
+I'd like to try that slice of pie.
+Go home and phone Joe before it snows.
+The old road goes slowly over the stone bridge.
+The cow walked out of the house towards the town.
+Now, how about a loud round of applause?
+Boys enjoy noisy toys.
+The coin fell between the floorboards.
+Here, near the pier, the beer is dear.
+Where is the chair I asked you to repair?
+Are you sure the tour is due to start at four?
+The idea was a clear one from the beginning.
+In the beginning, the project was only a small experiment.
+After several months of testing, the results were encouraging.
+The voices now sound clearer and more natural than ever before.
+Many listeners said the new version was easier to follow.
+Unfortunately, the first recordings contained a lot of background noise.
+We moved the microphone and closed the windows.
+Every sentence was recorded three times and the best take was kept.
+The engineer checked each file for clicks and distortion.
+Reading aloud for hours is harder than most people think.
+Take a short break every twenty minutes to rest your voice.
+Keep a bottle of water nearby and drink small sips.
+Try to keep the same distance from the microphone.
+Speak naturally, as if you were talking to a friend.
+Don't rush, and don't worry if you make a mistake.
+Simply pause, take a breath, and read the sentence again.
+The goal is a voice that sounds relaxed and confident.
+Artificial intelligence is changing the way we work.
+Some people are excited about it, and others are worried.
+Machines can now translate entire books in seconds.
+Still, a human translator understands humour and tone.
+The company announced record profits for the third quarter.
+Shares rose sharply after the announcement.
+The government promised to build more affordable homes.
+Critics argued that the plan was too expensive.
+The prime minister will visit Paris next month.
+Talks between the two countries are expected to continue.
+Heavy snow caused delays on roads and railways.
+Schools in the north were closed for two days.
+Scientists have discovered a new species of frog.
+The animal was found deep in the rainforest.
+Researchers believe there may be many more to find.
+The football match ended in a draw.
+The home team scored in the final minute.
+Fans celebrated in the streets until late at night.
+The tennis final lasted more than four hours.
+She won the championship for the second year running.
+The exhibition features paintings from the seventeenth century.
+Tickets are available online or at the door.
+The festival attracts thousands of visitors every summer.
+Local musicians perform on three different stages.
+The recipe needs two cups of rice and a pinch of salt.
+Fry the onions gently until they turn golden.
+Add the tomatoes and let the sauce simmer for twenty minutes.
+Season with pepper, lemon juice and fresh parsley.
+Serve hot with bread and a green salad.
+Our family usually eats together on Friday evenings.
+My grandmother tells the best stories about her childhood.
+She remembers when the village had only one telephone.
+Everyone would gather in the square to hear the radio.
+Life was simpler then, but much harder in many ways.
+Kindness costs nothing but means everything.
+Practice makes perfect, as my teacher always said.
+Don't put off until tomorrow what you can do today.
+Actions speak louder than words.
+The early bird catches the worm.
+Every cloud has a silver lining.
+Knowledge is power, but sharing it is wisdom.
+A journey of a thousand miles begins with a single step.
+Patience is bitter, but its fruit is sweet.
+Where there's a will, there's a way.
+The first step is always the hardest.
+Never judge a book by its cover.
+Better late than never, but never late is better.
+Two heads are better than one.
+Honesty is the best policy.
+Laughter really is the best medicine.
+One, two, three, four, five, six, seven, eight, nine, ten.
+Eleven, twelve, thirteen, fourteen, fifteen, sixteen.
+Twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, a hundred.
+A thousand, a million, a billion.
+Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.
+January, February, March, April, May and June.
+July, August, September, October, November and December.
+Spring, summer, autumn and winter.
+North, south, east and west.
+Red, orange, yellow, green, blue and violet.
+The first, the second, the third and the last.
+It's a quarter past nine in the morning.
+The train leaves at ten to six.
+The shop opens at half past eight.
+We arrived at midnight and left at noon.
+My birthday is on the twenty-first of March.
+The Second World War ended in nineteen forty-five.
+The year two thousand felt like the start of something new.
+The temperature dropped to minus five degrees.
+It's about three hundred kilometres from here to the coast.
+The parcel weighs just under two kilograms.
+The room is four metres long and three metres wide.
+Only ten per cent of the tickets are left.
+Please call me on extension two four seven.
+The code is zero, zero, seven.
+The answer to question six is B.
+A, B, C, D, E, F, G.
+H, I, J, K, L, M, N, O, P.
+Q, R, S, T, U, V, W, X, Y and Z.
+NVDA stands for NonVisual Desktop Access.
+The BBC and the NHS are well known British institutions.
+The USB stick holds sixty-four gigabytes.
+The CEO will speak at the conference in May.
+Send it as a PDF, not as a JPEG.
+The UN was founded in nineteen forty-five.
+He works for the EU in Brussels.
+Our office is on the first floor, next to the lift.
+The flat has two bedrooms and a small balcony.
+I'll queue for the tickets while you park the car.
+The lorry blocked the road for nearly an hour.
+We bought biscuits, crisps and a pint of milk.
+The football pitch was muddy after the rain.
+She studied maths at university.
+He's on holiday in Cornwall until the end of the month.
+Could I have the bill, please?
+Cheers, mate, see you later.
+Brilliant, that's exactly what I needed.
+I reckon it'll rain later on.
+Fancy a cuppa?
+Not bad at all, thanks for asking.
+The conversation drifted from politics to football and back again.
+I usually measure the flour before I start mixing anything.
+Pleasure and leisure are rarely found in the same diary.
+The collision happened at the junction near the garage.
+He took a casual glance at the azure sky.
+The beige walls made the room look larger.
+An explosion of colour filled the evening sky.
+The invasion of privacy upset many viewers.
+Join the queue and wait for your number to be called.
+The royal family spent the holiday at the castle.
+Her loyal dog followed her everywhere.
+The poison was hidden in a small glass bottle.
+He pointed to the boiling pot on the stove.
+Enjoy your meal, and avoid the spicy sauce if you can.
+The cowboy rode slowly into the dusty town.
+Look at the cookies on the wooden shelf.
+The woman stood by the brook with her book.
+Should we put the sugar in now, or wait?
+It would be good to sit in the shade for a while.
+The bull pulled hard against the rope.
+The house now has a brown roof and a tall tower.
+Thousands of tourists flowed through the old town.
+The mouse found a crumb on the ground.
+Shout as loudly as you can.
+The thieves threw the stolen goods into the river.
+Thanks to the thick fog, the path was hard to follow.
+Breathing deeply helps when you feel anxious.
+He bathed the baby and then sang her to sleep.
+Gather the leaves and put them in the bin.
+The kingdom celebrated the wedding for three days.
+The singer was singing a long and haunting song.
+Bring the tongs and the frying pan.
+Jumping, running and climbing are good exercise.
+The general's journey through the jungle was dangerous.
+Chess is a challenging game of strategy.
+He searched the beach for shells and sharks' teeth.
+The machine washed and dried the sheets in an hour.
+She chose the cheapest option on the menu.
+A huge wave washed over the deck of the ship.
+The hiker heard a howl from behind the hill.
+How heavy is that suitcase?
+Who wrote the letter that arrived this morning?
+The ugly duckling became a beautiful swan.
+Uncle Henry hurried up the stairs.
+The cup of hot soup was just what I needed.
+Butter, honey and a slice of toast.
+Some sums were done on the board in front of us.
+The burglar was caught on camera.
+Her purse was found under the kerb.
+The early worm was eaten by the curious bird.
+Thirty thirsty workers searched for water.
+The film was certainly worth the journey.
+I prefer the third version to the first.
+The surface of the earth is mostly water.
+Lazy Sunday mornings are the best.
+The razor was in the drawer next to the mirror.
+The rose has thorns, but its scent is wonderful.
+The prize was a silver cup and a cheque.
+The breeze was cool and pleasant.
+Please close the door when you leave.
+Was the news good or bad?
+Is this yours or theirs?
+The visitors were amazed by the views.
+Seven of them have never seen the sea.
+The violin is very difficult to master.
+Over the years, the village grew into a busy town.
+The valley was full of wild flowers.
+Of all the voices, his was the most expressive.
+Living in a big city has its advantages.
+The baby giggled at the bubbles.
+The dog dug a deep hole in the garden.
+Get the bag and give it to Greg.
+A big black bug bit a big black bear.
+Keep calm and carry on.
+Can you count backwards from twenty?
+Tick the box if you agree with the terms.
+The kitten knocked the cup off the kitchen counter.
+Pack your passport, your phone and your purse.
+The parrot repeated every word it heard.
+A plane passed over the peaceful park.
+Time and tide wait for no man.
+Today the tower is a tourist attraction.
+Don't touch the paint, it's still wet.
+Dinner is ready, so wash your hands.
+The detective found the hidden diary.
+Nine nights in November were spent in the north.
+The nest was nearly invisible among the leaves.
+Many of my memories come from summer camps.
+My mum makes marvellous marmalade.
+Little lights lit up the lake at night.
+The lazy lion lay in the long grass.
+All along the line, the lamps were lit.
+Robert rarely runs, but he really ran that day.
+The rain in the morning ruined our plans.
+Wonderful weather we're having, isn't it?
+Why would anyone want to walk in the wet?
+The window was wide open all winter.
+Yesterday's yoghurt is in the yellow tub.
+Your young cousin is very funny.
+You can use the yard if you want.
+Sally sells seashells by the seashore.
+The salesman sold six cars on Saturday.
+Snow fell silently on the sleeping city.
+Zero is a strange and fascinating number.
+The buzzing of the bees made us nervous.
+Easy as it seems, it was harder than it looked.
+The first impression is often the most lasting.
+Communication is the key to any good relationship.
+Technology has made information more accessible than ever.
+Responsibility comes with experience.
+The university offers courses in more than thirty subjects.
+Unfortunately, the opportunity was missed.
+Personally, I'd recommend the shorter route.
+Immediately after the interview, she called her mother.
+The government has introduced a new environmental policy.
+Development of the application took nearly a year.
+Documentation is just as important as the code itself.
+Accessibility should be considered from the very beginning.
+The application crashes whenever I open the preferences.
+Select the paragraph and press control and B to make it bold.
+Move to the next line with the down arrow.
+The cursor is at the beginning of the document.
+Navigate through the links with the tab key.
+The table has four columns and twelve rows.
+Read the current line, then read the whole document.
+The notification disappeared before I could read it.
+Your subscription will renew automatically next month.
+Please enter a valid email address.
+The server is temporarily unavailable.
+Try again in a few minutes.
+Thank you for your patience.

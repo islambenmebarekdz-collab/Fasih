@@ -40,6 +40,7 @@ if [ ! -e src/core/us_core.cpp ]; then
   git apply "$REPO/engine/rhvoice-world-vocoder.patch"
   cp -r "$REPO/engine/world" src/core/world
   git apply "$REPO/engine/rhvoice-skip-bad-words.patch"
+  git apply "$REPO/engine/rhvoice-bilingual.patch"     # Arabic + English in one language and one voice
   cp "$HERE/src/us_core.hpp" "$HERE/src/us_engine_impl.hpp" src/include/core/
   cp "$HERE/src/us_vocoder.hpp" src/include/core/
   cp "$HERE/src/us_core.cpp" "$HERE/src/us_engine_impl.cpp" "$HERE/src/us_vocoder.cpp" src/core/

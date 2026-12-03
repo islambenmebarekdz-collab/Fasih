@@ -1280,10 +1280,14 @@ class SynthDriver(SynthDriver):
                 cur[1].append(item)
 
             latin = [secondary]
+            # a bilingual voice (language ArabicEnglish, shown as ar_EN) reads English itself, in the same breath
+            bilingual = langs.get(primary, "").upper().endswith("_EN")
 
             def emit_latin(chunk):
                 v = latin[0]
-                if not v:
+                if bilingual:
+                    emit(primary, chunk)
+                elif not v:
                     emit(primary, arabic_pipeline.latin_to_arabic(chunk))
                 elif self.__voice_languages.get(v, "").lower().startswith("fr"):
                     emit(v, _fr(chunk))

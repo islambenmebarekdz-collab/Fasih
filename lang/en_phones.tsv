@@ -1,0 +1,44 @@
+# English phones of the bilingual language, written as the English dictionary writes them (here CMU / RHVoice
+# English). Replace this table and the files in en/ to use another English (your British set, say): one line per
+# phone, then the features shared with the Arabic phones, so the models can learn what both languages have in common.
+# phone	vc	vlng	vheight	vfront	vrnd	cplace	ctype	cvox
+aa	+	l	l	b	-	-	-	-
+ae	+	s	l	f	-	-	-	-
+ah	+	s	m	c	-	-	-	-
+ao	+	l	m	b	+	-	-	-
+aw	+	d	l	c	-	-	-	-
+ax	+	s	m	c	-	-	-	-
+ay	+	d	l	c	-	-	-	-
+eh	+	s	m	f	-	-	-	-
+er	+	l	m	c	-	-	-	-
+ey	+	d	m	f	-	-	-	-
+ih	+	s	h	f	-	-	-	-
+iy	+	l	h	f	-	-	-	-
+ow	+	d	m	b	+	-	-	-
+oy	+	d	m	b	+	-	-	-
+uh	+	s	h	b	+	-	-	-
+uw	+	l	h	b	+	-	-	-
+b	-	-	-	-	-	lab	s	+
+ch	-	-	-	-	-	pal	a	-
+d	-	-	-	-	-	alv	s	+
+dh	-	-	-	-	-	den	f	+
+f	-	-	-	-	-	lab	f	-
+g	-	-	-	-	-	vel	s	+
+hh	-	-	-	-	-	glo	f	-
+jh	-	-	-	-	-	pal	a	+
+k	-	-	-	-	-	vel	s	-
+l	-	-	-	-	-	alv	l	+
+m	-	-	-	-	-	lab	n	+
+n	-	-	-	-	-	alv	n	+
+ng	-	-	-	-	-	vel	n	+
+p	-	-	-	-	-	lab	s	-
+r	-	-	-	-	-	alv	r	+
+s	-	-	-	-	-	alv	f	-
+sh	-	-	-	-	-	pal	f	-
+t	-	-	-	-	-	alv	s	-
+th	-	-	-	-	-	den	f	-
+v	-	-	-	-	-	lab	f	+
+w	-	-	-	-	-	lab	g	+
+y	-	-	-	-	-	pal	g	+
+z	-	-	-	-	-	alv	f	+
+zh	-	-	-	-	-	pal	f	+
