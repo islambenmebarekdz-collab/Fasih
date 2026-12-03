@@ -699,6 +699,26 @@ def _sentences(text, shortest=25):
     return [x for x in res if x]
 
 
+# 2.0.1: the engine drops a whole sentence, and often what follows it, when the sentence starts with
+# a punctuation run standing on its own (": كان", "... السلام", or "». يا" after NVDA cut the text at
+# a sentence end). Such a run is removed at the start of a message and attached to the word before
+# it elsewhere, so its pause is kept and every word is spoken.
+_LONE_PUNCT = "[.!?:;\u2026\u061f\u061b\u06d4,\u060c\"'\u00ab\u00bb\u201c\u201d\u2018\u2019()\\[\\]{}\\-\u2013\u2014*/\\\\|~]"
+_LEAD_PUNCT = re.compile(r"^(\s*%s+)+(?=\s|$)" % _LONE_PUNCT)
+_ALONE_PUNCT = re.compile(r"(?<=\S)\s+(%s+)(?=\s|$)" % _LONE_PUNCT)
+
+
+def _engine_tidy(text):
+    if not text:
+        return text
+    text = _LEAD_PUNCT.sub("", text)
+    while True:
+        new = _ALONE_PUNCT.sub(r"\1", text)
+        if new == text:
+            return text
+        text = new
+
+
 def _fr(text):
     try:
         from . import fr_prep
@@ -1235,6 +1255,7 @@ class SynthDriver(SynthDriver):
             def say(voice, items, final):
                 if cancel.is_set():
                     return
+                items = [_engine_tidy(x) if isinstance(x, str) else x for x in items]
                 conv = SsmlConverter(self, langs.get(voice, "ar"))
                 task = SpeakText(self.__lib, self.__tts_engine, conv.convertToXml(items), cancel, self.__player)
                 task.final = final

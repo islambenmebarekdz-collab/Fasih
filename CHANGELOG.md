@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- **No more silent sentences**: a sentence that began with punctuation was not spoken at all, often along with what came after it. This happened with text like «: "كان»، «... السلام عليكم», and when reading continuously, where a line could start with leftover punctuation such as «». يا» or «). قال», or numbers following «))].». Every word is now spoken, and the pause the punctuation stands for is kept. This affected the English voice too.
+
 ## 2.0
 
 ### Voices

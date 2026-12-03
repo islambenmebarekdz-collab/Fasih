@@ -88,6 +88,10 @@ check("speech groups cut at line breaks", ns["_sentence_groups"]("سطر قصي�
 check("split mixed", ns["_split_by_script"]("افتح ملف README الآن"), [(True, "افتح ملف "), (False, "README "), (True, "الآن")])
 check("split number before Latin", ns["_split_by_script"]("السَّاعَةُ 5 PM"), [(True, "السَّاعَةُ "), (False, "5 PM")])
 check("split number inside Arabic", ns["_split_by_script"]("عندي 45 كتابا"), [(True, "عندي 45 كتابا")])
+for _src, _want in [(': "كان أمة', ' "كان أمة'), ("... السلام عليكم", " السلام عليكم"), ("». يا", " يا"),
+                     ("). قال", " قال"), ("الرجل . . ثم ذهب", "الرجل.. ثم ذهب"), ("الرجل.\n. ثم", "الرجل.. ثم"),
+                     ("مرحبا، كيف حالك؟", "مرحبا، كيف حالك؟"), ("(أي العمل أفضل؟). قال", "(أي العمل أفضل؟). قال")]:
+    check("engine tidy " + _src.replace("\n", " "), ns["_engine_tidy"](_src), _want)
 check("split tashkeel stays Arabic", ns["_split_by_script"]("مَرْحَبًا"), [(True, "مَرْحَبًا")])
 
 # invisible characters and stray marks on alif
