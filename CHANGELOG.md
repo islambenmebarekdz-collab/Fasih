@@ -1,6 +1,21 @@
 # Changelog
 
-## 2.0.1
+## 2.1
+
+### Voices
+
+Seven new voices, each in two forms to download: compact and premium.
+
+- **Rawan (روان)**: a young professional female voice, trained on about 7.2 hours.
+- **Murad (مراد)**: a male voice, trained on about 7.2 hours.
+- **Jameel (جميل)**: a warm male voice, trained on about 5.5 hours.
+- **Jameela (جميلة)**: a clear female voice, trained on about 6.9 hours.
+- **Jana (جنى)**: a young female voice, trained on about 11.7 hours of Modern Standard Arabic.
+- **Samar (سمر)**: a female voice, trained on about 7.7 hours of Fasih's own recording script.
+- **Amani (أماني)**: a female voice, trained on about 4.3 hours, with a corpus prepared by Ali Mohamed.
+- **Jamal Premium 2.0.1**: rebuilt and clearer. Jamal reads classical Arabic, so his premium voice is best for classical and religious texts; for everyday reading, compact Jamal is clearer.
+
+### Reading
 
 - **No more silent sentences**: a sentence that began with punctuation was not spoken at all, often along with what came after it. This happened with text like «: "كان»، «... السلام عليكم», and when reading continuously, where a line could start with leftover punctuation such as «». يا» or «). قال», or numbers following «))].». Every word is now spoken, and the pause the punctuation stands for is kept. This affected the English voice too.
 
