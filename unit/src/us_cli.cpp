@@ -29,6 +29,7 @@ int main(int argc,char** argv)
   auto t0=std::chrono::steady_clock::now();
   fasih_us::voice v(argv[1]);
   auto t1=std::chrono::steady_clock::now();
+  if(const char* dp=getenv("DUMPPH")){ int ph=std::atoi(dp); const auto& U=v.units(); for(size_t i=0;i<U.size();++i) if(U[i].phone==ph) { printf("%zu %d %u %llu %llu",i,U[i].half,U[i].utt,(unsigned long long)U[i].start,(unsigned long long)U[i].end); for(int k=0;k<v.jdim();++k) printf(" %.3f %.3f",fasih_us::half_to_float(U[i].jl[k]),fasih_us::half_to_float(U[i].jr[k])); printf(" %.3f\n",U[i].logdur); } return 0; }
   std::ifstream f(argv[2]); std::string l; std::vector<std::string> labs;
   while(std::getline(f,l)){ std::istringstream is(l); std::string tok,last; while(is>>tok) last=tok; if(!last.empty()) labs.push_back(last);}
   char ut=argc>4?argv[4][0]:'s';
