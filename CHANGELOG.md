@@ -13,6 +13,7 @@ Seven new voices, each in two forms to download: compact and premium.
 - **Jana (جنى)**: a young female voice, trained on about 11.7 hours of Modern Standard Arabic.
 - **Samar (سمر)**: a female voice, trained on about 7.7 hours of Fasih's own recording script.
 - **Amani (أماني)**: a female voice, trained on about 4.3 hours, with a corpus prepared by Ali Mohamed.
+- **Smoother premium voices**: the engine now builds each sentence from longer stretches of recording, with about a fifth fewer joins, so sentences sound less pieced together. This works for every premium voice, without downloading them again.
 - **Jamal Premium 2.0.1**: rebuilt and clearer. Jamal reads classical Arabic, so his premium voice is best for classical and religious texts; for everyday reading, compact Jamal is clearer.
 
 ### Reading

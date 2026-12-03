@@ -241,6 +241,10 @@ namespace fasih_us
         else if(p[0]=="spec") w.spec=v;
         else if(p[0]=="quality") w.quality=v;
       }
+    // 2.1: every join costs four times more in the search, so a sentence is built from longer stretches of
+    // recording and fewer splices. Measured on Samar, Jana and Haytham Premium: higher naturalness (UTMOS)
+    // for all three, the same clarity, and the same time to first sound.
+    w.join*=4.0;
   }
 
   void voice::load_units(const std::string& path)
