@@ -27,6 +27,7 @@ New voices are published in the download window as they are ready, whatever the 
 - **Ordinals**: «الفصل 3» is now «الفصل الثالث», «الصفحة 12» «الصفحة الثانية عشرة» and «الحرب العالمية 2» «الحرب العالمية الثانية»; counts such as «الصفحة 12 من 340» and room or bus numbers keep the plain number.
 - **Times**: one o'clock is now «الساعة الواحدة», not «الأولى», so 01:05 م is «الساعة الواحدة وخمس دقائق مساء». A quarter or twenty to the hour counts from the next hour, so 12:45 is «الواحدة إلا ربعا», not «الثانية عشرة إلا ربعا». «الساعة» is no longer said twice in «الساعة الآن 1:00», and twenty past is «والثلث».
 - **Khaled's ا**: Khaled now says a lone alif clearly as «أَلِفٌ»; it was heard as «اللف».
+- **No more clicks during say all**: NVDA marks its place in the text as it reads, and when a mark came before Fasih had sound ready, Fasih sent it along with a millisecond of silence. In the middle of a word, that cut the voice to nothing and back, which was heard as a click. The mark now waits for the next sound, so the voice is never interrupted.
 - **No more silent sentences**: a sentence that began with punctuation was not spoken at all, often along with what came after it. This happened with text like «: "كان»، «... السلام عليكم», and when reading continuously, where a line could start with leftover punctuation such as «». يا» or «). قال», or numbers following «))].». Every word is now spoken, and the pause the punctuation stands for is kept. This affected the English voice too.
 
 ## 2.0

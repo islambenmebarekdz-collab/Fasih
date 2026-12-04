@@ -243,6 +243,7 @@ class AudioPlayer:
         self.__lead = True
         self.__held = []
         self.__prev_data = None
+        self.__pending = []           # index marks waiting for the next sound to be fed with
         self.__lock = threading.Lock()
         self.__closed = False
 
@@ -291,14 +292,26 @@ class AudioPlayer:
                     data = _post_filter.process(data)
                 except Exception:
                     pass
-            if not data and index is not None:
-                data = bytes(48)              # trimmed to nothing: keep NVDA's index callback
-            if index is None:
-                player.feed(data)
-            else:
-                player.feed(data, onDone=lambda next_index=index: synthIndexReached.notify(synth=self.__synth, index=next_index))
+            if index is not None:
+                self.__pending.append(index)
+            if not data:
+                # 2.1: nothing to play yet (the output filter is still holding it back): the mark waits for the next
+                # sound. It used to be sent with 1 ms of silence, which, in the middle of a word during say all,
+                # cut the wave to zero and back: a click.
+                return
+            self._feed(player, data)
             if self.__cancel_flag.is_set():
                 player.stop()
+
+    def _feed(self, player, data):
+        marks, self.__pending = self.__pending, []
+        if not marks:
+            player.feed(data)
+        else:
+            def done(marks=marks):
+                for m in marks:
+                    synthIndexReached.notify(synth=self.__synth, index=m)
+            player.feed(data, onDone=done)
 
     final = True
     _TH = 50            # 16-bit amplitude under which a sample counts as silence
@@ -349,19 +362,24 @@ class AudioPlayer:
         self.__prev_data = data
 
     def _flush_output(self):
-        if _post_filter is None:
-            return
         player = self.get_player()
+        if _post_filter is None:
+            if player is not None and self.__pending and not self.__cancel_flag.is_set():
+                self._feed(player, bytes(48))
+            return
         if player is None or self.__cancel_flag.is_set():
             return
         try:
             rest = _post_filter.flush()
         except Exception:
             rest = b""
+        if not rest and self.__pending:
+            rest = bytes(48)                  # the end of the utterance: silence here is harmless
         if rest:
-            player.feed(rest)
+            self._feed(player, rest)
 
     def stop(self):
+        self.__pending = []
         player = self.get_player()
         if player is not None:
             player.stop()
@@ -377,6 +395,7 @@ class AudioPlayer:
             player.idle()
 
     def on_new_message(self):
+        self.__pending = []
         self.__lead = True
         self.__held = []
         self.__prev_data = None
