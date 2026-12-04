@@ -361,5 +361,12 @@ for _t, _w in [("الفصل 3", "الفصل الثالث"), ("الصفحة 12", 
                ("الغرفة 12", "الغرفة اثنا عشر"), ("الصفحة 12 من 340", "الصفحة اثنا عشر من ثلاثمئة وأربعين")]:
     check("ordinal: " + _t, _atn.normalize(_t), _w)
 
+# 2.1: the learned pause model
+_pz = {"re": re, "os": os, "__file__": os.path.join(REPO, "addon_src", "arabic_pipeline.py"), "_MARKS_RE": re.compile("[\u064b-\u0652]")}
+exec(_ap3[_ap3.index("_BREAK_WORDS ="):_ap3.index("# ---------------------------------------------------------------- Qur'an")], _pz)
+check("pause model loads", bool(_pz["_pause_model"]()), True)
+check("pause before وقال in a long sentence", "المعدية\u060c وقال" in _pz["_phrase_breaks"]("أعلنت وزارة الصحة اليوم عن إطلاق حملة وطنية جديدة للتطعيم ضد الأمراض المعدية وقال الوزير إن الحملة ستشمل جميع المحافظات خلال الأشهر المقبلة"), True)
+check("no pause in a short sentence", _pz["_phrase_breaks"]("أحب القراءة والكتابة"), "أحب القراءة والكتابة")
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)
