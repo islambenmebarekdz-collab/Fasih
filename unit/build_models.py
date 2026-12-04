@@ -49,12 +49,33 @@ def prepare(vd, pxml):
     layout = [(t + ["", "", ""])[:3] for t in layout]
     names = [t[0] for t in layout]
     parse = make_parser([tuple(t) for t in layout])
-    rows = [l.rstrip("\n").split(" ", 1) for l in open(os.path.join(vd, "unit_labels.txt"), encoding="utf-8")]
-    assert len(rows) == U["nu"], "unit_labels.txt does not match units.bin"
-    vals = []
-    for ut, lab in rows:
-        g = parse.match(lab)
-        vals.append((ut, g.groups() if g else tuple("x" for _ in names)))
+    # memory-tight parse: per-field integer vocab codes + numeric values, no per-row strings kept
+    nf = len(names)
+    vocabs = [[] for _ in range(nf)]          # field -> [string values]
+    vindex = [{} for _ in range(nf)]          # field -> {string: code}
+    codes = np.zeros((U["nu"], nf), np.int32)
+    nums = np.full((U["nu"], nf), -1, np.int32)
+    uttype = np.zeros(U["nu"], np.int8)
+    sample_rows = []
+    with open(os.path.join(vd, "unit_labels.txt"), encoding="utf-8") as fh:
+        for k, line in enumerate(fh):
+            ut, lab = line.rstrip("\n").split(" ", 1)
+            g = parse.match(lab)
+            groups = g.groups() if g else tuple("x" for _ in names)
+            if k % 97 == 0:
+                sample_rows.append(groups)
+            ck = codes[k]; nk = nums[k]
+            for i, c in enumerate(groups):
+                vi = vindex[i]
+                cd = vi.get(c)
+                if cd is None:
+                    cd = len(vocabs[i]); vi[c] = cd; vocabs[i].append(c)
+                ck[i] = cd
+                if re.fullmatch(r"-?\d+", c):
+                    nk[i] = int(c)
+            uttype[k] = {"s": 0, "q": 1, "e": 2}.get(ut, 0)
+    assert codes.shape[0] == U["nu"], "unit_labels.txt does not match units.bin"
+    vals = None  # freed: nothing may keep the string rows
 
     # questions -------------------------------------------------------------
     phones = {}
@@ -68,7 +89,7 @@ def prepare(vd, pxml):
     for i, n in enumerate(names):
         if n in PHONE_FIELDS:
             continue
-        col = [v[1][i] for v in vals[::97]]
+        col = [g[i] for g in sample_rows]
         if all(re.fullmatch(r"-?\d+|x", c) for c in col) and any(c != "x" for c in col):
             numeric.append(i)
     qs = []   # ("S", field index, set of values) | ("N", field index) | ("H",) | ("U",)
@@ -87,23 +108,36 @@ def prepare(vd, pxml):
     qs.append(("H",)); qs.append(("U",))
     print(len(qs), "questions,", len(numeric), "numeric fields")
 
-    # feature matrix (training sample for speed; all units for the quality cost)
+    # vectorized feature matrix (training sample for speed; all units for the quality cost)
+    sluts = []
+    for q in qs:
+        if q[0] == "S":
+            voc = vocabs[q[1]]
+            lut = np.zeros(len(voc), np.float32)
+            for cd, s in enumerate(voc):
+                if s in q[2]:
+                    lut[cd] = 1.0
+            sluts.append(lut)
+        else:
+            sluts.append(None)
+
     def feats(idx):
+        idx = np.asarray(idx)
         X = np.zeros((len(idx), len(qs)), dtype=np.float32)
-        for r, k in enumerate(idx):
-            ut, g = vals[k]
-            for j, q in enumerate(qs):
-                if q[0] == "S":
-                    X[r, j] = g[q[1]] in q[2]
-                elif q[0] == "N":
-                    X[r, j] = -1 if g[q[1]] == "x" else int(g[q[1]])
-                elif q[0] == "H":
-                    X[r, j] = U["half"][k]
-                else:
-                    X[r, j] = {"s": 0, "q": 1, "e": 2}.get(ut, 0)
+        C = codes[idx]; N = nums[idx]
+        for j, q in enumerate(qs):
+            if q[0] == "S":
+                X[:, j] = sluts[j][C[:, q[1]]]
+            elif q[0] == "N":
+                X[:, j] = N[:, q[1]]
+            elif q[0] == "H":
+                X[:, j] = U["half"][idx]
+            else:
+                X[:, j] = uttype[idx]
         return X
 
-    return dict(U=U, vals=vals, qs=qs, names=names, phones=phones, feats=feats, layout=layout)
+    rows_ph = np.array(vocabs[names.index("name")], dtype=object)[codes[:, names.index("name")]]
+    return dict(U=U, vals=None, qs=qs, names=names, phones=phones, feats=feats, layout=layout, rows_ph=rows_ph)
 
 
 def main():
@@ -118,19 +152,23 @@ def main():
     lf0 = np.where(voiced, (U["lf0l"] + U["lf0r"]) / 2, 0)
     spec = U["spec"].astype(np.float64)
     tr = rng.choice(nu, size=min(nu, 400000), replace=False)
-    Xtr = feats(tr)
     models = []
     for name, y, mask, leaf in (("duration", dur[:, None], np.ones(nu, bool), 60),
                                 ("pitch", lf0[:, None], voiced, 60),
                                 ("spectrum", spec, np.ones(nu, bool), 80)):
         m = mask[tr]
+        ti = tr if m.all() else tr[m]
+        Xs = feats(ti)          # built per model and freed: 400k x questions does not fit twice
+        ys = y[ti]
         t = DecisionTreeRegressor(min_samples_leaf=leaf, max_leaf_nodes=6000, random_state=0)
-        t.fit(Xtr[m], y[tr][m])
-        pred = t.predict(Xtr[m]).reshape(m.sum(), -1)
-        res = y[tr][m] - pred
+        t.fit(Xs, ys)
+        pred = t.predict(Xs).reshape(len(ys), -1)
+        del Xs
+        res = ys - pred
         sd = res.std(0) + 1e-6
-        print("%-9s leaves %5d  residual sd %s  (target sd %s)" % (name, t.get_n_leaves(), np.round(sd[:3], 3), np.round(y[tr][m].std(0)[:3], 3)))
+        print("%-9s leaves %5d  residual sd %s  (target sd %s)" % (name, t.get_n_leaves(), np.round(sd[:3], 3), np.round(ys.std(0)[:3], 3)), flush=True)
         models.append((name, t, sd))
+    del tr
 
     # quality cost of every unit, in batches
     score = np.zeros(nu, dtype=np.float32)
@@ -144,7 +182,7 @@ def main():
         # only what is beyond normal variation counts: z above 1.5
         score[idx] = np.maximum(zd - 1.5, 0) + np.maximum(zp - 1.5, 0) + np.maximum(zs - 1.5, 0)
     # acoustic vowel check: is a vowel closer to another vowel than to its own label?
-    rows_ph = np.array([g[names.index("name")] for _, g in vals])
+    rows_ph = P["rows_ph"]
     vowels = [p for p, at in phones.items() if at.get("vc") == "+"]
     stats = {}
     for p in vowels:

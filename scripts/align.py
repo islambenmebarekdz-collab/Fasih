@@ -212,12 +212,22 @@ def main():
         st = pickle.load(open(MODELS, "rb"))
         models = st["models"]
         keep = cmd == "final"
+        # RHV_ALIGN_SLICE=k/n: process only every n-th utterance, so a killed chunk loses
+        # at most one slice. iter slices save partial accumulators; the last slice merges all.
+        si, ns = (int(x) for x in os.environ.get("RHV_ALIGN_SLICE", "0/1").split("/"))
+        ready = ready[si::ns]
+        if keep:
+            ready = [(i, u) for i, u in ready if not os.path.exists(os.path.join(W, "align", u + ".npy"))]
+            print(f"{len(ready)} utterances still to align", flush=True)
         args = [(i, u, models, pauses, keep) for i, u in ready]
+        partkey = f"align_part_iter{st['iter']}{'p' if pauses else ''}_{si}.pkl"
         accs, scores, n_ok = [], [], 0
         if keep:
             os.makedirs(os.path.join(W, "align"), exist_ok=True)
             os.makedirs(os.path.join(W, "mono"), exist_ok=True)
         for (i, u), (acc, sc, segs) in zip(ready, pool.imap(job_iter, args, chunksize=10)):
+            if keep and segs is None and os.path.exists(os.path.join(W, "align", u + ".npy")):
+                continue
             if not acc:
                 continue
             accs.append(acc); scores.append(sc); n_ok += 1
@@ -234,6 +244,16 @@ def main():
                         p, s, e = units[k]
                         f.write(f"{s * FRAME_100NS} {e * FRAME_100NS} {p}\n")
         if not keep:
+            if ns > 1:
+                pickle.dump((accs, scores), open(os.path.join(W, partkey), "wb"))
+                parts = [os.path.join(W, f"align_part_iter{st['iter']}{'p' if pauses else ''}_{k}.pkl") for k in range(ns)]
+                if not all(os.path.exists(x) for x in parts):
+                    print(f"slice {si}/{ns} done: ok={n_ok}; waiting for other slices", flush=True)
+                    return
+                accs, scores = [], []
+                for x in parts:
+                    a2, s2 = pickle.load(open(x, "rb")); accs += a2; scores += s2
+                for x in parts: os.remove(x)
             tot = merge(accs)
             st = {"models": to_models(tot), "iter": st["iter"] + 1}
             pickle.dump(st, open(MODELS, "wb"))

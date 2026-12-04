@@ -20,7 +20,7 @@ NS = 5
 D_MGC, D_BAP = int(os.environ.get("RHV_MGC_DIM", "31")), 7
 MGC_DIR = os.environ.get("RHV_MGC_DIR", "feat")
 WINDOWS = [np.array([1.0]), np.array([-0.5, 0.0, 0.5]), np.array([1.0, -2.0, 1.0])]
-VOICELESS = ({"p", "t", "k", "f", "s", "sh", "th", "hh", "ch"} if os.environ.get("RHV_LANG") == "English" else
+VOICELESS = ({"p", "t", "k", "f", "s", "sh", "th", "hh", "ch"} if os.environ.get("RHV_LANG") in ("English", "EnglishGB") else
              {"p", "t", "k", "f", "s", "sh"} if os.environ.get("RHV_LANG") == "French" else
              {"s", "S", "sh", "f", "th", "x", "H", "h", "t", "T", "k", "q", "Q", "p", "ch"})
 if os.environ.get("RHV_LANG") == "ArabicEnglish":   # bilingual: the English phones carry the prefix "e"
@@ -167,8 +167,8 @@ class Stream:
     """stats matrix S (items x K) -> node log-likelihood from summed stats."""
 
     def __init__(self, kind, S):
-        self.kind, self.S = kind, S.astype(np.float64)
-        tot = self.S.sum(0)
+        self.kind, self.S = kind, S  # kept in its own dtype (float32 on disk); widened in blocks
+        tot = self.S.sum(0, dtype=np.float64)
         if kind in ("mgc", "bap", "dur"):
             d = (S.shape[1] - 1) // 2
             self.d = d
@@ -231,24 +231,30 @@ def question_matrices(codes, vocab, names, qs):
     return mats
 
 
-def grow_tree(stream, codes, mats, qs, mdl=1.0, min_occ=10.0, log=None):
+def grow_tree(stream, codes, mats, qs, mdl=1.0, min_occ=10.0, log=None, ckpt=None):
     S = stream.S
-    n_root = stream.occ(S.sum(0)) if stream.kind != "lf0" else S[:, 0].sum()
+    n_root = float(S[:, 0].sum(dtype=np.float64)) if stream.kind != "lf0" else float(S[:, 0].sum(dtype=np.float64))
     thresh = mdl * 0.5 * stream.nparam * np.log(max(n_root, 2))
     # node: (item index array) ; tree as list of nodes: [q, yes_child, no_child] or leaf id
     nodes = [{"items": np.arange(len(S))}]
     queue = [0]
+    if ckpt and os.path.exists(ckpt):
+        nodes, queue = pickle.load(open(ckpt, "rb"))
+    done = 0
     while queue:
         ni = queue.pop()
         items = nodes[ni]["items"]
-        Si = S[items]
-        tot = Si.sum(0)
+        Si = S if len(items) == len(S) else S[items]
+        tot = Si.sum(0, dtype=np.float64)
         base = stream.ll(tot)
         best = (thresh, None, None)
         for f, (qids, M, col) in mats.items():
             c = codes[items, col]
             V = M.shape[1]
-            G = sp.csr_matrix((np.ones(len(items)), (c, np.arange(len(items)))), shape=(V, len(items))) @ Si
+            A = sp.csr_matrix((np.ones(len(items)), (c, np.arange(len(items)))), shape=(V, len(items)))
+            G = np.empty((V, Si.shape[1]))
+            for b0 in range(0, Si.shape[1], 32):
+                G[:, b0:b0 + 32] = A @ Si[:, b0:b0 + 32].astype(np.float64)
             Y = M @ G                       # Q_f x K
             N = tot[None, :] - Y
             oy = Y[:, 0] if stream.kind != "lf0" else Y[:, 0]
@@ -263,6 +269,10 @@ def grow_tree(stream, codes, mats, qs, mdl=1.0, min_occ=10.0, log=None):
             nodes[ni]["members"] = items
             nodes[ni]["stats"] = tot
             del nodes[ni]["items"]
+            done += 1
+            if ckpt and done % 25 == 0:
+                with open(ckpt + ".tmp", "wb") as fh: pickle.dump((nodes, queue), fh)
+                os.replace(ckpt + ".tmp", ckpt)
             continue
         q = qs[best[1]]
         vals = set(q["values"])
@@ -274,8 +284,14 @@ def grow_tree(stream, codes, mats, qs, mdl=1.0, min_occ=10.0, log=None):
         del nodes[ni]["items"]
         nodes.append({"items": yes}); nodes.append({"items": no})
         queue += [len(nodes) - 2, len(nodes) - 1]
+        done += 1
+        if ckpt and done % 25 == 0:
+            with open(ckpt + ".tmp", "wb") as fh: pickle.dump((nodes, queue), fh)
+            os.replace(ckpt + ".tmp", ckpt)
         if log and len(nodes) % 200 == 1:
             log(f"  nodes={len(nodes)} queue={len(queue)}")
+    if ckpt and os.path.exists(ckpt):
+        os.remove(ckpt)
     return nodes
 
 
@@ -365,7 +381,7 @@ def cmd_trees(mdl=1.0):
             st = Stream(kind, S)
             mo = float(os.environ.get("RHV_MIN_OCC_MGC", "10")) if kind == "mgc" else \
                 float(os.environ.get("RHV_MIN_OCC_LF0", "10")) if kind == "lf0" else 10.0
-            nodes = grow_tree(st, codes, mats, qs, mdl, min_occ=mo)
+            nodes = grow_tree(st, codes, mats, qs, mdl, min_occ=mo, ckpt=out + ".ckpt")
         leaves = [n for n in nodes if n.get("leaf")]
         leaf_of = np.zeros(len(S), np.int32)
         for li, n in enumerate(leaves):

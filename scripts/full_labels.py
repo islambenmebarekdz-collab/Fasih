@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ar_prep import mark_wasl
 import re
 FR = os.environ.get("RHV_LANG") == "French"
-EN = os.environ.get("RHV_LANG") == "English"
+EN = os.environ.get("RHV_LANG") in ("English", "EnglishGB")
 if EN:
     mark_wasl = lambda t: re.sub(r"[.!?]+(?=.*\w)", ",", t)
 if os.environ.get("RHV_LANG") == "ArabicEnglish":

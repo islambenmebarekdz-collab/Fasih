@@ -113,10 +113,12 @@ def _short_before_wasl(word: str) -> str:
     """A long vowel at the end of a word is shortened before hamzat al-wasl, because two silent
     sounds cannot meet: بِهَذَا ٱلصَّوْتِ -> بِهَذَ ٱلصَّوْتِ (bihadha-ssawt), فِي ٱلْبَيْتِ -> فِ ٱلْبَيْتِ,
     عَلَى ٱلْ -> عَلَ ٱلْ, كَتَبُوا ٱلْ -> كَتَبُ ٱلْ. Only spoken form changes; tanween is left alone."""
-    for pat in ("\u064e[\u0627\u0649]\u0652?$", "\u0650\u064a\u0652?$", "\u064f\u0648\u0627?\u0652?$"):
+    # the vowel may share its letter with a shadda, in either order (صَلَّى ٱللَّهُ -> صَلَّ ٱللَّهُ, ṣalla-llāhu)
+    for pat in ("\u0651?\u064e\u0651?[\u0627\u0649]\u0652?$", "\u0651?\u0650\u0651?\u064a\u0652?$",
+                "\u0651?\u064f\u0651?\u0648\u0627?\u0652?$"):
         m = re.search(pat, word)
         if m:
-            return word[:m.start() + 1]
+            return word[:m.start()] + re.sub("[\u0627\u0649\u064a\u0648\u0652]", "", m.group(0))
     return word
 
 

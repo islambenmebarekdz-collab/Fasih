@@ -60,6 +60,38 @@ def dtw(D):
         else: j -= 1
     return np.array(pi[::-1]), np.array(pj[::-1])
 
+@njit(cache=True)
+def dtw_mc(mn, ms, bs=128):
+    # same DP as dtw() but never materializes the full n x m distance matrix
+    n, m = mn.shape[0], ms.shape[0]
+    C = np.full((n + 1, m + 1), 1e30); C[0, 0] = 0
+    D = np.empty((bs, m), np.float64)
+    for i0 in range(0, n, bs):
+        b = min(bs, n - i0)
+        for ii in range(b):
+            for j in range(m):
+                acc = 0.0
+                for k in range(mn.shape[1]):
+                    df = mn[i0 + ii, k] - ms[j, k]
+                    acc += df * df
+                D[ii, j] = np.sqrt(acc)
+        for ii in range(b):
+            i = i0 + ii + 1
+            for j in range(1, m + 1):
+                a = C[i - 1, j]; bb = C[i, j - 1]; c = C[i - 1, j - 1]
+                best = a
+                if bb < best: best = bb
+                if c < best: best = c
+                C[i, j] = D[ii, j - 1] + best
+    i, j = n, m; pi = []; pj = []
+    while i > 0 and j > 0:
+        pi.append(i - 1); pj.append(j - 1)
+        a, b, c = C[i - 1, j], C[i, j - 1], C[i - 1, j - 1]
+        if a <= b and a <= c: i -= 1
+        elif b <= c: j -= 1
+        else: i -= 1; j -= 1
+    return np.array(pi[::-1]), np.array(pj[::-1])
+
 def analyse(x):
     f0, t = pw.dio(x, 24000, frame_period=5.0); f0 = pw.stonemask(x, f0, t, 24000)
     sp = pw.cheaptrick(x, f0, t, 24000)
@@ -77,8 +109,7 @@ for uid in open(hold).read().split():
         os.makedirs(outdir, exist_ok=True); sf.write(os.path.join(outdir, uid + ".wav"), y / 32768, 24000)
     x, _ = sf.read(os.path.join(root, "corpus", "wav", uid + ".wav")); x = x * 32768.0
     mn, sn, fn = analyse(x); ms, ss, fs = analyse(y)
-    D = np.sqrt(((mn[:, None, 1:25] - ms[None, :, 1:25]) ** 2).sum(-1))
-    pi, pj = dtw(D)
+    pi, pj = dtw_mc(mn[:, 1:25].copy(), ms[:, 1:25].copy())
     d = mn[pi, 1:] - ms[pj, 1:]
     mcd.append((10 / np.log(10)) * np.sqrt(2 * (d ** 2).sum(1)).mean())
     a, b = sn[pi], ss[pj]

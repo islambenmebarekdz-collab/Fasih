@@ -4,7 +4,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ar_prep import mark_wasl
 FR = os.environ.get("RHV_LANG") == "French"
-EN = os.environ.get("RHV_LANG") == "English"
+EN = os.environ.get("RHV_LANG") in ("English", "EnglishGB")
 BI = os.environ.get("RHV_LANG") == "ArabicEnglish"   # bilingual: Arabic and English in one voice
 if BI:
     from bi_prep import training_text

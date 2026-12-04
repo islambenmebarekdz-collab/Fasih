@@ -4,7 +4,7 @@
 #   CORPUS:   metadata.csv ("id|text" per line) and wavs/ID.wav (any sample rate, mono), one speaker.
 #             Arabic text must be fully diacritized. Two hours or more; more is better.
 #   OUTDIR:   working folder; the finished voice is OUTDIR/voice/NAME, ready for voices/ or a voice pack
-#   LANGUAGE: Arabic (default), English, French or ArabicEnglish (one bilingual voice for both); GENDER: male (default) or female
+#   LANGUAGE: Arabic (default), English, French, EnglishGB or ArabicEnglish (one bilingual voice for both); GENDER: male (default) or female
 # Every stage is resumable: run the same command again after an interruption.
 # Needs the RHVoice Linux build from unit/build_engine.sh (RHV_BUILD, default build/rhvoice/b: run unit/build_engine.sh once) and Python with
 # numpy, scipy, numba, pyworld, pysptk, soundfile, soxr. Pitch range: RHV_F0_MIN / RHV_F0_MAX (60-400 Hz).
@@ -22,6 +22,7 @@ case "$LANG_" in
   Arabic)  LDIR="$REPO/lang/Arabic";                REF="$REPO/voices/Aseel";;
   English) LDIR="$REPO/third_party/rhvoice-english"; REF="$REPO/third_party/rhvoice-bdl";;
   French)  LDIR="$REPO/lang_fr/French";             REF="$REPO/voices/Elise";;
+  EnglishGB) LDIR="$REPO/lang_en_gb/EnglishGB"; REF="$REPO/third_party/rhvoice-bdl-gb";;   # British English (RP)
   ArabicEnglish) LDIR="$REPO/lang/ArabicEnglish";   REF="$REPO/voices/Aseel"   # bilingual: build it first with lang/build_bilingual.sh
       [ -s "$LDIR/en/cmulex.fst" ] || RH="$(cd "$RB/.." && pwd)" bash "$REPO/lang/build_bilingual.sh" "$LDIR" >/dev/null;;
   *) echo "unknown language $LANG_"; exit 1;;

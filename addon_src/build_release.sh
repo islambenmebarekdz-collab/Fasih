@@ -27,6 +27,7 @@ cp "$T/rhvoice-win-x64/RHVoice.dll" "$T/rhvoice-win-x64/libRHVoice_core.dll" "$D
 # languages and voices
 cp -r "$REPO/lang/Arabic" "$D/data/languages/"
 cp -r "$REPO/lang_fr/French" "$D/data/languages/"
+cp -r "$REPO/lang_en_gb/EnglishGB" "$D/data/languages/"   # British English (RP), for Arthur and other British voices
 mkdir -p "$D/data/languages/English"; cp -r "$T/rhvoice-english/." "$D/data/languages/English/"
 # the add-on carries the core voices; the others are voice packs (tools/make_packs.py) that
 # Tools > Fasih > Download voices installs. FASIH_ALL=1 puts every voice in the add-on.
