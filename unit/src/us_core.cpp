@@ -769,6 +769,10 @@ namespace fasih_us
       for(int i=0;i<n;++i){ double z=(0.5*(half_to_float(x.jl[i])+half_to_float(x.jr[i]))-t.pspec[i])/T[2].sd[i]; e+=z*z; }
       d+=w.spec*std::sqrt(e/std::max(n,1));
       d+=w.quality*x.quality/20.0;
+      // 2.1: a consonant that is both stretched (over 1.4 times the predicted length) and flagged as poor is a sound held
+      // and devoiced before a pause; mid-phrase it is heard as an extra vowel (Khaled's مَرْحَبًا as مَرِ... حَبًا): a last resort
+      { bool vow=t.phone>=0&&t.phone<int(v.is_vowel.size())&&v.is_vowel[t.phone];
+        if(!vow&&x.quality>20&&x.logdur-t.pdur>0.34) d+=10.0; }
       return d;
     }
 
