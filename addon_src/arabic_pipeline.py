@@ -385,7 +385,7 @@ def _phrase_breaks(text):
 # the dagger alif is a long a (ذَٰلِكَ, مَٰلِكِ: maaliki, not maliki), the small waw and ya after a pronoun are long
 # vowels (إِنَّهُۥ, بِهِۦ), the Mushaf's sukun, tanween and madda forms become the usual marks, a letter marked as never
 # pronounced is left out (أُو۟لَٰٓئِكَ), and the pause signs are pauses where stopping is required or preferred.
-_UTH_CHARS = re.compile("[\u0670\u06D6-\u06ED\u08F0-\u08F2\u0656\u0657\u065E]")
+_UTH_CHARS = re.compile("[\u0653\u0654\u0670\u06D6-\u06ED\u08F0-\u08F2\u0656\u0657\u065E]")
 _UTH_MAP = str.maketrans({"\u06E1": "\u0652", "\u0657": "\u064B", "\u065E": "\u064C", "\u0656": "\u064D",
                           "\u08F0": "\u064B", "\u08F1": "\u064C", "\u08F2": "\u064D", "\u06E2": "", "\u06ED": "",
                           "\u06E3": "", "\u06E8": "", "\u06EA": "", "\u06EB": "", "\u06EC": "", "\u06DC": "",
@@ -405,6 +405,12 @@ def _uthmani(text):
     t = re.sub("(?<=\u064F)\u06E5|\u06E5", "\u0648", t)                   # إِنَّهُۥ -> إِنَّهُو
     t = re.sub("\u06E6|\u06E7", "\u064A", t)                              # بِهِۦ -> بِهِي
     t = t.translate(_UTH_MAP)
+    # hamza written above a seat (ٱلۡـَٔاخِرَة, سُـِٔلَ): on a tatweel it is a bare hamza, on a letter the usual form
+    t = re.sub("\u0640([\u064B-\u0652]*)\u0654", "\u0621\\1", t)
+    t = re.sub("([\u0627\u0648\u064A\u0649])([\u064B-\u0652]*)\u0654", lambda m: {"\u0627": "\u0623", "\u0648": "\u0624",
+               "\u064A": "\u0626", "\u0649": "\u0626"}[m.group(1)] + m.group(2), t)
+    t = re.sub("\u0627([\u064B-\u0652]*)\u0653", "\u0622\\1", t)      # ٱلسَّمَآءِ: alif with madda
+    t = t.replace("\u0653", "").replace("\u0654", "\u0621")
     t = re.sub("\u060c\\s*\u060c", "\u060c", t)
     return t
 
