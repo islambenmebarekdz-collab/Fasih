@@ -187,10 +187,10 @@ def _address(s):
     return " ".join(out)
 
 
-LOANWORDS = {"week-end": "ouik-ènde", "week-ends": "ouik-èndes", "e-mail": "i-mèle", "e-mails": "i-mèles", "email": "i-mèle",
-             "iPhone": "aille-fone", "Windows": "Ouinne-dôze", "Wi-Fi": "oui-fi", "Google": "Gougueule", "YouTube": "You-tioube",
-             "Microsoft": "Maïkro-softe", "Facebook": "Fèïce-bouk", "WhatsApp": "Ouatsape", "Bluetooth": "Blou-touce",
-             "smartphone": "smarte-fone", "software": "softe-ouère", "download": "daoune-lôde"}
+# hyphenated or spaced spellings of words the French lexicon knows in one piece (2.1: the loanwords themselves,
+# Windows, Google, YouTube..., are in the lexicon with their French pronunciation)
+LOANWORDS = {"week-end": "weekend", "week-ends": "weekends", "e-mail": "email", "e-mails": "emails", "Wi-Fi": "wifi",
+             "wi-fi": "wifi", "Wifi": "wifi", "WiFi": "wifi"}
 
 
 def _symbols(text):

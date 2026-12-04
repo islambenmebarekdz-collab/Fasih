@@ -1,0 +1,127 @@
+# Fasih's own English pronunciations: they override the CMU dictionary and everything else.
+# word<TAB>phones (lowercase ARPAbet, stress digits on vowels: 1 main, 2 secondary, 0 none; ax is the unstressed schwa)
+gitlab	g ih1 t l ae2 b
+macos	m ae1 k ow1 eh1 s
+ios	ay1 ow1 eh1 s
+tiktok	t ih1 k t aa2 k
+json	jh ey1 s ax0 n
+emoji	ih0 m ow1 jh iy0
+emojis	ih0 m ow1 jh iy0 z
+signup	s ay1 n ah2 p
+dropdown	d r aa1 p d aw2 n
+checkbox	ch eh1 k b aa2 k s
+checkboxes	ch eh1 k b aa2 k s ax0 z
+combobox	k aa1 m b ow0 b aa2 k s
+tooltip	t uw1 l t ih2 p
+tooltips	t uw1 l t ih2 p s
+hotkey	hh aa1 t k iy2
+hotkeys	hh aa1 t k iy2 z
+gif	g ih1 f
+gifs	g ih1 f s
+jpeg	jh ey1 p eh2 g
+wav	w ae1 v
+unicode	y uw1 n ih0 k ow2 d
+rawi	r aa1 w iy0
+barq	b aa1 r k
+aseel	ax0 s iy1 l
+haytham	hh ay1 th ax0 m
+haitham	hh ay1 th ax0 m
+zayd	z ey1 d
+reem	r iy1 m
+assoum	ax0 s uw1 m
+fasih	f ax0 s iy1 hh
+khaled	k aa1 l ih0 d
+khalid	k aa1 l ih0 d
+nvidia	eh0 n v ih1 d iy0 ax0
+router	r aw1 t er0
+routers	r aw1 t er0 z
+openai	ow1 p ax0 n ey1 ay1
+chatgpt	ch ae1 t jh iy1 p iy1 t iy1
+anthropic	ae0 n th r aa1 p ih0 k
+rhvoice	aa1 r eh1 ch v oy2 s
+espeak	iy1 s p iy2 k
+sapi	s ae1 p iy0
+onecore	w ah1 n k ao2 r
+onedrive	w ah1 n d r ay2 v
+readme	r iy1 d m iy2
+config	k aa1 n f ih0 g
+frontend	f r ah1 n t eh2 n d
+backend	b ae1 k eh2 n d
+username	y uw1 z er0 n ey2 m
+usernames	y uw1 z er0 n ey2 m z
+wifi	w ay1 f ay2
+wi	w ay1
+fi	f ay1
+lol	l ow1 l
+url	y uw1 aa1 r eh1 l
+urls	y uw1 aa1 r eh1 l z
+pdfs	p iy1 d iy1 eh1 f s
+async	ey0 s ih1 ng k
+npm	eh1 n p iy1 eh1 m
+sql	eh1 s k y uw1 eh1 l
+linux	l ih1 n ax0 k s
+ubuntu	uw0 b uw1 n t uw0
+debian	d eh1 b iy0 ax0 n
+youtuber	y uw1 t uw2 b er0
+youtube	y uw1 t uw2 b
+inbox	ih1 n b aa2 k s
+smartwatch	s m aa1 r t w aa2 ch
+podcasts	p aa1 d k ae2 s t s
+selfie	s eh1 l f iy0
+hashtags	hh ae1 sh t ae2 g z
+screenshots	s k r iy1 n sh aa2 t s
+webpage	w eh1 b p ey2 jh
+webpages	w eh1 b p ey2 jh ax0 z
+website	w eh1 b s ay2 t
+websites	w eh1 b s ay2 t s
+wikipedia	w ih2 k ax0 p iy1 d iy0 ax0
+android	ae1 n d r oy2 d
+lebanese	l eh2 b ax0 n iy1 z
+qatar	k ah1 t er0
+doha	d ow1 hh aa0
+dubai	d uw0 b ay1
+riyadh	r iy0 y aa1 d
+jeddah	jh eh1 d ax0
+amman	ax0 m aa1 n
+tripoli	t r ih1 p ax0 l iy0
+saida	s ay1 d ax0
+sidon	s ay1 d ax0 n
+tyre	t ay1 r
+baalbek	b aa1 l b eh2 k
+quran	k er0 aa1 n
+koran	k er0 aa1 n
+qur'an	k er0 aa1 n
+ramadan	r aa2 m ax0 d aa1 n
+eid	iy1 d
+hijab	hh ih0 jh aa1 b
+imam	ih0 m aa1 m
+hadith	hh ax0 d iy1 th
+muhammad	m uh0 hh ae1 m ax0 d
+mohammed	m ow0 hh ae1 m ax0 d
+ahmad	aa1 h m ax0 d
+ahmed	aa1 h m eh0 d
+mahmoud	m aa0 h m uw1 d
+mustafa	m uw1 s t ax0 f ax0
+hassan	hh ax0 s aa1 n
+hussein	hh uw0 s ey1 n
+fatima	f aa1 t ih0 m ax0
+aisha	aa0 iy1 sh ax0
+omar	ow1 m aa0 r
+ali	aa0 l iy1
+youssef	y uw1 s ax0 f
+yousef	y uw1 s ax0 f
+ibrahim	ih1 b r ax0 hh iy2 m
+abdullah	ax0 b d uh1 l ax0
+nour	n uw1 r
+rania	r aa1 n iy0 ax0
+layla	l ey1 l ax0
+leila	l ey1 l ax0
+ziad	z iy0 aa1 d
+karim	k ax0 r iy1 m
+tafaahum	t ax0 f aa1 hh uh0 m
+maqam	m ax0 k aa1 m
+oud	uw1 d
+hummus	hh uh1 m ax0 s
+falafel	f ax0 l aa1 f ax0 l
+tabbouleh	t ax0 b uw1 l ax0
+shawarma	sh ax0 w aa1 r m ax0

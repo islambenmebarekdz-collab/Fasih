@@ -123,8 +123,7 @@ ABBR = [(r"\bDr\.(?=\s+[A-Z])", "Doctor"), (r"\bProf\.(?=\s+[A-Z])", "Professor"
         (r"\bapprox\.", "approximately"), (r"\b[Nn]o\.\s?(?=\d)", "number "), (r"\be\.g\.", "for example"),
         (r"\bi\.e\.", "that is"), (r"\bSt\.(?=\s+[A-Z])", "Saint"), (r"\bAve\.", "Avenue"), (r"\bDept\.", "Department"),
         (r"\bFig\.\s?(?=\d)", "figure "), (r"\bVol\.\s?(?=\d)", "volume "), (r"\bpp\.\s?(?=\d)", "pages "),
-        (r"\bp\.\s?(?=\d)", "page "), (r"\bca\.\s?(?=\d)", "circa "), (r"\betc\.?", "et cetera"),
-        (r"\bFasih\b", "Fasee")]
+        (r"\bp\.\s?(?=\d)", "page "), (r"\bca\.\s?(?=\d)", "circa "), (r"\betc\.?", "et cetera")]
 REGNAL = ("Henry|Louis|Elizabeth|George|Edward|Charles|James|William|Richard|John|Pope|King|Queen|Pius|Leo|Benedict|"
           "Gregory|Peter|Philip|Frederick|Napoleon|Mary|Anne|Victoria|Ramses|Mehmed|Suleiman|Selim|Murad|Alexander|Nicholas")
 COUNTED = "War|Chapter|Part|Volume|Book|Act|Scene|Section|Phase|Episode|Season|Article|Appendix|Unit|Level|Grade"

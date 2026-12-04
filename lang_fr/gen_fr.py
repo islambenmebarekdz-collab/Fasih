@@ -8,7 +8,7 @@ Claude). License: LGPL-2.1+ like RHVoice; the lexicon keeps its MIT license.
 usage: gen_fr.py LEXICON OUTDIR"""
 import os, re, sys
 
-LEX, OUT = sys.argv[1], sys.argv[2]
+LEX, OUT = sys.argv[1], sys.argv[2]   # LEX: tools/lexicons/build_fr_lexicon.py output (or ipa-dict fr_FR)
 os.makedirs(OUT, exist_ok=True)
 
 def w(name, text):
@@ -107,6 +107,13 @@ r("eau", "o"); r("au", "o"); r("ou", "u"); r("où", "u"); r("oû", "u"); r("ou",
 r("oi", "w a"); r("oî", "w a"); r("oy", "w a j", "", "V")
 for g in ("ai", "aî", "ei", "ê"): r(g, "E")
 r("ay", "E j", "", "V"); r("eu", "eu"); r("œu", "eu"); r("eû", "eu"); r("œ", "eu")
+# 2.1: a final -ce / -ge keeps its soft consonant (inférence, not inférenk), and -ement / -ément / -amment
+# words are adverbs or nouns (authentiquement, entraînement): the m and the nasal are heard
+r("ci", "s j", "", "V"); r("ci", "s i"); r("cé", "s e"); r("cè", "s E"); r("cy", "s i")
+r("gi", "zh j", "", "V"); r("gi", "zh i"); r("gé", "zh e"); r("gè", "zh E"); r("gy", "zh i")
+r("ce", "s", "", ".#."); r("ces", "s", "", ".#."); r("ge", "zh", "", ".#."); r("ges", "zh", "", ".#.")
+r("ement", "ax m an", "C", ".#."); r("ément", "e m an", "", ".#."); r("emment", "a m an", "", ".#.")
+r("amment", "a m an", "", ".#."); r("ements", "ax m an", "C", ".#.")
 r("er", "e", "V C*", ".#."); r("ez", "e", "", ".#."); r("et", "E", "", ".#.")
 r("es", "", "V C*", ".#."); r("ent", "", "V C*", ".#.")
 r("ail", "a j", "", ".#."); r("eil", "E j", "", ".#."); r("ouil", "u j", "", ".#.")
