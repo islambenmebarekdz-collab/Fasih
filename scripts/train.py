@@ -23,6 +23,8 @@ WINDOWS = [np.array([1.0]), np.array([-0.5, 0.0, 0.5]), np.array([1.0, -2.0, 1.0
 VOICELESS = ({"p", "t", "k", "f", "s", "sh", "th", "hh", "ch"} if os.environ.get("RHV_LANG") == "English" else
              {"p", "t", "k", "f", "s", "sh"} if os.environ.get("RHV_LANG") == "French" else
              {"s", "S", "sh", "f", "th", "x", "H", "h", "t", "T", "k", "q", "Q", "p", "ch"})
+if os.environ.get("RHV_LANG") == "ArabicEnglish":   # bilingual: the English phones carry the prefix "e"
+    VOICELESS |= {"e" + x for x in ("p", "t", "k", "f", "s", "sh", "th", "hh", "ch")}
 # ه and the hamza are often voiced (breathy or creaky) between vowels; forcing them voiceless
 # made them a burst of noise, heard as a dry cough. RHV_VOICED_OK="h,Q" leaves them to the pitch tracker.
 VOICELESS -= set(x for x in os.environ.get("RHV_VOICED_OK", "").split(",") if x)

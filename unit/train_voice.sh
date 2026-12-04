@@ -4,7 +4,7 @@
 #   CORPUS:   metadata.csv ("id|text" per line) and wavs/ID.wav (any sample rate, mono).
 #             Arabic text must be fully diacritized (Rawi can do it: see unit/README.md).
 #   OUTDIR:   working folder; the finished voice is written to OUTDIR/voice/NAME
-#   LANGUAGE: Arabic (default), English or French; GENDER: male (default) or female
+#   LANGUAGE: Arabic (default), English, French or ArabicEnglish (one bilingual voice for both); GENDER: male (default) or female
 # Premium voices are the real recordings (audio.opa, Opus, OPUS_KBPS default 24), joined directly with
 # no vocoder. SPECTRUM_VOICE=1 makes an experimental spectrum voice (mel.bin, needs the Vocos vocoder).
 # Environment: RHV_BUILD (RHVoice Linux build from build_engine.sh, default build/rhvoice/b),
@@ -22,6 +22,8 @@ case "$LANG_" in
   Arabic)  LDIR="$REPO/lang/Arabic";             REF="$REPO/voices/Aseel";;
   English) LDIR="$REPO/third_party/rhvoice-english"; REF="$REPO/third_party/rhvoice-bdl";;
   French)  LDIR="$REPO/lang_fr/French";          REF="$REPO/voices/Elise";;
+  ArabicEnglish) LDIR="$REPO/lang/ArabicEnglish";   REF="$REPO/voices/Aseel"   # bilingual: build it first with lang/build_bilingual.sh
+      [ -s "$LDIR/en/cmulex.fst" ] || RH="$(cd "$RB/.." && pwd)" bash "$REPO/lang/build_bilingual.sh" "$LDIR" >/dev/null;;
   *) echo "unknown language $LANG_"; exit 1;;
 esac
 ln -sfn "$LDIR" "data/languages/$LANG_"; ln -sfn "$REF" "data/voices/ref"

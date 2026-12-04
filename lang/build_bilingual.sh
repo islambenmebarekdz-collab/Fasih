@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 RH=${RH:-$HERE/../build/rhvoice}
 EN=${EN:-$HERE/../third_party/rhvoice-english}
 EN_SYL=${EN_SYL:-$RH/src/scripts/English/syl.foma}
-OUT=${1:-$HERE/ArabicEnglish}
+OUT=$(realpath -m "${1:-$HERE/ArabicEnglish}")
 GEN=$HERE/src_bi
 python3 "$HERE/gen_bilingual.py" "$GEN" "$EN_SYL" >/dev/null
 mkdir -p "$OUT/en"

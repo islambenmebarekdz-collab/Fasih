@@ -83,6 +83,11 @@ def prepare(line, diacritize=None):
     text = ar_prep.pausal_ending(text)
     return ar_prep.mark_wasl(text)
 
+def training_text(line):
+    """A recorded sentence as its reader said it, for training labels: every Arabic ending kept (no light case, no pausal
+    shortening inside the sentence), prefixes split off English words, digits on English words in English, wasl marked"""
+    return ar_prep.mark_wasl(english_digits(script_text(line)))
+
 if __name__ == "__main__":
     for l in sys.stdin:
         if l.strip():

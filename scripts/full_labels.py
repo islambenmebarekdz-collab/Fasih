@@ -9,6 +9,8 @@ FR = os.environ.get("RHV_LANG") == "French"
 EN = os.environ.get("RHV_LANG") == "English"
 if EN:
     mark_wasl = lambda t: re.sub(r"[.!?]+(?=.*\w)", ",", t)
+if os.environ.get("RHV_LANG") == "ArabicEnglish":
+    from bi_prep import training_text as mark_wasl
 if FR:
     from fr_prep import prepare
     mark_wasl = lambda t: prepare(re.sub(r"[.!?]+(?=.*\w)", ",", t))
