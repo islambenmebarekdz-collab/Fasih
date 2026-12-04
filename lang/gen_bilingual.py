@@ -52,7 +52,8 @@ ArWord @-> ... word || _ .#. | \\Grapheme ,,
 LatWord @-> ... word || _ .#. | \\Latin ,,
 \\[Grapheme | Digit | Latin] @-> ... sym || _ ;
 define Stage2 num -> dig || Digit^15 _ ;
-define Stage3 word -> lseq || [.#. | \\Latin] Acronym _ ;
+define Letter CapLatin - ["I" | "A"] ;
+define Stage3 word -> lseq || [.#. | \\Latin] [Acronym | Letter] _ ;
 regex Stage1 .o. Stage2 .o. Stage3 ;
 """)
 # Arabic words keep their letters; English words pass through unchanged
