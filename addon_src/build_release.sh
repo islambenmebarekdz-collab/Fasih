@@ -10,7 +10,7 @@ mkdir -p "$(dirname "$OUT")"
 HERE=$REPO/addon_src; T=$REPO/third_party
 B=$(mktemp -d); D=$B/synthDrivers/fasih
 trap 'rm -rf "$B"' EXIT
-mkdir -p "$D/lib/x64" "$D/data/languages" "$D/data/voices" "$D/data/variants" "$D/arabic/lib/vowelizers" "$D/arabic/lib/onnxruntime/capi"
+mkdir -p "$D/lib/x64" "$D/data/languages" "$D/data/voices" "$D/data/variants" "$D/arabic/lib/vowelizers"
 
 # driver: RHVoice's official NVDA driver, patched for Fasih
 cp "$HERE/synthDrivers/fasih/__init__.py" "$D/__init__.py"
@@ -55,13 +55,12 @@ cp "$REPO/scripts/ar_prep.py" "$D/arabic/"; touch "$D/arabic/__init__.py"
 cp "$HERE"/arabic/*.py "$D/arabic/"      # Fasih's versions of ClaritySynth's diacritizer and letter-to-sound modules
 cp -r "$HERE/pbt" "$D/pbt"; touch "$D/pbt/__init__.py"
 
-# Rawi diacritizer: separate helper process + ONNX Runtime + model
+# Rawi diacritizer: separate helper process (Fasih's native engine, rawi_host/rawi_native.c, no onnxruntime) + weights
 cp "$HERE/rawi_host/rawi_host.exe" "$D/arabic/lib/"
 # second diacritizer: Barq, PlanetBlindTech's tashkeel engine (in process, one DLL + one model)
 mkdir -p "$D/arabic/lib/tashkeel_engine"
 cp "$T/tashkeel_engine/bin/tashkeel_engine.dll" "$T/tashkeel_engine/models/tashkeel_engine.tash" "$D/arabic/lib/tashkeel_engine/"
-cp "$T"/onnxruntime/* "$D/arabic/lib/onnxruntime/capi/"
-cp "$T/rawi/rawi_fasih.onnx" "$T/rawi/vocab.json" "$D/arabic/lib/vowelizers/"
+cp "$T/rawi/rawi_fasih.rawn" "$T/rawi/vocab.json" "$D/arabic/lib/vowelizers/"   # Rawi's weights for the native engine
 
 cp "$REPO/README.md" "$B/"
 find "$B" -name "__pycache__" -prune -exec rm -rf {} +

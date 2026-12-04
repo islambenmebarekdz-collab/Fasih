@@ -40,7 +40,7 @@ def _boot():
             return _ready
         try:
             from .arabic import ar_tashkeel
-            ar_tashkeel.set_backend(options.get("diacritizer", "rawi"))
+            ar_tashkeel.set_backend(options.get("diacritizer", "rawi_barq"))
             _ready = True
         except Exception:
             _log_error("Fasih: tashkeel unavailable")

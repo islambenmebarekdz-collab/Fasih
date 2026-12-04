@@ -352,8 +352,11 @@ msgstr ""
 msgid "Diacritizer"
 msgstr "المشكِّل"
 
-msgid "Rawi (most accurate)"
-msgstr "راوي (الأدق)"
+msgid "Rawi + Barq (most accurate)"
+msgstr "راوي مع برق (الأدق)"
+
+msgid "Rawi"
+msgstr "راوي"
 
 msgid "Barq (fastest)"
 msgstr "برق (الأسرع)"

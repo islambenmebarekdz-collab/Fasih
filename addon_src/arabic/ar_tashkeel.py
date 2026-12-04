@@ -66,7 +66,7 @@ def _find_tashkeel_file(fname):
             return c
     return None
 
-BACKENDS = ("libtashkeel", "rawi", "shams", "catt", "catt_ed", "shakkelha", "shakkala", "off")
+BACKENDS = ("libtashkeel", "rawi", "rawi_barq", "shams", "catt", "catt_ed", "shakkelha", "shakkala", "off")
 def _pick_default_backend():
     """CATT is the recommended default (bundled, high quality AND fast, never
     damages a sentence). Fall back to libtashkeel only if CATT's model file is
@@ -97,6 +97,7 @@ def available():
     while NVDA builds its settings dialog on the GUI thread."""
     out = ["libtashkeel", "rawi"]
     if _Shams.available():
+        out.append("rawi_barq")    # Rawi + Barq: Rawi, with Barq's word wherever Rawi is unsure
         out.append("shams")
     try:
         if _find_tashkeel_file("catt_eo.onnx"):
@@ -341,7 +342,7 @@ class _Rawi(object):
 
     TIMEOUT = 3.0            # first call (the model is still loading); 1 s afterwards
 
-    def __init__(self, onnx_path):
+    def __init__(self, onnx_path, hybrid=False):
         import threading
         vocab_path = os.path.join(os.path.dirname(onnx_path), "vocab.json")
         with open(vocab_path, "r", encoding="utf-8") as f:
@@ -351,6 +352,13 @@ class _Rawi(object):
         self.idx_to_diac = {v: k for k, v in self.diac_to_idx.items()}
         self._unk_id = self.char_to_idx.get("<UNK>", 1)
         self._model = onnx_path
+        # Rawi + Barq (the "rawi_barq" choice): where Rawi's confidence anywhere in a word is below the gate, the
+        # whole word, every mark, comes from Barq (_Shams). Contributed by Riad Assoum's experiments (Dec 2026).
+        self._lex = None
+        self._partner = None
+        self._gate = 0.75
+        self._want_hybrid = bool(hybrid)
+        self._conf = bool(self._lex) or self._want_hybrid
         self._proc = None
         self._lock = threading.Lock()
         self._fails = 0
@@ -359,18 +367,15 @@ class _Rawi(object):
 
     def _paths(self):
         base = os.path.dirname(os.path.dirname(os.path.abspath(self._model)))   # arabic/lib
-        if os.name == "nt":
-            return (os.path.join(base, "rawi_host.exe"),
-                    os.path.join(base, "onnxruntime", "capi", "onnxruntime.dll"))
-        return (os.path.join(base, "rawi_host"),
-                os.environ.get("RAWI_ORT_LIB", "libonnxruntime.so"))
+        # rawi_host is Fasih's native Rawi engine (plain C, no onnxruntime); its first argument is unused
+        return (os.path.join(base, "rawi_host.exe" if os.name == "nt" else "rawi_host"), "-")
 
     def _start(self):
         import subprocess
         exe, lib = self._paths()
         flags = 0x08000000 if os.name == "nt" else 0          # CREATE_NO_WINDOW
         self._proc = subprocess.Popen(
-            [exe, lib, self._model], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            [exe, lib, self._model] + (["conf"] if self._conf else []), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, creationflags=flags, bufsize=0)
 
     def _kill(self):
@@ -398,7 +403,11 @@ class _Rawi(object):
                 if m == 0xFFFFFFFF or m != n:
                     box["err"] = True
                     return
-                box["res"] = struct.unpack("<%di" % n, self._read(proc.stdout, 4 * n)) if n else ()
+                cls = struct.unpack("<%di" % n, self._read(proc.stdout, 4 * n)) if n else ()
+                conf = None
+                if self._conf and n:
+                    conf = struct.unpack("<%df" % n, self._read(proc.stdout, 4 * n))
+                box["res"] = (cls, conf)
             except Exception:
                 box["err"] = True
         t = threading.Thread(target=io, daemon=True)
@@ -448,6 +457,53 @@ class _Rawi(object):
             ids.append(idx)
         return ids
 
+    LEX_GATE = 0.7          # use the lexicon only where the model's confidence on the word's core is below this
+    _HAMZA = "\u0623\u0625\u0622\u0624\u0626\u0671"
+
+    def _decode_hybrid(self, base, cls, conf, text):
+        """Words Rawi is unsure about (confidence < gate anywhere in the word) come from the partner
+        engine (Barq). If the two engines split the text into a different number of words, Rawi's
+        own output is used unchanged."""
+        pieces = base.split(" ")
+        try:
+            theirs = self._partner(_strip(text)).split(" ")
+        except Exception:
+            theirs = None
+        if theirs is None or len(theirs) != len(pieces):
+            return None
+        out = []
+        pos = 0
+        for k, w in enumerate(pieces):
+            seg = self._decode(w, cls[pos:pos + len(w)])
+            if len(w) > 1 and theirs[k] and min(conf[pos:pos + len(w)]) < self._gate:
+                seg = theirs[k]
+            out.append(seg)
+            pos += len(w) + 1
+        return " ".join(out)
+
+    def _decode_lex(self, base, cls, conf, text):
+        """Like _decode, but a word's core vowelling is replaced by the lexicon form when the
+        model is unsure about it. The last letter (case ending) always stays the model's.
+        Words typed with hamza are skipped: the model never sees the hamza, so the key would
+        be ambiguous (an / in, ana / ina ...)."""
+        pieces = base.split(" ")
+        owords = text.split(" ") if text is not None else None
+        if owords is None or len(owords) != len(pieces):
+            owords = None
+        out = []
+        pos = 0
+        for k, w in enumerate(pieces):
+            seg = self._decode(w, cls[pos:pos + len(w)])
+            core = self._lex.get(w) if len(w) > 1 else None
+            if (core is not None and owords is not None
+                    and not any(c in self._HAMZA for c in owords[k])
+                    and min(conf[pos:pos + len(w) - 1]) < self.LEX_GATE):
+                last = self.idx_to_diac.get(int(cls[pos + len(w) - 1]), "") if cls[pos + len(w) - 1] else ""
+                seg = core + w[-1] + last
+            out.append(seg)
+            pos += len(w) + 1
+        return " ".join(out)
+
     def _decode(self, base, cls):
         out = []
         for i, ch in enumerate(base):
@@ -477,10 +533,18 @@ class _Rawi(object):
         ids = self._encode(stripped)
         if not ids:
             return text
-        cls = self._classes(ids)
-        if cls is None:
+        got = self._classes(ids)
+        if got is None:
             return text
-        result = _restore_hamza(text, self._decode(stripped, cls))
+        cls, conf = got
+        decoded = None
+        if self._partner is not None and conf is not None:
+            decoded = self._decode_hybrid(stripped, cls, conf, text)
+        if decoded is None and self._lex and conf is not None:
+            decoded = self._decode_lex(stripped, cls, conf, text)
+        if decoded is None:
+            decoded = self._decode(stripped, cls)
+        result = _restore_hamza(text, decoded)
         if len(text) <= 200:
             cache[text] = result
             while len(cache) > 512:
@@ -577,11 +641,18 @@ def _load(name):
         r("نص")
         return r
 
-    if name == "rawi":
-        path = _find_tashkeel_file("rawi_fasih.onnx")
+    if name in ("rawi", "rawi_barq"):
+        path = _find_tashkeel_file("rawi_fasih.rawn")
         if not path:
             return False
-        r = _Rawi(path)
+        r = _Rawi(path, hybrid=(name == "rawi_barq"))
+        if name == "rawi_barq" and not _Shams.available():
+            return False
+        if r._want_hybrid:
+            try:
+                r._partner = _Shams()
+            except Exception:
+                r._partner = None
         r("نص")
         return r
 

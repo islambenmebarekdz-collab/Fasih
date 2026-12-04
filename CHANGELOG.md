@@ -19,6 +19,8 @@ Eight new voices, each in two forms to download: compact and premium.
 
 ### Reading
 
+- **Rawi + Barq, the new default diacritizer**: Rawi reads the text, and wherever it is unsure of a word, the whole word is taken from Barq, since the two make different mistakes. It makes fewer mistakes than either one alone: in a test of Modern Standard Arabic news and articles, about one word error in seven fewer than Rawi. Rawi and Barq remain available on their own in the Diacritizer setting.
+- **Rawi without onnxruntime**: Rawi now runs on Fasih's own small engine, with exactly the same results, a faster start, and a smaller add-on.
 - **Newer Barq**: Barq, the diacritizer you can choose instead of Rawi, is updated to Shamseddin's release of December 2, 2026. It makes fewer diacritic mistakes, especially in case endings, and knows about 4,400 more words.
 - **No more silent sentences**: a sentence that began with punctuation was not spoken at all, often along with what came after it. This happened with text like «: "كان»، «... السلام عليكم», and when reading continuously, where a line could start with leftover punctuation such as «». يا» or «). قال», or numbers following «))].». Every word is now spoken, and the pause the punctuation stands for is kept. This affected the English voice too.
 

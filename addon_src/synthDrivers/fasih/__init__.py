@@ -778,8 +778,7 @@ _MIXED = [("auto", _("Automatic: Latin text as written, by the secondary voice")
           ("secondary", _("Secondary voice first: numbers too"))]
 # Diacritizer choices. The second engine's display name is only in this line, the translation
 # list below and the .po files, so a rename is quick; "shams" is just the internal id.
-_DIAC = [("rawi", _("Rawi (most accurate)")),
-         ("shams", _("Barq (fastest)"))]
+_DIAC = [("rawi_barq", _("Rawi + Barq (most accurate)")), ("rawi", _("Rawi")), ("shams", _("Barq (fastest)"))]
 _BREATH = [("b0", _("Natural (recommended)")), ("b6", _("Less")), ("b12", _("Low")), ("b20", _("Very low"))]
 
 
@@ -980,7 +979,7 @@ class SynthDriver(SynthDriver):
         BooleanDriverSetting("pausalEnding", _("Pausal ending (waqf) at end of sentences"), defaultVal=True),
         BooleanDriverSetting("fullCaseEndings", _("Full case endings (classical reading)"), defaultVal=False, availableInSettingsRing=True),
         DriverSetting("mixedPriority", _("Mixed Arabic and Latin text"), defaultVal="auto", availableInSettingsRing=True),
-        DriverSetting("diacritizer", _("Diacritizer"), defaultVal="rawi", availableInSettingsRing=True),
+        DriverSetting("diacritizer", _("Diacritizer"), defaultVal="rawi_barq", availableInSettingsRing=True),
         BooleanDriverSetting("trimSilence", _("Start speaking without leading silence"), defaultVal=True),
     ]
     # Sharpening only when its variants were built in (they are left out of the released add-on)
@@ -1214,7 +1213,7 @@ class SynthDriver(SynthDriver):
         return OrderedDict((k, StringParameterInfo(k, n)) for k, n in _DIAC)
 
     def _get_diacritizer(self):
-        return arabic_pipeline.options.get("diacritizer", "rawi")
+        return arabic_pipeline.options.get("diacritizer", "rawi_barq")
 
     def _set_diacritizer(self, v):
         if v in dict(_DIAC):
