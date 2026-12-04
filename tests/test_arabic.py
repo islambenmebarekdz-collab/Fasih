@@ -325,9 +325,25 @@ for _t, _w in [("$12.50", "12 dollars and 50 cents"), ("€20", "20 euros"), ("1
     check("English: " + _t, _ep.prepare(_t), _w)
 for _t, _w in [("A", "a"), ("É", "e accent aigu"), ("ç", "cé cédille"), ("W", "double vé"), ("5", None)]:
     check("French letter name: " + _t, _fp.letter_name(_t), _w)
-for _t, _w in [("PDF", "pé dé effe"), ("04/12/2026", "quatre décembre deux mille vingt-six"), ("10 km", "dix kilomètres"),
+for _t, _w in [("PDF", "pé dé effe"), ("04/12/2026", "quatre décembre deux mille vingt-six"), ("10 km", "dixc kilomètres"),
                ("Louis XIV", "Louis quatorze"), ("Ctrl+Alt+Suppr", "Contrôle Alt Supprimer")]:
     check("French: " + _t, _fp.prepare(_t), _w)
+
+# 2.1: homographs and times
+import en_homographs as _eh
+for _t, _w in [("Read more", "readpresent more"), ("She read the book.", "She readpast the book."), ("Close", "closeverb"),
+               ("You can record the record.", "You can recordverb the recordnoun."), ("I use Windows.", "I useverb Windows."),
+               ("Watch the live stream.", "Watch the liveadj stream."), ("Excuse me.", "excuseverb me.")]:
+    check("English homograph: " + _t, _eh.disambiguate(_t), _w)
+for _t, _w in [("Les poules couvent.", "Les poules couventvb."), ("Ils président le comité.", "Ils présidentvb le comité."),
+               ("Le président parle.", "Le président parle."), ("Nous portions des sacs.", "Nous portionsvb des sacs."),
+               ("J'ai six livres.", "J'ai sixc livres."), ("Ils sont tous là.", "Ils sont touspron là."), ("Je n'en veux plus.", "Je n'en veux plus.")]:
+    check("French homograph: " + _t, _fp.prepare(_t), _w)
+sys.path.insert(0, os.path.join(REPO, "third_party", "claritysynth"))
+import ar_textnorm as _atn
+for _t, _w in [("01:05 م", "الساعة الواحدة وخمس دقائق مساء"), ("12:45 ص", "الساعة الواحدة إلا ربعا صباحا"),
+               ("الساعة الآن 1:00", "الساعة الآن الواحدة صباحا"), ("9:20 صباحا", "الساعة التاسعة والثلث صباحا")]:
+    check("time: " + _t, _atn._x_times(_t, {"times": True}), _w)
 
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)

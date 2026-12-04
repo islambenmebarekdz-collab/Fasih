@@ -143,8 +143,9 @@ def _money(sym, whole, frac):
     return " and ".join(out)
 
 
-def prepare(text, day_first=True):
-    """day_first: 04/12/2026 is 4 December (Britain, the Arab world); False for the American month first."""
+def prepare(text, day_first=True, homographs=False):
+    """day_first: 04/12/2026 is 4 December (Britain, the Arab world); False for the American month first.
+    homographs: write the reading of words spelled alike (en_homographs.py), only for a language whose lexicon has the keys."""
     t = text
     # web and e-mail addresses, Windows paths, file names
     t = re.sub(r"(?:(?:https?|ftp)://|www\.)[^\s<>\"]+[^\s<>\".,;:!?)]", lambda m: say_address(m.group(0)), t, flags=re.I)
@@ -203,6 +204,12 @@ def prepare(text, day_first=True):
     t = re.sub(r"(?<=\w)\s*&\s*(?=\w)", " and ", t)
     t = re.sub(r"(?<![\w.])@(?=\w)", "at ", t)
     t = re.sub(r"(?<![\w&])#(?=[A-Za-z])", "hashtag ", t)
+    if homographs:
+        try:
+            from . import en_homographs
+        except ImportError:
+            import en_homographs
+        t = en_homographs.disambiguate(t)
     # identifiers: snake_case and camelCase are read as separate words
     t = re.sub(r"(?<=[A-Za-z])_(?=[A-Za-z])", " ", t)
     t = re.sub(r"\b([a-z]+)((?:[A-Z][a-z]+){1,})\b", lambda m: m.group(1) + re.sub(r"([A-Z])", r" \1", m.group(2)) if len(m.group(1)) > 2 else m.group(0), t)

@@ -2663,6 +2663,7 @@ acceptez	/aksɛpte/
 acceptiez	/aksɛptje/
 acception	/aksɛpsjɔ̃/
 acceptions	/aksɛpsjɔ̃/
+acceptionsvb	/aksɛptjɔ̃/
 acceptons	/aksɛptɔ̃/
 acceptâmes	/aksɛptam/
 acceptât	/aksɛpta/
@@ -4957,6 +4958,7 @@ actionnées	/aksjɔne/
 actionnés	/aksjɔne/
 actions	/aksjɔ̃/
 actionscript	/aksjɔ̃skʁipt/
+actionsvb	/aktjɔ̃/
 actiris	/aktiʁis/
 actis	/akti/
 actium	/aksjɔm/
@@ -5525,6 +5527,7 @@ adhérent	/adeʁɑ̃/
 adhérente	/adeʁɑ̃t/
 adhérentes	/adeʁɑ̃t/
 adhérents	/adeʁɑ̃/
+adhérentvb	/adeʁ/
 adhérer	/adeʁe/
 adhérera	/adeʁəʁa/
 adhérerai	/adeʁəʁɛ/
@@ -6138,6 +6141,7 @@ adoptif	/adɔptif/
 adoptifs	/adɔptif/
 adoption	/adɔpsjɔ̃/
 adoptions	/adɔpsjɔ̃/
+adoptionsvb	/adɔptjɔ̃/
 adoptive	/adɔptiv/
 adoptives	/adɔptiv/
 adoptons	/adɔptɔ̃/
@@ -7087,6 +7091,7 @@ affectionnées	/afɛksjɔne/
 affectionnément	/afɛksjɔnemɑ̃/
 affectionnés	/afɛksjɔne/
 affections	/afɛksjɔ̃/
+affectionsvb	/afɛktjɔ̃/
 affective	/afɛktiv/
 affectivement	/afɛktivmɑ̃/
 affectives	/afɛktiv/
@@ -7580,6 +7585,7 @@ affluent	/aflyɑ̃/
 affluente	/aflyɑ̃t/
 affluentes	/aflyɑ̃t/
 affluents	/aflyɑ̃/
+affluentvb	/afly/
 affluer	/aflye/
 affluera	/aflyəʁa/
 affluerai	/aflyəʁɛ/
@@ -22985,6 +22991,7 @@ assertif	/asɛʁtif/
 assertifs	/asɛʁtif/
 assertion	/asɛʁsjɔ̃/
 assertions	/asɛʁsjɔ̃/
+assertionsvb	/asɛʁtjɔ̃/
 assertive	/asɛʁtiv/
 assertivement	/asɛʁtivmɑ̃/
 assertives	/asɛʁtiv/
@@ -25995,6 +26002,7 @@ auditionnée	/odisjɔne/
 auditionnées	/odisjɔne/
 auditionnés	/odisjɔne/
 auditions	/odisjɔ̃/
+auditionsvb	/oditjɔ̃/
 auditive	/oditiv/
 auditives	/oditiv/
 auditoire	/oditwaʁ/
@@ -71941,6 +71949,7 @@ confluence	/kɔ̃flyɑ̃s/
 confluences	/kɔ̃flyɑ̃s/
 confluent	/kɔ̃flyɑ̃/
 confluents	/kɔ̃flyɑ̃/
+confluentvb	/kɔ̃fly/
 confluer	/kɔ̃flye/
 confluera	/kɔ̃flyəʁa/
 confluerai	/kɔ̃flyəʁɛ/
@@ -74395,6 +74404,7 @@ contentions	/kɔ̃tɑ̃sjɔ̃/
 contento	/kɔ̃tɛnto/
 contentons	/kɔ̃tɑ̃tɔ̃/
 contents	/kɔ̃tɑ̃/
+contentvb	/kɔ̃t/
 contentâmes	/kɔ̃tɑ̃tam/
 contentât	/kɔ̃tɑ̃ta/
 contentâtes	/kɔ̃tɑ̃tat/
@@ -74828,6 +74838,7 @@ contractiles	/kɔ̃tʁaktil/
 contractilité	/kɔ̃tʁaktilite/
 contraction	/kɔ̃tʁaksjɔ̃/
 contractions	/kɔ̃tʁaksjɔ̃/
+contractionsvb	/kɔ̃tʁaktjɔ̃/
 contractons	/kɔ̃tʁaktɔ̃/
 contractor	/kɔ̃tʁaktɔʁ/
 contractors	/kɔ̃tʁaktɔʁ/
@@ -79179,6 +79190,7 @@ couvassions	/kuvasjɔ̃/
 couve	/kuv/
 couvent	/kuvɑ̃/
 couvents	/kuvɑ̃/
+couventvb	/kuv/
 couver	/kuve/
 couvera	/kuvəʁa/
 couverai	/kuvəʁɛ/
@@ -89746,6 +89758,7 @@ différentiée	/difeʁɑ̃sje/
 différentiées	/difeʁɑ̃sje/
 différentiés	/difeʁɑ̃sje/
 différents	/difeʁɑ̃/
+différentvb	/difeʁ/
 différer	/difeʁe/
 différera	/difeʁəʁa/
 différerai	/difeʁəʁɛ/
@@ -90555,6 +90568,7 @@ directionnelle	/diʁɛksjɔnɛl/
 directionnelles	/diʁɛksjɔnɛl/
 directionnels	/diʁɛksjɔnɛl/
 directions	/diʁɛksjɔ̃/
+directionsvb	/diʁɛktjɔ̃/
 directive	/diʁɛktiv/
 directives	/diʁɛktiv/
 directivisme	/diʁɛktivism/
@@ -92519,6 +92533,7 @@ divergent	/divɛʁʒɑ̃/
 divergente	/divɛʁʒɑ̃t/
 divergentes	/divɛʁʒɑ̃t/
 divergents	/divɛʁʒɑ̃/
+divergentvb	/divɛʁʒ/
 divergeons	/divɛʁʒɔ̃/
 diverger	/divɛʁʒe/
 divergera	/divɛʁʒəʁa/
@@ -92857,6 +92872,7 @@ diwan	/djwan/
 dix	/dis/
 dixaine	/diksɛn/
 dixaines	/diksɛn/
+dixc	/di/
 dixi	/diksi/
 dixie	/diksi/
 dixieland	/diksjəlɑ̃/
@@ -114770,6 +114786,7 @@ désertifications	/dezɛʁtifikasjɔ̃/
 désertifier	/dezɛʁtifje/
 désertion	/dezɛʁsjɔ̃/
 désertions	/dezɛʁsjɔ̃/
+désertionsvb	/dezɛʁtjɔ̃/
 désertique	/dezɛʁtik/
 désertiques	/dezɛʁtik/
 désertons	/dezɛʁtɔ̃/
@@ -116517,6 +116534,7 @@ détectez	/detɛkte/
 détectiez	/detɛktje/
 détection	/detɛksjɔ̃/
 détections	/detɛksjɔ̃/
+détectionsvb	/detɛktjɔ̃/
 détective	/detɛktiv/
 détectives	/detɛktiv/
 détectons	/detɛktɔ̃/
@@ -133202,6 +133220,7 @@ estouteville	/ɛstutvil/
 estoy	/ɛstwa/
 estp	/ɛstp/
 estpas	/ɛstpa/
+estpoint	/ɛst/
 estrada	/ɛstʁada/
 estrade	/ɛstʁad/
 estrades	/ɛstʁad/
@@ -134523,6 +134542,7 @@ excellentissime	/ɛkselɑ̃tisim/
 excellentissimement	/ɛkselɑ̃tisimmɑ̃/
 excellentissimes	/ɛkselɑ̃tisim/
 excellents	/ɛkselɑ̃/
+excellentvb	/ɛksel/
 exceller	/ɛksele/
 excellera	/ɛkseləʁa/
 excellerai	/ɛkseləʁɛ/
@@ -134978,6 +134998,7 @@ excédent	/ɛksedɑ̃/
 excédentaire	/ɛksedɑ̃tɛʁ/
 excédentaires	/ɛksedɑ̃tɛʁ/
 excédents	/ɛksedɑ̃/
+excédentvb	/ɛksed/
 excéder	/ɛksede/
 excédera	/ɛksedəʁa/
 excéderai	/ɛksedəʁɛ/
@@ -135103,6 +135124,7 @@ exemptez	/ɛgzɑ̃te/
 exemptiez	/ɛgzɑ̃tje/
 exemption	/ɛgzɑ̃psjɔ̃/
 exemptions	/ɛgzɑ̃psjɔ̃/
+exemptionsvb	/ɛgzɑ̃ptjɔ̃/
 exemptons	/ɛgzɑ̃tɔ̃/
 exempts	/ɛgzɑ̃/
 exemptâmes	/ɛgzɑ̃tam/
@@ -136582,6 +136604,7 @@ expédie	/ɛkspedi/
 expédient	/ɛkspedjɑ̃/
 expédiente	/ɛkspedjɑ̃t/
 expédients	/ɛkspedjɑ̃/
+expédientvb	/ɛkspedj/
 expédier	/ɛkspedje/
 expédiera	/ɛkspedjəʁa/
 expédierai	/ɛkspedjəʁɛ/
@@ -137371,6 +137394,7 @@ exécutif	/ɛgzekytif/
 exécutifs	/ɛgzekytif/
 exécution	/ɛgzekysjɔ̃/
 exécutions	/ɛgzekysjɔ̃/
+exécutionsvb	/ɛgzekytjɔ̃/
 exécutive	/ɛgzekytiv/
 exécutives	/ɛgzekytiv/
 exécutoire	/ɛgzekytwaʁ/
@@ -140437,6 +140461,7 @@ fermentiez	/fɛʁmɑ̃tje/
 fermentions	/fɛʁmɑ̃tjɔ̃/
 fermentons	/fɛʁmɑ̃tɔ̃/
 ferments	/fɛʁmɑ̃/
+fermentvb	/fɛʁm/
 fermentâmes	/fɛʁmɑ̃tam/
 fermentât	/fɛʁmɑ̃ta/
 fermentâtes	/fɛʁmɑ̃tat/
@@ -145785,6 +145810,7 @@ formatiez	/fɔʁmatje/
 formatif	/fɔʁmatif/
 formation	/fɔʁmasjɔ̃/
 formations	/fɔʁmasjɔ̃/
+formationsvb	/fɔʁmatjɔ̃/
 formative	/fɔʁmativ/
 formatives	/fɔʁmativ/
 formatons	/fɔʁmatɔ̃/
@@ -169220,6 +169246,7 @@ huitantième	/ɥitɑ̃tjɛm/
 huitard	/yitaʁ/
 huitarde	/yitaʁd/
 huitards	/yitaʁ/
+huitc	/ɥi/
 huitieme	/yisim/
 huitième	/ʼɥitjɛm/
 huitièmement	/ɥitjɛmmɑ̃/
@@ -177220,6 +177247,7 @@ infectiologue	/ɛ̃fɛksjɔlɔɡ/
 infectiologues	/ɛ̃fɛktjoloɡ/
 infection	/ɛ̃fɛksjɔ̃/
 infections	/ɛ̃fɛksjɔ̃/
+infectionsvb	/ɛ̃fɛktjɔ̃/
 infectious	/ɛ̃fɛktju/
 infectologue	/ɛ̃fɛktɔlɔɡ/
 infectons	/ɛ̃fɛktɔ̃/
@@ -177535,6 +177563,7 @@ influent	/ɛ̃flyɑ̃/
 influente	/ɛ̃flyɑ̃t/
 influentes	/ɛ̃flyɑ̃t/
 influents	/ɛ̃flyɑ̃/
+influentvb	/ɛ̃fly/
 influenza	/ɛ̃flyɑ̃za/
 influenzae	/ɛ̃flyɑ̃ze/
 influença	/ɛ̃flyɑ̃sa/
@@ -178587,6 +178616,7 @@ injectif	/ɛ̃ʒɛktif/
 injectifs	/ɛ̃ʒɛktif/
 injection	/ɛ̃ʒɛksjɔ̃/
 injections	/ɛ̃ʒɛksjɔ̃/
+injectionsvb	/ɛ̃ʒɛktjɔ̃/
 injective	/ɛ̃ʒɛktiv/
 injectives	/ɛ̃ʒɛktiv/
 injectons	/ɛ̃ʒɛktɔ̃/
@@ -180731,6 +180761,7 @@ interceptez	/ɛ̃tɛʁsɛpte/
 interceptiez	/ɛ̃tɛʁsɛptje/
 interception	/ɛ̃tɛʁsɛpsjɔ̃/
 interceptions	/ɛ̃tɛʁsɛpsjɔ̃/
+interceptionsvb	/ɛ̃tɛʁsɛptjɔ̃/
 interceptons	/ɛ̃tɛʁsɛptɔ̃/
 interceptor	/ɛ̃tɛʁsɛptɔʁ/
 interceptrice	/ɛ̃tɛʁsɛptʁis/
@@ -182731,6 +182762,7 @@ inventifs	/ɛ̃vɑ̃tif/
 inventio	/ɛ̃vɑ̃sjo/
 invention	/ɛ̃vɑ̃sjɔ̃/
 inventions	/ɛ̃vɑ̃sjɔ̃/
+inventionsvb	/ɛ̃vɑ̃tjɔ̃/
 inventive	/ɛ̃vɑ̃tiv/
 inventivement	/ɛ̃vɑ̃tivmɑ̃/
 inventives	/ɛ̃vɑ̃tiv/
@@ -225589,6 +225621,7 @@ notionnelle	/nɔsjɔnɛl/
 notionnelles	/nɔsjɔnɛl/
 notionnels	/nɔsjɔnɛl/
 notions	/nɔsjɔ̃/
+notionsvb	/nɔtjɔ̃/
 notis	/noti/
 notitia	/notitja/
 notizie	/notizi/
@@ -226798,6 +226831,7 @@ négligent	/negliʒɑ̃/
 négligente	/negliʒɑ̃t/
 négligentes	/negliʒɑ̃t/
 négligents	/negliʒɑ̃/
+négligentvb	/negliʒ/
 négligeons	/negliʒɔ̃/
 négliger	/negliʒe/
 négligera	/negliʒəʁa/
@@ -227226,6 +227260,7 @@ objectification	/ɔbʒɛktifikasjɔ̃/
 objectifs	/ɔbʒɛktif/
 objection	/ɔbʒɛksjɔ̃/
 objections	/ɔbʒɛksjɔ̃/
+objectionsvb	/ɔbʒɛktjɔ̃/
 objectiva	/ɔbʒɛktiva/
 objectivai	/ɔbʒɛktivɛ/
 objectivaient	/ɔbʒɛktivɛ/
@@ -230610,6 +230645,7 @@ optionnellement	/ɔpsjɔnɛlmɑ̃/
 optionnelles	/ɔpsjɔnɛl/
 optionnels	/ɔpsjɔnɛl/
 options	/ɔpsjɔ̃/
+optionsvb	/ɔptjɔ̃/
 optique	/ɔptik/
 optiquement	/ɔptikmɑ̃/
 optiques	/ɔptik/
@@ -236585,6 +236621,7 @@ parenthétique	/paʁɑ̃tetik/
 parenti	/paʁɑ̃ti/
 parentis	/paʁɑ̃ti/
 parents	/paʁɑ̃/
+parentvb	/paʁ/
 parentèle	/paʁɑ̃tɛl/
 parenté	/paʁɑ̃te/
 parentéral	/paʁɑ̃teʁal/
@@ -247757,6 +247794,7 @@ pluriquotidienne	/plyʁikɔtidjɛn/
 pluriquotidiennement	/plyʁikɔtidjɛnmɑ̃/
 pluriséculaire	/plyʁisekylɛʁ/
 plus	/ply/
+plusfin	/plys/
 plusiers	/plyzje/
 plusieur	/plyzjœʁ/
 plusieures	/plyzjœʁ/
@@ -250486,6 +250524,7 @@ portimao	/pɔʁtimao/
 portinari	/pɔʁtinaʁi/
 portion	/pɔʁsjɔ̃/
 portions	/pɔʁsjɔ̃/
+portionsvb	/pɔʁtjɔ̃/
 portique	/pɔʁtik/
 portiques	/pɔʁtik/
 portiragnes	/pɔʁtiʁanj/
@@ -251329,6 +251368,7 @@ potinées	/pɔtine/
 potinés	/pɔtine/
 potion	/posjɔ̃/
 potions	/posjɔ̃/
+potionsvb	/potjɔ̃/
 potiron	/pɔtiʁɔ̃/
 potirons	/pɔtiʁɔ̃/
 potière	/pɔtjɛʁ/
@@ -255003,6 +255043,7 @@ promotionnelles	/pʁɔmɔsjɔnɛl/
 promotionnels	/pʁɔmɔsjɔnɛl/
 promotionner	/pʁɔmɔsjɔne/
 promotions	/pʁɔmɔsjɔ̃/
+promotionsvb	/pʁɔmɔtjɔ̃/
 promotrice	/pʁɔmɔtʁis/
 promotrices	/pʁɔmɔtʁis/
 promouvait	/pʁomuvɛ/
@@ -255685,6 +255726,7 @@ prospectif	/pʁɔspɛktif/
 prospectifs	/pʁɔspɛktif/
 prospection	/pʁɔspɛksjɔ̃/
 prospections	/pʁɔspɛksjɔ̃/
+prospectionsvb	/pʁɔspɛktjɔ̃/
 prospective	/pʁɔspɛktiv/
 prospectives	/pʁɔspɛktiv/
 prospectiviste	/pʁɔspɛktivist/
@@ -256902,6 +256944,7 @@ précédent	/pʁesedɑ̃/
 précédente	/pʁesedɑ̃t/
 précédentes	/pʁesedɑ̃t/
 précédents	/pʁesedɑ̃/
+précédentvb	/pʁesed/
 précéder	/pʁesede/
 précédera	/pʁesedəʁa/
 précéderai	/pʁesedəʁɛ/
@@ -258297,6 +258340,7 @@ présidentielle	/pʁezidɑ̃sjɛl/
 présidentielles	/pʁezidɑ̃sjɛl/
 présidentiels	/pʁezidɑ̃sjɛl/
 présidents	/pʁezidɑ̃/
+présidentvb	/pʁezid/
 présider	/pʁezide/
 présidera	/pʁezidəʁa/
 présiderai	/pʁezidəʁɛ/
@@ -267977,6 +268021,7 @@ rationnée	/ʁasjɔne/
 rationnées	/ʁasjɔne/
 rationnés	/ʁasjɔne/
 rations	/ʁasjɔ̃/
+rationsvb	/ʁatjɔ̃/
 ratiopharm	/ʁatjofaʁm/
 ratios	/ʁasjo/
 ratisbonne	/ʁatizbɔn/
@@ -273930,6 +273975,7 @@ relationniste	/ʁəlasjɔnist/
 relations	/ʁəlasjɔ̃/
 relationship	/ʁəlasjɔ̃zip/
 relationships	/ʁəlasjɔ̃zip/
+relationsvb	/ʁəlatjɔ̃/
 relative	/ʁəlativ/
 relativement	/ʁəlativmɑ̃/
 relatives	/ʁəlativ/
@@ -290044,6 +290090,7 @@ référentielle	/ʁefeʁɑ̃sjɛl/
 référentielles	/ʁefeʁɑ̃sjɛl/
 référentiels	/ʁefeʁɑ̃sjɛl/
 référents	/ʁefeʁɑ̃/
+référentvb	/ʁefeʁ/
 référença	/ʁefeʁɑ̃sa/
 référençai	/ʁefeʁɑ̃sɛ/
 référençaient	/ʁefeʁɑ̃sɛ/
@@ -292594,6 +292641,7 @@ résidentielle	/ʁezidɑ̃sjɛl/
 résidentielles	/ʁezidɑ̃sjɛl/
 résidentiels	/ʁezidɑ̃sjɛl/
 résidents	/ʁezidɑ̃/
+résidentvb	/ʁezid/
 résider	/ʁezide/
 résidera	/ʁezidəʁa/
 résiderai	/ʁezidəʁɛ/
@@ -304372,6 +304420,7 @@ siwa	/sjwa/
 six	/sis/
 sixain	/sizɛ̃/
 sixains	/sizɛ̃/
+sixc	/si/
 sixe	/siks/
 sixers	/sikse/
 sixieme	/siksim/
@@ -306419,6 +306468,7 @@ somnolent	/sɔmnɔlɑ̃/
 somnolente	/sɔmnɔlɑ̃t/
 somnolentes	/sɔmnɔlɑ̃t/
 somnolents	/sɔmnɔlɑ̃/
+somnolentvb	/sɔmnɔl/
 somnoler	/sɔmnɔle/
 somnolera	/sɔmnɔləʁa/
 somnolerai	/sɔmnɔləʁɛ/
@@ -310134,6 +310184,7 @@ stationnée	/stasjɔne/
 stationnées	/stasjɔne/
 stationnés	/stasjɔne/
 stations	/stasjɔ̃/
+stationsvb	/statjɔ̃/
 statique	/statik/
 statiquement	/statikmɑ̃/
 statiques	/statik/
@@ -318080,6 +318131,7 @@ sécrétez	/sekʁete/
 sécrétiez	/sekʁetje/
 sécrétion	/sekʁesjɔ̃/
 sécrétions	/sekʁesjɔ̃/
+sécrétionsvb	/sekʁetjɔ̃/
 sécrétoire	/sekʁetwaʁ/
 sécrétons	/sekʁetɔ̃/
 sécrétrice	/sekʁetʁis/
@@ -327674,6 +327726,7 @@ tousart	/tuzaʁ/
 tousignant	/tuzinjɑ̃/
 tousjours	/tuzʒuʁ/
 touski	/tuski/
+touspron	/tus/
 touss	/tus/
 toussa	/tusa/
 toussai	/tusɛ/
@@ -329343,6 +329396,7 @@ translation	/tʁɑ̃slasjɔ̃/
 translational	/tʁɑ̃slasjonal/
 translationnelle	/tʁɑ̃slasjɔnɛl/
 translations	/tʁɑ̃slasjɔ̃/
+translationsvb	/tʁɑ̃slatjɔ̃/
 translatons	/tʁɑ̃slatɔ̃/
 translator	/tʁɑ̃slatɔʁ/
 translators	/tʁɑ̃slatɔʁ/
@@ -342177,6 +342231,7 @@ violentiez	/vjɔlɑ̃tje/
 violentions	/vjɔlɑ̃tjɔ̃/
 violentons	/vjɔlɑ̃tɔ̃/
 violents	/vjɔlɑ̃/
+violentvb	/vjɔl/
 violentâmes	/vjɔlɑ̃tam/
 violentât	/vjɔlɑ̃ta/
 violentâtes	/vjɔlɑ̃tat/
@@ -353732,6 +353787,7 @@ zœbersdorfoise	/tsøbɛʁsdɔʁfwaz/
 émergente	/emɛʁʒɑ̃t/
 émergentes	/emɛʁʒɑ̃t/
 émergents	/emɛʁʒ/
+émergentvb	/emɛʁʒ/
 émergeons	/emɛʁʒɔ̃/
 émerger	/emɛʁʒe/
 émergera	/emɛʁʒəʁa/

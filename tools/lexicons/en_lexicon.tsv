@@ -1442,10 +1442,12 @@ abusable	ax0 b y uw1 z ax0 b ax0 l
 abuse	ax b y uw1 s
 abused	ax b y uw1 z d
 abuseful	ax0 b y uw1 s f uh0 l
+abusenoun	ax0 b y uw1 s
 abuser	ax b y uw1 z er0
 abuser's	ax0 b y uw1 s er0 z
 abusers	ax b y uw1 z er0 z
 abuses	ax b y uw1 s ax z
+abuseverb	ax0 b y uw1 z
 abusing	ax b y uw1 z ih0 ng
 abusion	ah1 b y uw0 zh ax0 n
 abusive	ax b y uw1 s ih0 v
@@ -2766,7 +2768,11 @@ addiction	ax d ih1 k sh ax n
 addictions	ax d ih1 k sh ax n z
 addictive	ax d ih1 k t ih0 v
 addictiveness	ax0 d ih1 k t ih0 v n ax0 s
+addictnoun	ae1 d ih1 k t
 addicts	ax d ih1 k t s
+addictsnoun	ae1 d ih1 k t s
+addictsverb	ax0 d ih1 k t s
+addictverb	ax0 d ih1 k t
 addidas	ax d iy1 d ax s
 addidas's	ax d iy1 d ax s ih0 z
 addidases	ax d iy1 d ax s ih0 z
@@ -3515,7 +3521,9 @@ advocare	ae1 d v ax0 k eh1 r
 advocate	ae1 d v ax k ax t
 advocate's	ae1 d v ax k ax t s
 advocated	ae1 d v ax k ey1 t ax d
+advocatenoun	ae1 d v ax0 k ax0 t
 advocates	ae1 d v ax k ax t s
+advocateverb	ae1 d v ax0 k ey1 t
 advocating	ae1 d v ax k ey1 t ih0 ng
 advocation	ae1 d v ax k ey1 sh ax n
 advocatrice	ae1 d v ax0 k ah1 t r ih0 s
@@ -6747,9 +6755,11 @@ allyl	ae1 l aa0 ih0 l
 allylic	ax0 l ih1 l ih0 k
 allylsamarium	ae1 l aa0 ih0 l s ax0 m eh0 r iy0 ax0 m
 allyn	ae1 l ih0 n
+allynoun	ae1 l ay0
 allys	ae1 l ay0 z
 allyship	ae1 l aa0 ih0 sh ih0 p
 allyson	ae1 l ih0 s ax n
+allyverb	ax0 l ay1
 alm	aa1 m
 alma	ae1 l m ax
 alma's	ao1 l m ax0 z
@@ -7088,10 +7098,12 @@ alternapop	ao1 l t er0 n ah1 p aa0 p
 alternaria	ao1 l t er0 n eh1 r iy0 ax0
 alternarock	ao1 l t er0 n ah1 r aa0 k
 alternate	ao1 l t er0 n ax t
+alternateadj	ao1 l t er0 n ax0 t
 alternated	ao1 l t er0 n ey1 t ax d
 alternateen	ao1 l t er0 n ah1 t iy0 n
 alternately	ao1 l t er0 n ax t l iy0
 alternates	ao1 l t er0 n ey1 t s
+alternateverb	ao1 l t er0 n ey1 t
 alternating	ao1 l t er0 n ey1 t ih0 ng
 alternation	ao1 l t er0 n ey1 sh ax n
 alternations	ao1 l t er0 n ey1 sh ax0 n z
@@ -11078,10 +11090,12 @@ approbative	ae1 p r ax0 b ey0 ih0 t ih0 v
 appropes	ah1 p r ow0 uh0 p s
 appropiate	ax0 p r ow1 p ih0 ey1 t
 appropriate	ax p r ow1 p r iy0 ax t
+appropriateadj	ax0 p r ow1 p r iy0 ax0 t
 appropriated	ax p r ow1 p r iy0 ey1 t ih0 d
 appropriately	ax p r ow1 p r iy0 ih0 t l iy0
 appropriateness	ax p r ow1 p r iy0 ax t n ax s
 appropriates	ax p r ow1 p r iy0 ey1 t s
+appropriateverb	ax0 p r ow1 p r iy0 ey1 t
 appropriating	ax p r ow1 p r iy0 ey1 t ih0 ng
 appropriation	ax p r ow1 p r iy0 ey1 sh ax n
 appropriations	ax p r ow1 p r iy0 ey1 sh ax n z
@@ -11103,9 +11117,11 @@ approximal	ax0 p r aa1 k s ih0 m ax0 l
 approximant	ax0 p r aa1 k s ax0 m ax0 n t
 approximants	ax0 p r aa1 k s ih0 m ax0 n t s
 approximate	ax p r aa1 k s ax m ax t
+approximateadj	ax0 p r aa1 k s ax0 m ax0 t
 approximated	ax p r aa1 k s ax m ey1 t ax d
 approximately	ax p r aa1 k s ax m ax t l iy0
 approximates	ax p r aa1 k s ax m ax t s
+approximateverb	ax0 p r aa1 k s ax0 m ey1 t
 approximating	ax p r aa1 k s ih0 m ey1 t ih0 ng
 approximation	ax p r aa1 k s ax m ey1 sh ax n
 approximations	ax p r aa1 k s ax m ey1 sh ax n z
@@ -13824,8 +13840,10 @@ associa	ax0 s ow1 sh ax0
 associate	ax s ow1 s iy0 ax t
 associate's	ax s ow1 s iy0 ax t s
 associated	ax s ow1 s iy0 ey1 t ax d
+associatenoun	ax0 s ow1 sh iy0 ax0 t
 associates	ax s ow1 s iy0 ih0 t s
 associateship	ax0 s ow1 s ih0 ey1 t sh ih0 p
+associateverb	ax0 s ow1 sh iy0 ey1 t
 associati	ax0 s ow1 s ih0 aa1 t iy0
 associating	ax s ow1 s iy0 ey1 t ih0 ng
 association	ax s ow1 s iy0 ey1 sh ax n
@@ -19474,6 +19492,7 @@ bassline	b ey1 ih0 s l aa0 ih0 n
 basslines	b ey1 ih0 s l aa0 ih0 n z
 bassman	b ae1 s m ax n
 bassmaster	b ae1 s m ae0 s t er0
+bassmusic	b ey1 s
 bassnectar	b ae1 s n eh0 k t er0
 basso	b ae1 s ow0
 basson	b ae1 s ax0 n
@@ -28459,6 +28478,7 @@ bow's	b ow1 z
 bowar	b ow1 er0
 boward	b ow1 er0 d
 bowater	b aw1 ah1 t er0
+bowbend	b aw1
 bowcan	b ow1 k ax n
 bowden	b ow1 d ax n
 bowden's	b ow1 d ax0 n z
@@ -28542,6 +28562,7 @@ bowness	b ow1 n ax0 s
 bowpicker	b aa1 uh0 p ih0 k ax0
 bowra	b ow1 r ax0
 bowral	b ow1 r ax0 l
+bowribbon	b ow1
 bowrider	b aa1 uh0 r aa0 ih0 d ax0
 bowring	b ow1 r ih0 ng
 bowron	b ow1 r ax n
@@ -43547,6 +43568,7 @@ clorox	k l ao1 r aa0 k s
 clos	k l aa1 s
 close	k l ow1 s
 close's	k l ow1 s ih0 z
+closeadj	k l ow1 s
 closeby	k l ow1 s b iy0
 closed	k l ow1 z d
 closedown	k l ow1 z d aw1 n
@@ -43565,6 +43587,7 @@ closeted	k l aa1 z ax t ih0 d
 closets	k l aa1 z ax t s
 closeup	k l ow1 s ah1 p
 closeups	k l ow1 s ah1 p s
+closeverb	k l ow1 z
 closh	k l aa1 sh
 closin	k l aa1 s ih0 n
 closing	k l ow1 z ih0 ng
@@ -45307,9 +45330,11 @@ combating	k ax m b ae1 t ih0 ng
 combative	k ax m b ae1 t ih0 v
 combativeness	k ax m b ae1 t ih0 v n ax s
 combatives	k ax0 m b ae1 t ih0 v z
+combatnoun	k aa1 m b ae0 t
 combats	k ax m b ae1 t s
 combatted	k aa1 m b ae0 t ih0 d
 combatting	k ax m b ae1 t ih0 ng
+combatverb	k ax0 m b ae1 t
 combe	k ow1 m
 combed	k ow1 m d
 combee	k aa1 m b iy1
@@ -46102,7 +46127,11 @@ compound's	k aa1 m p aw0 n d z
 compounded	k ax m p aw1 n d ax d
 compounder	k ah1 m p aa0 uh0 n d ax0
 compounding	k ax m p aw1 n d ih0 ng
+compoundnoun	k aa1 m p aw0 n d
 compounds	k aa1 m p aw0 n d z
+compoundsnoun	k aa1 m p aw0 n d z
+compoundsverb	k ax0 m p aw1 n d z
+compoundverb	k ax0 m p aw1 n d
 compr	k aa1 m p er0
 compra	k ax0 m p r ae1
 compre	k ax0 m p r eh1
@@ -46589,12 +46618,14 @@ conduction	k ax n d ah1 k sh ax n
 conductive	k ax n d ah1 k t ih0 v
 conductivities	k aa0 n d ax0 k t ih1 v ih0 t iy0 z
 conductivity	k aa1 n d ah1 k t ih1 v ax t iy0
+conductnoun	k aa1 n d ax0 k t
 conductor	k ax n d ah1 k t er0
 conductor's	k ax0 n d ah1 k t er0 z
 conductors	k ax n d ah1 k t er0 z
 conductrices	k aa0 n d ah1 k t r ih0 s iy1 z
 conductrix	k aa0 n d ah1 k t r ih0 k s
 conducts	k ax n d ah1 k t s
+conductverb	k aa0 n d ah1 k t
 conduit	k aa1 n d uw0 ih0 t
 conduits	k aa1 n d uw0 ax t s
 condulet	k aa0 n d y uh1 l ih0 t
@@ -46748,8 +46779,12 @@ conflicted	k ax n f l ih1 k t ih0 d
 conflicting	k ax n f l ih1 k t ih0 ng
 confliction	k ax0 n f l ih1 k sh ax0 n
 conflictive	k ax0 n f l ih1 k t ih0 v
+conflictnoun	k aa1 n f l ih0 k t
 conflicts	k ax n f l ih1 k t s
+conflictsnoun	k aa1 n f l ih0 k t s
+conflictsverb	k ax0 n f l ih1 k t s
 conflictual	k ax0 n f l ih1 k t sh uw0 ax0 l
+conflictverb	k ax0 n f l ih1 k t
 conflow	k ah1 n f l ow0 uh0
 confluence	k aa1 n f l uw0 ax n s
 confluences	k aa1 n f l uw0 ax0 n s ih0 z
@@ -47312,8 +47347,10 @@ consolatrix	k aa1 n s ax0 l ey0 ih0 t r ih0 k s
 console	k aa1 n s ow0 l
 console's	k aa1 n s ow0 l z
 consoled	k ax n s ow1 l d
+consolenoun	k aa1 n s ow0 l
 consoler	k ah1 n s ow0 uh0 l er0
 consoles	k ax n s ow1 l z
+consoleverb	k ax0 n s ow1 l
 consoli	k ow0 n s ow1 l iy0
 consolidate	k ax n s aa1 l ih0 d ey1 t
 consolidated	k ax n s aa1 l ax d ey1 t ax d
@@ -47647,7 +47684,11 @@ contestants	k ax n t eh1 s t ax n t s
 contestation	k aa1 n t eh0 s t ey0 ih0 sh ax0 n
 contested	k ax n t eh1 s t ax d
 contesting	k ax n t eh1 s t ih0 ng
+contestnoun	k aa1 n t eh0 s t
 contests	k aa1 n t eh0 s t s
+contestsnoun	k aa1 n t eh0 s t s
+contestsverb	k ax0 n t eh1 s t s
+contestverb	k ax0 n t eh1 s t
 context	k aa1 n t eh0 k s t
 contexts	k aa1 n t eh1 k s t s
 contextual	k aa1 n t eh1 k s ch uw1 ax l
@@ -47750,14 +47791,18 @@ contracting	k aa1 n t r ae0 k t ih0 ng
 contraction	k ax n t r ae1 k sh ax n
 contractionary	k ax n t r ae1 k sh ax n eh0 r iy0
 contractions	k ax n t r ae1 k sh ax n z
+contractnoun	k aa1 n t r ae1 k t
 contractor	k aa1 n t r ae1 k t er0
 contractor's	k aa1 n t r ae1 k t er0 z
 contractors	k aa1 n t r ae1 k t er0 z
 contracts	k aa1 n t r ae1 k t s
+contractsnoun	k aa1 n t r ae1 k t s
+contractsverb	k ax0 n t r ae1 k t s
 contractual	k ax n t r ae1 k ch uw0 ax l
 contractually	k ax n t r ae1 k ch uw0 ax l iy0
 contracture	k ah1 n t r ae0 k t y uh0 ax0
 contractures	k ax0 n t r ae1 k ch er0 z
+contractverb	k ax0 n t r ae1 k t
 contradict	k aa1 n t r ax d ih1 k t
 contradicted	k aa1 n t r ax d ih1 k t ax d
 contradicting	k aa1 n t r ax d ih1 k t ih0 ng
@@ -47969,8 +48014,12 @@ convertibility	k aa1 n v er0 t ih0 b ih1 l ih0 t iy0
 convertible	k ax n v er1 t ax b ax l
 convertibles	k ax n v er1 t ax b ax l z
 converting	k ax n v er1 t ih0 ng
+convertnoun	k aa1 n v er0 t
 convertor	k ax0 n v er1 t er0
 converts	k aa1 n v er0 t s
+convertsnoun	k aa1 n v er0 t s
+convertsverb	k ax0 n v er1 t s
+convertverb	k ax0 n v er1 t
 convery	k aa1 n v er0 iy0
 convex	k ax n v eh1 k s
 convexity	k ax0 n v eh1 k s ih0 t iy0
@@ -47994,7 +48043,11 @@ convicted	k ax n v ih1 k t ax d
 convicting	k ax n v ih1 k t ih0 ng
 conviction	k ax n v ih1 k sh ax n
 convictions	k ax n v ih1 k sh ax n z
+convictnoun	k aa1 n v ih0 k t
 convicts	k aa1 n v ih0 k t s
+convictsnoun	k aa1 n v ih0 k t s
+convictsverb	k ax0 n v ih1 k t s
+convictverb	k ax0 n v ih1 k t
 convient	k ax0 n v iy1 ax0 n t
 conville	k ow1 n v ih0 l
 convince	k ax n v ih1 n s
@@ -55961,7 +56014,11 @@ decr	d eh1 k er0
 decrane	d ax k r ey1 n
 decrease	d ih0 k r iy1 s
 decreased	d ih0 k r iy1 s t
+decreasenoun	d iy1 k r iy1 s
 decreases	d ih0 k r iy1 s ax z
+decreasesnoun	d iy1 k r iy1 s ih0 z
+decreasesverb	d ih0 k r iy1 s ax0 z
+decreaseverb	d ih0 k r iy1 s
 decreasing	d ih0 k r iy1 s ih0 ng
 decreasingly	d iy1 k r iy0 s ih0 ng l iy0
 decree	d ih0 k r iy1
@@ -56225,9 +56282,13 @@ defection	d ih0 f eh1 k sh ax n
 defections	d ih0 f eh1 k sh ax n z
 defective	d ih0 f eh1 k t ih0 v
 defectives	d ih0 f eh1 k t ih0 v z
+defectnoun	d iy1 f eh0 k t
 defector	d ih0 f eh1 k t er0
 defectors	d ih0 f eh1 k t er0 z
 defects	d ih1 f eh1 k t
+defectsnoun	d iy1 f eh0 k t s
+defectsverb	d ih0 f eh1 k t s
+defectverb	d ih0 f eh1 k t
 defed	d iy0 f eh1 d
 defee	d eh1 f iy0
 defelice	d ih0 f eh1 l ih0 s
@@ -56847,7 +56908,9 @@ deleeuw	d eh1 l iy0 uw0
 delegate	d eh1 l ax g ey1 t
 delegate's	d eh1 l ih0 g ax t s
 delegated	d eh1 l ax g ey1 t ax d
+delegatenoun	d eh1 l ax0 g ax0 t
 delegates	d eh1 l ax g ey1 t s
+delegateverb	d eh1 l ax0 g ey1 t
 delegating	d eh1 l ax g ey1 t ih0 ng
 delegation	d eh1 l ax g ey1 sh ax n
 delegation's	d eh1 l ax g ey1 sh ax n z
@@ -58550,6 +58613,8 @@ deserting	d eh1 z er0 t ih0 ng
 desertion	d ih0 z er1 sh ax n
 desertions	d ih0 z er1 sh ax n z
 deserts	d eh1 z er0 t s
+deserttravel	d eh1 z er0 t
+desertverb	d ih0 z er1 t
 deserve	d ih0 z er1 v
 deserved	d ih0 z er1 v d
 deservedly	d ih0 z er1 v ax d l iy0
@@ -60344,7 +60409,11 @@ digesting	d ay0 jh eh1 s t ih0 ng
 digestion	d ay0 jh eh1 s ch ax n
 digestive	d ay0 jh eh1 s t ih0 v
 digestives	d ay0 jh eh1 s t ih0 v z
+digestnoun	d ay1 jh eh0 s t
 digests	d ay0 jh eh1 s t s
+digestsnoun	d ay1 jh eh0 s t s
+digestsverb	d ay1 jh eh1 s t s
+digestverb	d ay0 jh eh1 s t
 digg	d ih1 g
 digga	d ih1 g ax
 digged	d ih1 g d
@@ -61464,7 +61533,11 @@ discounted	d ih1 s k aw1 n t ih0 d
 discounter	d ih1 s k aw1 n t er0
 discounters	d ih0 s k aw1 n t er0 z
 discounting	d ih1 s k aw1 n t ih0 ng
+discountnoun	d ih1 s k aw0 n t
 discounts	d ih0 s k aw1 n t s
+discountsnoun	d ih1 s k aw1 n t s
+discountsverb	d ih0 s k aw1 n t s
+discountverb	d ih0 s k aw1 n t
 discourage	d ih0 s k er1 ih0 jh
 discouraged	d ih0 s k er1 ax jh d
 discouragement	d ih0 s k er1 ih0 jh m ax n t
@@ -66098,7 +66171,9 @@ duplexes	d uw1 p l eh0 k s ih0 z
 duplicarius	d y uw1 p l ih0 k eh1 r iy0 ax0 s
 duplicate	d uw1 p l ax k ax t
 duplicated	d uw1 p l ih0 k ey1 t ih0 d
+duplicatenoun	d uw1 p l ax0 k ax0 t
 duplicates	d y uw1 p l ax k ey1 t s
+duplicateverb	d uw1 p l ax0 k ey1 t
 duplicating	d uw1 p l ih0 k ey1 t ih0 ng
 duplication	d y uw1 p l ax k ey1 sh ax n
 duplications	d uw1 p l ih0 k ey1 sh ax n z
@@ -72798,7 +72873,9 @@ estima	eh1 s t ih0 m ax0
 estimable	eh1 s t ax m ax b ax l
 estimate	eh1 s t ax m ax t
 estimated	eh1 s t ax m ey1 t ax d
+estimatenoun	eh1 s t ax0 m ax0 t
 estimates	eh1 s t ax m ax t s
+estimateverb	eh1 s t ax0 m ey1 t
 estimating	eh1 s t ax m ey1 t ih0 ng
 estimation	eh1 s t ax m ey1 sh ax n
 estimations	eh1 s t ax m ey1 sh ax n z
@@ -74170,7 +74247,9 @@ excusable	ih0 k s k y uw1 z ax b ax l
 excusation	eh1 k s k y uw0 z ey0 ih0 sh ax0 n
 excuse	ih0 k s k y uw1 s
 excused	ih0 k s k y uw1 z d
+excusenoun	ih0 k s k y uw1 s
 excuses	ih0 k s k y uw1 s ih0 z
+excuseverb	ih0 k s k y uw1 z
 excusing	ih0 k s k y uw1 z ih0 ng
 exe	eh1 k s
 exec	eh1 g z eh1 k
@@ -74891,9 +74970,13 @@ extraction	ih0 k s t r ae1 k sh ax n
 extractions	ih0 k s t r ae1 k sh ax n z
 extractive	ih0 k s t r ae1 k t ih0 v
 extractives	eh0 k s t r ae1 k t ih0 v z
+extractnoun	eh1 k s t r ae1 k t
 extractor	ih1 k s t r ae0 k t er0
 extractors	eh1 k s t r ae0 k t er0 z
 extracts	ih0 k s t r ae1 k t s
+extractsnoun	eh1 k s t r ae1 k t s
+extractsverb	ih0 k s t r ae1 k t s
+extractverb	ih0 k s t r ae1 k t
 extracurricular	eh1 k s t r ax k er0 ih1 k y ax l er0
 extracurriculars	eh1 k s t r ax0 k er0 r ih1 k y uh0 l er0 z
 extradimensional	eh1 k s t r ax0 d ih0 m eh1 n sh ax0 n ax0 l
@@ -91310,7 +91393,9 @@ graduand	g r ae1 d y uw0 ae1 n d
 graduate	g r ae1 jh ax w ax t
 graduate's	g r ae1 jh uw0 ax0 t z
 graduated	g r ae1 jh uw0 ey1 t ih0 d
+graduatenoun	g r ae1 jh uw0 ax0 t
 graduates	g r ae1 jh ax w ax t s
+graduateverb	g r ae1 jh uw0 ey1 t
 graduating	g r ae1 jh ax w ey1 t ih0 ng
 graduation	g r ae1 jh uw0 ey1 sh ax n
 graduations	g r ae1 jh uw0 ey1 sh ax n z
@@ -103561,6 +103646,7 @@ housemate's	hh aw1 s m ey0 t z
 housemates	hh aw1 s m ey0 t s
 housemother	hh ah1 uh0 s m ah0 dh er0
 housen	hh aw1 s ax n
+housenoun	hh aw1 s
 houseplant	hh aa1 uh0 s p l ae0 n t
 houseplants	hh aw1 s p l ax0 n t s
 houser	hh aw1 z er0
@@ -103570,6 +103656,7 @@ housesitting	hh aw1 s s ih0 t ih0 ng
 housetop	hh aa1 uh0 s t aa0 p
 housetrain	hh aa1 uh0 s t r ey0 ih0 n
 housetrained	hh aw1 s t r ey0 n d
+houseverb	hh aw1 z
 houseware	hh aw1 s w eh1 r
 housewares	hh aw1 s w eh1 r z
 housewarming	hh aw1 s w aa1 m ih0 ng
@@ -107271,7 +107358,11 @@ implantation	ih0 m p l ae1 n t ey1 sh ax n
 implantations	ih1 m p l ax0 n t ey1 sh ax0 n z
 implanted	ih0 m p l ae1 n t ih0 d
 implanting	ih0 m p l ae1 n t ih0 ng
+implantnoun	ih1 m p l ae1 n t
 implants	ih0 m p l ae1 n t s
+implantsnoun	ih1 m p l ae1 n t s
+implantsverb	ih1 m p l ae1 n t s
+implantverb	ih1 m p l ae1 n t
 implausibility	ih0 m p l ao1 z ih0 b ih1 l ih0 t iy0
 implausible	ih0 m p l ao1 z ax b ax l
 implausibly	ih0 m p l ao1 z ax b l iy0
@@ -107337,12 +107428,16 @@ imported	ih0 m p ao1 r t ih0 d
 importer	ih0 m p ao1 r t er0
 importers	ih0 m p ao1 r t er0 z
 importing	ih0 m p ao1 r t ih0 ng
+importnoun	ih1 m p ao1 r t
 imports	ih0 m p ao1 r t s
+importsnoun	ih1 m p ao1 r t s
+importsverb	ih1 m p ao1 r t s
 importunacy	ih1 m p ao0 t y uw1 n ax0 s iy0
 importunate	ih1 m p ao0 r t y uw0 n ey0 ih0 t
 importune	ih1 m p ao0 r t uw1 n
 importuning	ih1 m p ao0 r t uw1 n ih0 ng
 importunity	ih1 m p ax0 r t y uw1 n ih0 t iy0
+importverb	ih1 m p ao1 r t
 imposable	ih1 m p ax0 uh0 z ax0 b ax0 l
 impose	ih0 m p ow1 z
 imposed	ih0 m p ow1 z d
@@ -107923,7 +108018,11 @@ increa	ih0 ng k r iy1 ax0
 increas	ih0 ng k r iy1 ax0 z
 increase	ih0 n k r iy1 s
 increased	ih0 n k r iy1 s t
+increasenoun	ih1 n k r iy1 s
 increases	ih0 n k r iy1 s ax z
+increasesnoun	ih1 n k r iy1 s ih0 z
+increasesverb	ih0 n k r iy1 s ax0 z
+increaseverb	ih1 n k r iy1 s
 increasing	ih0 n k r iy1 s ih0 ng
 increasingly	ih0 n k r iy1 s ih0 ng l iy0
 incredible	ih0 n k r eh1 d ax b ax l
@@ -109361,7 +109460,11 @@ inserting	ih0 n s er1 t ih0 ng
 insertion	ih0 n s er1 sh ax n
 insertional	ih0 n s er1 sh ax0 n ax0 l
 insertions	ih0 n s er1 sh ax0 n z
+insertnoun	ih1 n s er1 t
 inserts	ih0 n s er1 t s
+insertsnoun	ih1 n s er1 t s
+insertsverb	ih1 n s er1 t s
+insertverb	ih1 n s er1 t
 inservice	ih0 n s er1 v ih0 s
 insession	ih0 n s eh1 sh ax0 n
 insessorial	ih0 n s eh0 s ao1 r ih0 ax0 l
@@ -109667,7 +109770,11 @@ insult	ih0 n s ah1 l t
 insulted	ih0 n s ah1 l t ih0 d
 insulting	ih0 n s ah1 l t ih0 ng
 insultingly	ih0 n s ah1 l t ih0 ng l iy0
+insultnoun	ih1 n s ah1 l t
 insults	ih1 n s ax l t s
+insultsnoun	ih1 n s ah1 l t s
+insultsverb	ih1 n s ah1 l t s
+insultverb	ih1 n s ah1 l t
 insuperable	ax n s uw1 p er ax b ax l
 insupportable	ih0 n s ax p ao1 r t ax b ax l
 insur	ih0 n s er1
@@ -110681,6 +110788,7 @@ invades	ih0 n v ey1 d z
 invading	ih0 n v ey1 d ih0 ng
 invagination	ih0 n v ae1 jh ih0 n ey1 sh ax0 n
 invalid	ih1 n v ax l ax d
+invalidadj	ih0 n v ae1 l ax0 d
 invalidate	ih0 n v ae1 l ih0 d ey1 t
 invalidated	ih0 n v ae1 l ax d ey1 t ax d
 invalidates	ih0 n v ae1 l ih0 d ey1 t s
@@ -110689,6 +110797,7 @@ invalidation	ih0 n v ae1 l ax d ey1 sh ax n
 invalided	ih0 n v ae1 l ay0 d ih0 d
 invalides	ih0 n v ae1 l ay0 d z
 invalidity	ih0 n v ax0 l ih1 d ih0 t iy0
+invalidnoun	ih1 n v ax0 l ax0 d
 invalids	ih1 n v ax l ax d z
 invaluable	ih0 n v ae1 l y ax b ax l
 invariable	ih1 n v eh1 r iy0 ax b ax l
@@ -126012,6 +126121,7 @@ leadingham	l iy1 d ih0 ng hh ae1 m
 leadless	l iy1 d l ax0 s
 leadlight	l eh1 d l aa0 ih0 t
 leadman	l iy1 d m ax0 n
+leadmetal	l eh1 d
 leadoff	l iy1 d ao1 f
 leadon	l eh1 d ax0 n
 leads	l iy1 d z
@@ -129696,6 +129806,7 @@ live	l ay1 v
 live's	l ay1 v z
 liveability	l ih1 v ax0 b ih1 l ih0 t iy0
 liveable	l ih1 v ax0 b ax0 l
+liveadj	l ay1 v
 liveblog	l ay1 v b l aa0 g
 livechat	l ay1 v ch ae0 t
 lived	l ih1 v d
@@ -129754,7 +129865,9 @@ livestreamed	l ay1 v s t r iy0 m d
 livestreaming	l ay1 v s t r iy0 m ih0 ng
 livestreams	l ay1 v s t r iy0 m z
 livestrong	l ay1 v s t r ao0 ng
+livesverb	l ih1 v z
 liveth	l ay1 v th
+liveverb	l ih1 v
 livewell	l ay1 v w eh0 l
 livewire	l ay1 v w ay0 er0
 livezey	l ih1 v ih0 z iy0
@@ -144442,6 +144555,7 @@ minuta	m ih1 n uw0 t ax0
 minutary	m ih1 n y ax0 t eh1 r iy0
 minute	m ih1 n ax t
 minute's	m ih1 n ax t s
+minuteadj	m ay0 n uw1 t
 minuted	m ih1 n ih0 t ih0 d
 minutely	m ih1 n ax t l iy0
 minuteman	m ih1 n ax t m ae1 n
@@ -145843,9 +145957,11 @@ moden	m ow1 d ax n
 modena	m ow0 d eh1 n ax
 moder	m ow1 d er0
 moderate	m aa1 d er0 ax t
+moderateadj	m aa1 d er0 ax0 t
 moderated	m aa1 d er0 ey1 t ih0 d
 moderately	m aa1 d er0 ax t l iy0
 moderates	m aa1 d er0 ax t s
+moderateverb	m aa1 d er0 ey1 t
 moderating	m aa1 d er0 ey1 t ih0 ng
 moderation	m aa1 d er0 ey1 sh ax n
 moderato	m aa1 d er0 r aa1 t ow0
@@ -157405,9 +157521,13 @@ objectivism	aa0 b jh eh1 k t ih0 v ih1 z ax0 m
 objectivist	aa0 b jh eh1 k t ih0 v ih1 s t
 objectivists	aa0 b jh eh1 k t ih0 v ih1 s t s
 objectivity	aa1 b jh eh0 k t ih1 v ih0 t iy0
+objectnoun	aa1 b jh eh0 k t
 objector	ax b jh eh1 k t er0
 objectors	ax b jh eh1 k t er0 z
 objects	aa1 b jh eh0 k t s
+objectsnoun	aa1 b jh eh0 k t s
+objectsverb	ax0 b jh eh1 k t s
+objectverb	ax0 b jh eh1 k t
 objet	ow1 uh0 b zh ey0 ih0
 objets	ow1 uh0 b zh ey0 ih0 z
 oblak	aa1 b l ax k
@@ -167429,9 +167549,11 @@ perfections	p er0 f eh1 k sh ax0 n z
 perfective	p ax0 f eh1 k t ih0 v
 perfectly	p er1 f ax k t l iy0
 perfectness	p er0 f eh1 k t n ax0 s
+perfectnoun	p er1 f ih1 k t
 perfecto	p ah1 f eh0 k t ax0 uh0
 perfector	p er0 f eh1 k t er0
 perfects	p er1 f eh0 k t s
+perfectverb	p er0 f eh1 k t
 perfekt	p er1 f eh0 k t
 perfer	p er1 f er0
 perfetti	p er0 f eh1 t iy0
@@ -167714,10 +167836,14 @@ permissions	p er0 m ih1 sh ax n z
 permissive	p er0 m ih1 s ih0 v
 permissiveness	p er0 m ih1 s ih0 v n ax s
 permit	p er0 m ih1 t
+permitnoun	p er1 m ih1 t
 permits	p er0 m ih1 t s
+permitsnoun	p er1 m ih1 t s
+permitsverb	p er0 m ih1 t s
 permitted	p er0 m ih1 t ax d
 permitting	p er0 m ih1 t ih0 ng
 permittivity	p er0 m ih0 t ih1 v ih0 t iy0
+permitverb	p er0 m ih1 t
 permo	p er1 m ow0
 permount	p er1 m aw1 n t
 perms	p er1 m z
@@ -172556,11 +172682,13 @@ polis	p ow1 l ax s
 polisario	p ow1 l ih0 s eh1 r iy0 ow0
 polisci	p ax0 l ih1 s k ay0
 polish	p aa1 l ih0 sh
+polishcountry	p ow1 l ih0 sh
 polished	p aa1 l ih0 sh t
 polisher	p aa1 l ih0 sh er0
 polishers	p aa1 l ih0 sh er0 z
 polishes	p aa1 l ih0 sh ih0 z
 polishing	p aa1 l ih0 sh ih0 ng
+polishverb	p aa1 l ih0 sh
 polistes	p ah1 l ih0 s t iy0 z
 polit	p aa1 l ih0 t
 politano	p ow0 l iy0 t aa1 n ow0
@@ -175386,7 +175514,11 @@ presenting	p r ih0 z eh1 n t ih0 ng
 presentism	p r ih0 z eh1 n t ih0 z ax0 m
 presently	p r eh1 z ax n t l iy0
 presentment	p r iy0 z eh1 n t m ax n t
+presentnoun	p r eh1 z ax0 n t
 presents	p r eh1 z ax n t s
+presentsnoun	p r eh1 z ax0 n t s
+presentsverb	p r iy0 z eh1 n t s
+presentverb	p r iy0 z eh1 n t
 preservation	p r eh1 z er0 v ey1 sh ax n
 preservationist	p r eh1 z er0 v ey1 sh ax n ih0 s t
 preservationists	p r eh1 z er0 v ey1 sh ax n ih0 s t s
@@ -176339,10 +176471,12 @@ produ	p r aa1 d uw0
 produc	p r ow0 d uw1 k
 produce	p r ax d uw1 s
 produced	p r ax d uw1 s t
+producenoun	p r ow1 d uw0 s
 producer	p r ax d uw1 s er0
 producer's	p r ax d uw1 s er0 z
 producers	p r ax d uw1 s er0 z
 produces	p r ax d uw1 s ax z
+produceverb	p r ax0 d uw1 s
 producible	p r ax0 d uw1 s ih0 b ax0 l
 producing	p r ax d uw1 s ih0 ng
 producorial	p r ow1 uh0 d uw0 s ow0 r iy0 ax0 l
@@ -176543,7 +176677,9 @@ progressiveness	p r ax0 g r eh1 s ih0 v n ax0 s
 progressives	p r aa0 g r eh1 s ih0 v z
 progressivism	p r ow1 uh0 g r eh0 s ih0 v ih0 z ax0 m
 progressivity	p r aa1 g r eh0 s ih1 v ax t iy0
+progressnoun	p r aa1 g r eh1 s
 progresso	p r ax0 g r eh1 s ow0
+progressverb	p r ax0 g r eh1 s
 progs	p r aa1 g z
 prohaska	p r ax hh aa1 s k ax
 prohibit	p r ow0 hh ih1 b ax t
@@ -176579,9 +176715,13 @@ projections	p r ax jh eh1 k sh ax n z
 projective	p r ax jh eh1 k t ih0 v
 projectivise	p r aa1 d zh eh0 k t ih0 v aa0 ih0 z
 projectivize	p r aa1 d zh eh0 k t ih0 v aa0 ih0 z
+projectnoun	p r aa1 jh eh0 k t
 projector	p r ax jh eh1 k t er0
 projectors	p r ax jh eh1 k t er0 z
 projects	p r aa1 jh eh0 k t s
+projectsnoun	p r aa1 jh eh0 k t s
+projectsverb	p r ax0 jh eh1 k t s
+projectverb	p r ax0 jh eh1 k t
 projekt	p r ow1 jh ax0 k t
 projet	p r aa1 jh eh0 t
 projeto	p r aa0 jh iy1 t ow0
@@ -177152,9 +177292,13 @@ protester	p r ow1 t eh1 s t er0
 protester's	p r ax0 t eh1 s t er0 z
 protesters	p r ow1 t eh1 s t er0 z
 protesting	p r ax t eh1 s t ih0 ng
+protestnoun	p r ow1 t eh1 s t
 protestor	p r ax0 t eh1 s t er0
 protestors	p r ow1 t eh1 s t er0 z
 protests	p r ow1 t eh0 s t s
+protestsnoun	p r ow1 t eh1 s t s
+protestsverb	p r ax0 t eh1 s t s
+protestverb	p r ax0 t eh1 s t
 proteus	p r ow1 uh0 t iy0 ax0 s
 prothallus	p r ow1 th ae1 l ax s
 prothero	p r aa1 dh er0 ow1
@@ -182373,6 +182517,8 @@ readmore	r iy1 d m ao0 r
 readonly	r iy1 d ow1 n l iy0
 readout	r iy1 d aw1 t
 readouts	r iy1 d aw0 t s
+readpast	r eh1 d
+readpresent	r iy1 d
 reads	r iy1 d z
 readus	r eh1 d ih0 s
 ready	r eh1 d iy0
@@ -182677,9 +182823,13 @@ rebellious	r ih0 b eh1 l y ax s
 rebelliously	r ah1 b eh0 l y ax0 s l iy0
 rebelliousness	r ax b eh1 l iy0 ax s n ax s
 rebello	r eh0 b eh1 l ow0
+rebelnoun	r eh1 b ax0 l
 rebelo	r eh0 b eh1 l ow0
 rebels	r eh1 b ax l z
+rebelsnoun	r eh1 b ax0 l z
+rebelsverb	r ih0 b eh1 l z
 rebelution	r ih0 b ih0 l uw1 sh ax0 n
+rebelverb	r ih0 b eh1 l
 reber	r eh1 b er0
 rebert	r eh1 b er0 t
 rebetic	r ax0 b eh1 t ih0 k
@@ -182783,7 +182933,11 @@ recall	r iy1 k ao1 l
 recalled	r ih0 k ao1 l d
 recalling	r ih0 k ao1 l ih0 ng
 recallism	r iy1 k ao0 l ih1 z ax0 m
+recallnoun	r iy1 k ao1 l
 recalls	r iy1 k ao1 l z
+recallsnoun	r iy1 k ao1 l z
+recallsverb	r ih0 k ao1 l z
+recallverb	r ih0 k ao1 l
 recan	r iy0 k ae1 n
 recanati	r ih0 k ax0 n aa1 t iy0
 recant	r iy0 k ae1 n t
@@ -183177,8 +183331,12 @@ recording's	r ih0 k ao1 r d ih0 ng z
 recordings	r ih0 k ao1 r d ih0 ng z
 recordist	r ih0 k ao1 r d ih0 s t
 recordkeeping	r eh1 k er0 d k iy1 p ih0 ng
+recordnoun	r eh1 k er0 d
 records	r ax k ao1 r d z
 recordset	r ih0 k ao1 r d s eh0 t
+recordsnoun	r eh1 k er0 d z
+recordsverb	r ax0 k ao1 r d z
+recordverb	r ax0 k ao1 r d
 recore	r eh0 k ao1 r iy0
 recoton	r ih0 k ao1 t ih0 n
 recount	r iy0 k aw1 n t
@@ -184006,7 +184164,11 @@ refunded	r ih0 f ah1 n d ih0 d
 refunders	r ih0 f ah1 n d er0 z
 refunding	r ih0 f ah1 n d ih0 ng
 refundings	r iy1 f ah1 n d ih0 ng z
+refundnoun	r iy1 f ah1 n d
 refunds	r ih0 f ah1 n d z
+refundsnoun	r iy1 f ah1 n d z
+refundsverb	r ih0 f ah1 n d z
+refundverb	r ih0 f ah1 n d
 refurb	r iy0 f er1 b
 refurbish	r iy0 f er1 b ih0 sh
 refurbished	r iy0 f er1 b ih0 sh t
@@ -184655,7 +184817,11 @@ rejection	r ih0 jh eh1 k sh ax n
 rejectionist	r ih0 jh eh1 k sh ax n ih0 s t
 rejectionists	r ih0 jh eh1 k sh ax n ih0 s t s
 rejections	r ih0 jh eh1 k sh ax n z
+rejectnoun	r iy1 jh eh0 k t
 rejects	r ih0 jh eh1 k t s
+rejectsnoun	r iy1 jh eh0 k t s
+rejectsverb	r ih0 jh eh1 k t s
+rejectverb	r ih0 jh eh1 k t
 rejig	r ih0 jh ih1 g
 rejiggering	r iy0 jh ih1 g er0 ih0 ng
 rejoice	r ih0 jh oy1 s
@@ -185996,7 +186162,10 @@ reservoirs	r eh1 z er0 v w aa1 r z
 reset	r iy0 s eh1 t
 resetar	r eh1 s ih0 t er0
 reseting	r iy0 s eh1 t ih0 ng
+resetnoun	r iy1 s eh0 t
 resets	r iy0 s eh1 t s
+resetsnoun	r iy1 s eh0 t s
+resetsverb	r iy0 s eh1 t s
 resettable	r iy0 s eh1 t ax b ax l
 resetter	r iy0 s eh1 t er0
 resetting	r ih0 s eh1 t ih0 ng
@@ -186004,6 +186173,7 @@ resettle	r iy0 s eh1 t ax l
 resettled	r iy0 s eh1 t ax l d
 resettlement	r iy0 s eh1 t ax l m ax n t
 resettling	r ih0 s eh1 t ax0 l ih0 ng
+resetverb	r iy0 s eh1 t
 resh	r eh1 sh
 reshape	r iy0 sh ey1 p
 reshaped	r iy0 sh ey1 p t
@@ -190564,6 +190734,7 @@ rower	r ow1 er0
 rowers	r ow1 er0 z
 rowes	r ow1 z
 rowett	r ow1 ih0 t
+rowfight	r aw1
 rowhouse	r ow1 hh aw0 s
 rowhouses	r ow1 hh aw0 z ih0 z
 rowin	r ow1 ih0 n
@@ -197871,7 +198042,11 @@ segmental	s eh0 g m eh1 n t ax0 l
 segmentation	s eh1 g m ax n t ey1 sh ax n
 segmented	s eh1 g m eh1 n t ih0 d
 segmenting	s eh1 g m eh1 n t ih0 ng
+segmentnoun	s eh1 g m ax0 n t
 segments	s eh1 g m ax n t s
+segmentsnoun	s eh1 g m ax0 n t s
+segmentsverb	s eh1 g m eh1 n t s
+segmentverb	s eh1 g m eh1 n t
 segner	s eh1 g n er0
 segno	s eh1 g n ow0
 sego	s iy1 g ow1
@@ -198771,10 +198946,12 @@ sepang	s eh1 p ae0 ng
 separability	s eh1 p r ax0 b ih0 l ax0 t iy0
 separable	s eh1 p er0 r ax0 b ax0 l
 separate	s eh1 p er0 ey1 t
+separateadj	s eh1 p er0 ax0 t
 separated	s eh1 p er0 ey1 t ax d
 separately	s eh1 p er0 ax t l iy0
 separateness	s eh1 p er0 ax t n ax s
 separates	s eh1 p er0 ey1 t s
+separateverb	s eh1 p er0 ey1 t
 separating	s eh1 p er0 ey1 t ih0 ng
 separation	s eh1 p er0 ey1 sh ax n
 separations	s eh1 p er0 ey1 sh ax n z
@@ -213993,7 +214170,11 @@ subjectively	s ah0 b jh eh1 k t ih0 v l iy0
 subjectivism	s ah1 b jh ih0 k t ih1 v ih0 z ax0 m
 subjectivities	s ah1 b jh ih0 k t ih1 v ih0 t iy0 z
 subjectivity	s ax b jh eh0 k t ih1 v ih0 t iy0
+subjectnoun	s ah1 b jh ih0 k t
 subjects	s ax b jh eh1 k t s
+subjectsnoun	s ah1 b jh ih0 k t s
+subjectsverb	s ax0 b jh eh1 k t s
+subjectverb	s ax0 b jh eh1 k t
 subjoined	s ah1 b jh oy0 n d
 subjugate	s ax b jh ax g ey1 t
 subjugated	s ax b jh ax g ey1 t ax d
@@ -216052,10 +216233,14 @@ surveyed	s er0 v ey1 d
 surveyee	s er1 v ey0 ih0 iy0
 surveying	s er0 v ey1 ih0 ng
 surveymonkey	s er1 v ey1 m ah1 ng k iy0
+surveynoun	s er1 v ey1
 surveyor	s er0 v ey1 er0
 surveyor's	s er0 v ey1 er0 z
 surveyors	s er0 v ey1 er0 z
 surveys	s er0 v ey1 z
+surveysnoun	s er1 v ey1 z
+surveysverb	s er0 v ey1 z
+surveyverb	s er0 v ey1
 surview	s ax0 v y uw1
 survivability	s er0 v ay1 v ax b ih1 l ih0 t iy0
 survivable	s er0 v ay1 v ax b ax l
@@ -216123,7 +216308,11 @@ suspect's	s ax s p eh1 k t s
 suspected	s ax s p eh1 k t ax d
 suspecting	s ax s p eh1 k t ih0 ng
 suspectless	s ah0 s p eh1 k t l ax0 s
+suspectnoun	s ah1 s p eh1 k t
 suspects	s ax s p eh1 k t s
+suspectsnoun	s ah1 s p eh1 k t s
+suspectsverb	s ax0 s p eh1 k t s
+suspectverb	s ax0 s p eh1 k t
 suspend	s ax s p eh1 n d
 suspended	s ax s p eh1 n d ax d
 suspender	s ax s p eh1 n d er0
@@ -219660,8 +219849,10 @@ tears	t eh1 r z
 tearsheet	t eh1 ax0 sh iy0 t
 tearsome	t ih1 er0 s ax0 m
 tearstain	t ih1 ax0 s t ey0 ih0 n
+tearsverb	t eh1 r z
 teart	t ih1 er0 t
 teartness	t ih1 er0 t n ax0 s
+tearverb	t eh1 r
 teary	t ih1 r iy0
 teas	t iy1 z
 teasdale	t iy1 z d ey1 l
@@ -225095,10 +225286,12 @@ torment	t ao1 r m eh1 n t
 tormenta	t ao1 r m eh1 n t ax
 tormented	t ao1 r m eh1 n t ih0 d
 tormenting	t ao1 r m eh1 n t ih0 ng
+tormentnoun	t ao1 r m eh1 n t
 tormentor	t ao1 r m eh1 n t er0
 tormentors	t ao1 r m eh1 n t er0 z
 tormentress	t ao0 r m eh1 n t r ax0 s
 torments	t ao1 r m eh1 n t s
+tormentverb	t ao0 r m eh1 n t
 tormes	t ao1 r m z
 tormey	t ao1 r m iy0
 tormina	t ao1 r m ih0 n ax0
@@ -226205,6 +226398,7 @@ transferee	t r ae0 n s f er1 r iy0
 transferees	t r ae0 n s f er1 r iy0 z
 transference	t r ae0 n s f er1 ax n s
 transfering	t r ae0 n s f er1 ih0 ng
+transfernoun	t r ae1 n s f er0
 transferor	t r ae0 n s f er1 r er0
 transferrable	t r ae1 n s f er1 ax b ax l
 transferral	t r ae0 n s f er1 r ax0 l
@@ -226212,6 +226406,9 @@ transferred	t r ae0 n s f er1 d
 transferrin	t r ae0 n z f eh1 r ih0 n
 transferring	t r ae0 n s f er1 ih0 ng
 transfers	t r ae0 n s f er1 z
+transfersnoun	t r ae1 n s f er0 z
+transfersverb	t r ae0 n s f er1 z
+transferverb	t r ae0 n s f er1
 transferware	t r ae1 n s f ax0 w eh0 ax0
 transferwise	t r ae0 n s f er1 w ay0 z
 transfield	t r ae0 n s f iy1 l d
@@ -226425,7 +226622,11 @@ transporter	t r ae0 n s p ao1 r t er0
 transporters	t r ae0 n s p ao1 r t er0 z
 transportes	t r ae0 n s p ao1 r t s
 transporting	t r ae0 n s p ao1 r t ih0 ng
+transportnoun	t r ae1 n s p ao0 r t
 transports	t r ae0 n s p ao1 r t s
+transportsnoun	t r ae1 n s p ao0 r t s
+transportsverb	t r ae0 n s p ao1 r t s
+transportverb	t r ae0 n s p ao1 r t
 transposable	t r ae0 n s p ow1 z ax0 b ax0 l
 transpose	t r ae0 n s p ow1 z
 transposed	t r ae0 n s p ow1 z d
@@ -232944,8 +233145,12 @@ upcycling	ah1 p s aa0 ih0 k l ih0 ng
 update	ax p d ey1 t
 updateability	ah1 p d ey0 ih0 t ax0 b ih0 l ih0 t iy0
 updated	ax p d ey1 t ax d
+updatenoun	ah1 p d ey1 t
 updater	ah0 p d ey1 t er0
 updates	ax p d ey1 t s
+updatesnoun	ah1 p d ey1 t s
+updatesverb	ax0 p d ey1 t s
+updateverb	ax0 p d ey1 t
 updating	ax p d ey1 t ih0 ng
 updegraff	ah1 p d ih0 g r ax f
 updegrove	uw0 p d eh0 g r ow1 v iy0
@@ -233089,8 +233294,12 @@ upscaling	ah1 p s k ey0 l ih0 ng
 upsell	ah0 p s eh1 l
 upselling	ah0 p s eh1 l ih0 ng
 upset	ax p s eh1 t
+upsetnoun	ah1 p s eh1 t
 upsets	ax p s eh1 t s
+upsetsnoun	ah1 p s eh1 t s
+upsetsverb	ax0 p s eh1 t s
 upsetting	ax p s eh1 t ih0 ng
+upsetverb	ax0 p s eh1 t
 upshall	ah1 p sh ao0 l
 upshaw	ah1 p sh ao1
 upshift	ah1 p sh ih0 f t
@@ -233520,6 +233729,7 @@ uselton	y uw1 s ax l t ax n
 usen	y uw1 z ax0 n
 usenet	y uw1 z n eh1 t
 usenix	y uw1 z ax0 n ih1 k s
+usenoun	y uw1 s
 usepa	y uw1 z eh0 p ax0
 user	y uw1 z er0
 user's	y uw1 z er0 z
@@ -233533,6 +233743,7 @@ users	y uw1 z er0 z
 userspace	y uw1 z er0 s p ey1 s
 usery	y uw1 z er0 iy0
 uses	y uw1 s ax z
+useverb	y uw1 z
 usfa	ah1 s f ax0
 usfl	ah1 s f ax0 l
 usfs	ah1 s f s
@@ -243140,11 +243351,13 @@ windsurf	w ih1 n d s er0 f
 windsurfer	w ih1 n d s er0 f er0
 windsurfers	w ih1 n d s er0 f er0 z
 windsurfing	w ih1 n d s er0 f ih0 ng
+windsverb	w ay1 n d z
 windswept	w ih1 n s w eh1 p t
 windt	w ih1 n t
 windu	w ih1 n d uw0
 windup	w ay1 n d ah1 p
 windus	w ih1 n d ax0 s
+windverb	w ay1 n d
 windward	w ih1 n d w er0 d
 windy	w ih1 n d iy0
 wine	w ay1 n
@@ -244763,6 +244976,7 @@ woundable	w uw1 n d ax0 b ax0 l
 wounded	w uw1 n d ax d
 woundfucking	w uw1 n d f ah0 k ih0 ng
 wounding	w uw1 n d ih0 ng
+woundpast	w aw1 n d
 wounds	w uw1 n d z
 wout	w aw1 t
 wouter	w aw1 t er0

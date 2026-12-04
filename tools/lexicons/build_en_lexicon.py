@@ -71,11 +71,12 @@ def esp_word(w):
 
 
 lex, src = {}, {}
-for line in open(EXTRA, encoding="utf-8"):
-    line = line.split("#")[0].strip()
-    if not line: continue
-    w, p = line.split("\t")
-    lex[w.lower()] = p.split(); src[w.lower()] = "extra"
+for extra in EXTRA.split(","):           # en_extra.tsv,en_homographs.tsv
+    for line in open(extra, encoding="utf-8"):
+        line = line.split("#")[0].strip()
+        if not line: continue
+        w, p = line.split("\t")
+        lex[w.lower()] = p.split(); src[w.lower()] = "extra"
 
 for line in open(OLD, encoding="utf-8"):
     w, p = line.rstrip("\n").split("\t")

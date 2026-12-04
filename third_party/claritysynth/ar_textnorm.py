@@ -437,29 +437,43 @@ def _x_times(t, opts):
         return t
     period_words = r"(?:صباحا|صباحًا|صباحاً|مساء|مساءً|مساءا|ظهرا|ظهرًا|ليلا|ليلًا|فجرا|فجرًا|عصرا|عصرًا|ص|م)(?![\u0621-\u064A])"
 
+    def hour_name(hh):
+        # 2.1: one o'clock is الساعة الواحدة, not الأولى (the ordinal is for the first hour of a period)
+        return "الواحدة" if hh == 1 else _ordinal_def(hh, fem=True)
+
+    def day_part(h):
+        if h == 0:
+            return 12, "ليلا"
+        if h < 12:
+            return h, "صباحا"
+        if h == 12:
+            return 12, "ظهرا"
+        return h - 12, "مساء"
+
     def repl(m):
         h, mi = int(m.group(1)), int(m.group(2))
         if not (0 <= h <= 23 and 0 <= mi <= 59):
             return m.group(0)
         given = m.group(3)
-        if h == 0:
-            hh, period = 12, "منتصف الليل"
-        elif h < 12:
-            hh, period = h, "صباحا"
-        elif h == 12:
-            hh, period = 12, "ظهرا"
-        else:
-            hh, period = h - 12, "مساء"
+        # 2.1: twenty to and a quarter to are counted from the next hour: 12:45 is الواحدة إلا ربعا
+        to = {40: "إلا ثلثا", 45: "إلا ربعا", 50: "إلا عشر دقائق", 55: "إلا خمس دقائق"}.get(mi)
+        hh, period = day_part((h + 1) % 24 if to else h)
         if given:
             g = given.strip()
             period = {"ص": "صباحا", "م": "مساء"}.get(g, g)
-        base = "الساعة %s" % _ordinal_def(hh, fem=True)
-        if mi == 15:
+            if to and h % 12 == 11:          # 11:45 م is a quarter to midnight; 11:45 ص a quarter to noon
+                period = "ليلا" if period == "مساء" else "ظهرا"
+        # «الساعة الآن 1:00»: the word is already there, it is not said twice
+        said = re.search(r"ساعة(?:\s+\S+){0,2}\s*$", m.string[:m.start()])
+        base = ("" if said else "الساعة ") + hour_name(hh)
+        if to:
+            base += " " + to
+        elif mi == 15:
             base += " والربع"
+        elif mi == 20:
+            base += " والثلث"
         elif mi == 30:
             base += " والنصف"
-        elif mi == 45:
-            base += " إلا ربعا"
         elif mi == 1:
             base += " ودقيقة"
         elif mi == 2:
@@ -484,7 +498,6 @@ def _x_times(t, opts):
     t = re.sub(r"(?<![\d:])0:(\d{2})(?![\d:])", lambda m: dur(0, 0, int(m.group(1))), t)
     t = re.sub(r"((?:فيديو|مقطع|صوتية|صوتي|المدة|مدة|الطول|طول|أغنية|حلقة|بودكاست)[^\d\n]{0,12}?)(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])",
                lambda m: m.group(1) + dur(0, int(m.group(2)), int(m.group(3))), t)
-    t = re.sub(r"(?:ال)?ساعة\s+(?=\d{1,2}:\d{2})", "", t)
     return re.sub(r"(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])(\s*" + period_words + r")?", repl, t)
 
 

@@ -728,10 +728,10 @@ def _fr(text):
         return text
 
 
-def _en(text):
+def _en(text, homographs=False):
     try:
         from . import en_prep
-        return en_prep.prepare(text)
+        return en_prep.prepare(text, homographs=homographs)
     except Exception:
         log.error("Fasih: English front end failed", exc_info=True)
         return text
@@ -1308,13 +1308,14 @@ class SynthDriver(SynthDriver):
                             return
                     emit(primary if bilingual or not v else v, chunk)
                 elif bilingual:
-                    emit(primary, _en(chunk))
+                    emit(primary, _en(chunk))           # the bilingual language keeps its own English lexicon: no homograph keys
                 elif not v:
                     emit(primary, arabic_pipeline.latin_to_arabic(chunk))
                 elif fr:
                     emit(v, _fr(chunk))
                 elif self.__voice_languages.get(v, "").lower().startswith("en"):
-                    emit(v, _en(chunk))
+                    # homograph keys exist only in the American English lexicon (not British English's)
+                    emit(v, _en(chunk, homographs="gb" not in self.__voice_languages.get(v, "").lower()))
                 else:
                     emit(v, chunk)
 

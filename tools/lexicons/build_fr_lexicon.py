@@ -89,6 +89,17 @@ try:
 except ImportError:
     pass
 
+# homograph keys written by scripts/fr_prep.py when the sentence shows the reading (2.1)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+import fr_prep
+for w in fr_prep.ENT_VERBS:
+    if w in lex and lex[w].endswith("ɑ̃"):
+        lex[w + "vb"] = lex[w][:-2]; src[w + "vb"] = "homograph"        # ils président: the ent is silent
+for w in fr_prep.TIONS_VERBS:
+    if w in lex and lex[w].endswith("sjɔ̃"):
+        lex[w + "vb"] = lex[w][:-4] + "tjɔ̃"; src[w + "vb"] = "homograph"  # nous portions
+lex.update({"sixc": "si", "dixc": "di", "huitc": "ɥi", "touspron": "tus", "plusfin": "plys", "estpoint": "ɛst"})
+
 with open(OUT, "w", encoding="utf-8") as f:
     for w in sorted(lex):
         f.write(f"{w}\t/{lex[w]}/\n")

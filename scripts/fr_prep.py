@@ -245,6 +245,72 @@ def _tail(word):
 _PRON = {"il", "ils", "elle", "elles", "on", "en", "y", "je", "nous", "vous"}
 
 
+# ------------------------------------------------------------------ homographs
+# Words spelled alike, read differently: « les poules du couvent couvent », « ils président le comité », « nous
+# portions », « six livres » / « j'en ai six », « ils sont tous là », « à l'est », « en plus ». The words around
+# decide, and the word is replaced by a key of the French lexicon with the right reading (tools/lexicons/fr_extra.tsv
+# and build_fr_lexicon.py): présidentvb (the verb, ent silent), portionsvb (t, not s), sixc (si), touspron (tous with
+# its s), plusfin (plus with its s), estpoint (the east).
+ENT_VERBS = set("""président content différent excellent précédent violent parent couvent résident ferment influent excédent
+ émergent affluent divergent convergent adhérent référent confluent négligent expédient somnolent""".split())
+TIONS_VERBS = set("""relations actions formations stations options notions directions éditions infections promotions portions
+ exécutions auditions inventions injections affections objections contractions rations interceptions potions sécrétions exemptions
+ assertions adoptions acceptions prospections translations détections désertions mentions intentions exceptions""".split())
+SUBJ_PL = {"ils", "elles", "qui", "ne", "n'", "se", "s'", "y"}
+OBJ_PRON = {"le", "la", "les", "l'", "leur", "lui", "me", "m'", "te", "t'", "nous", "vous", "en"}
+DETERMINERS = set("le la les l' un une des du de d' ce cet cette ces mon ton son ma ta sa mes tes ses notre votre nos vos leur leurs "
+                  "quelques plusieurs chaque aucun aucune".split())
+NUM_SILENT = {"six": "sixc", "dix": "dixc", "huit": "huitc"}
+_CONS = set("bcdfgjklmnpqrstvwxzç")
+
+
+def _homographs(toks):
+    words = []                                  # (token index, lowercase word) or (None, None) at a boundary
+    for k, t in enumerate(toks):
+        if t[:1].isalpha() or t.startswith(LIAISON):
+            words.append((k, t.lower()))
+        elif not t.isspace() and any(c in t for c in ".!?;:,()«»\"–—"):
+            words.append((None, None))
+    for i, (k, w) in enumerate(words):
+        if k is None:
+            continue
+        p1 = words[i - 1][1] if i > 0 else None
+        p2 = words[i - 2][1] if i > 1 else None
+        n1 = words[i + 1][1] if i + 1 < len(words) else None
+        tail = w.split("'")[-1]
+        if tail in ENT_VERBS:
+            subj = p1 in SUBJ_PL or (p1 or "").endswith(("'ils", "'elles")) or p1 == tail or \
+                ((p1 or "")[-1:] in ("s", "x") and p1 not in DETERMINERS and p2 in DETERMINERS) or \
+                (p1 in OBJ_PRON and (p2 in SUBJ_PL or (p2 or "").endswith(("'ils", "'elles"))))
+            if subj and p1 not in DETERMINERS - OBJ_PRON:
+                toks[k] = toks[k] + "vb"
+        elif tail in TIONS_VERBS and p1 in ("nous", "‿znous"):
+            toks[k] = toks[k] + "vb"
+        elif tail in NUM_SILENT and n1 and n1[:1] in _CONS and n1 not in ("cents", "mille", "millions", "milliards") \
+                and not n1.startswith(LIAISON) and k + 2 < len(toks) and toks[k + 1] == " ":
+            toks[k] = NUM_SILENT[tail]          # six livres (si), dix jours (di), huit personnes (ɥi)
+        elif tail == "tous":
+            if n1 is None or n1 in ("les", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "deux", "trois", "ceux", "celles", "ceux-ci"):
+                pron = n1 is None and p1 is not None and p1 not in ("de", "pour", "après", "à")  # « ils sont tous. » « merci à tous » (tus)
+                pron = pron or (n1 is None and p1 in ("à", "pour", "de", "après", "nous", "vous", "eux"))
+            else:
+                pron = p1 in ("sont", "étaient", "seront", "ont", "avons", "avez", "sommes", "êtes", "nous", "vous", "eux", "ils",
+                              "elles", "proviennent", "viennent", "vont", "venus", "partis", "arrivés", "presque", "à", "pour", "de")
+            if pron:
+                toks[k] = "touspron"
+        elif tail == "plus":
+            neg = any(x in ("ne", "n'", "non", "ni") or (x or "").startswith(("n'",)) for _, x in words[max(0, i - 4):i])
+            if (n1 is None and not neg) or (p1 == "en" and not neg) or (p1 is None and n1 is None) or (p1 is None and toks[k][:1].isupper() is False and n1 is None):
+                toks[k] = "plusfin"
+            elif (p1 == "de" and n1 is None) or (p1 in (None,) and w == "plus" and n1 in ("de",) and False):
+                toks[k] = "plusfin"
+        elif w in ("l'est", "l'est-ce") and p1 in ("à", "de", "vers", "dans", "par", "depuis", "nord", "sud"):
+            toks[k] = "l'estpoint"
+        elif w == "est" and p1 in ("nord", "sud"):
+            toks[k] = "estpoint"
+    return toks
+
+
 def prepare(text):
     text = text.replace("’", "'").replace("ʼ", "'")
     for pat, rep in ABBR:
@@ -253,7 +319,7 @@ def prepare(text):
     text = re.sub(r"(?<=\d)[   .](?=\d{3}\b)", "", text)
     text = _symbols(text)
     text = _numbers(text)
-    toks = _TOKEN.findall(text)
+    toks = _homographs(_TOKEN.findall(text))
     for i, t in enumerate(toks):
         if not (t[:1].isalpha() or t.startswith(LIAISON)) or i + 2 >= len(toks):
             continue
