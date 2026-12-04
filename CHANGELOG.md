@@ -19,6 +19,7 @@ Eight new voices, each in two forms to download: compact and premium.
 
 ### Reading
 
+- **Newer Barq**: Barq, the diacritizer you can choose instead of Rawi, is updated to Shamseddin's release of December 2, 2026. It makes fewer diacritic mistakes, especially in case endings, and knows about 4,400 more words.
 - **No more silent sentences**: a sentence that began with punctuation was not spoken at all, often along with what came after it. This happened with text like «: "كان»، «... السلام عليكم», and when reading continuously, where a line could start with leftover punctuation such as «». يا» or «). قال», or numbers following «))].». Every word is now spoken, and the pause the punctuation stands for is kept. This affected the English voice too.
 
 ## 2.0

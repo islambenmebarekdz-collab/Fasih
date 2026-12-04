@@ -8,6 +8,8 @@ namespace tashkeel {
 constexpr uint32_t TASH_MAGIC = 0x48534154;
 constexpr uint32_t TASH_COMP_MAGIC = 0x48535A54; // "TSZH" lossless compressed container
 constexpr uint16_t TASH_COMP_DEFLATE = 1;
+constexpr uint16_t TASH_COMP_DEFLATE_PF = 2; // raw DEFLATE + TPF2 lossless structural pre-filter
+constexpr uint32_t TASH_PF_MAGIC = 0x32465054u; // "TPF2"
 constexpr uint16_t TASH_VERSION_2 = 2;
 constexpr uint16_t TASH_VERSION_3 = 3;
 constexpr uint16_t TASH_VERSION_4 = 4;

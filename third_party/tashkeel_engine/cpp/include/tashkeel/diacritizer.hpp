@@ -332,7 +332,7 @@ private:
     void build_oov(Ctx& ctx, Token& tok) const;
     void expand_cases(Ctx& ctx, Token& tok) const;
     void build_candidates(Ctx& ctx, Token& tok) const;
-    void finalize_cand(Cand& c, const uint8_t* syms, size_t n, const SurfaceInfo& si, uint8_t has_noun_lex) const;
+    void finalize_cand(Cand& c, const uint8_t* syms, size_t n, const SurfaceInfo& si, uint8_t has_noun_lex, bool forbid_suffix = false) const;
 
     void apply_unary_rules(Ctx& ctx, size_t idx) const;
     int32_t unary_rules(const Ctx& ctx, size_t idx, const Cand& c) const;
