@@ -48,6 +48,22 @@ def split_runs(line):
             out.append((eng, s))
     return out
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+def en_number(n):
+    """0..999 in English words (enough for keys and names like F10, MP3, A1, Windows 11)"""
+    n = int(n)
+    if n < 20: return _ONES[n]
+    if n < 100: return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+    if n < 1000: return _ONES[n // 100] + " hundred" + (" and " + en_number(n % 100) if n % 100 else "")
+    return " ".join(_ONES[int(d)] for d in str(n))
+
+def english_digits(line):
+    """Digits written onto an English word or right after one are read in English: F10 -> F ten, Windows 11 -> Windows eleven"""
+    line = re.sub(r"\b([A-Za-z]+)(\d+)\b", lambda m: m.group(1) + " " + en_number(m.group(2)), line)
+    return re.sub(r"(\b[A-Za-z]{2,}) (\d{1,3})\b", lambda m: m.group(1) + " " + en_number(m.group(2)), line)
+
 def script_text(line, diacritize=None):
     """The sentence as a speaker reads it: Arabic diacritized (if diacritize is given), prefixes split off English."""
     if diacritize:
@@ -56,7 +72,7 @@ def script_text(line, diacritize=None):
 
 def prepare(line, diacritize=None):
     """One sentence of mixed text -> text for the bilingual language. diacritize(text) may add Arabic marks first."""
-    line = script_text(line, diacritize)
+    line = english_digits(script_text(line, diacritize))
     parts = []
     for eng, s in split_runs(line):
         if eng or not re.search("[\u0621-\u064A]", s):

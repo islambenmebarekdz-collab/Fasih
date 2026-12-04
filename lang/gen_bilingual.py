@@ -56,7 +56,7 @@ define Stage3 word -> lseq || [.#. | \\Latin] Acronym _ ;
 regex Stage1 .o. Stage2 .o. Stage3 ;
 """)
 # Arabic words keep their letters; English words pass through unchanged
-wr("downcase.foma", "source alphabet.foma\nregex [Grapheme | Latin | %' | \"’\"]* ;\n")
+wr("downcase.foma", "regex ?* ;\n")   # every character passes unchanged (digits included)
 
 # ---------------------------------------------------------------- syllables: Arabic rules or English onsets
 src = open(EN_SYL, encoding="utf-8").read()
