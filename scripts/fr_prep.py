@@ -125,6 +125,104 @@ def _numbers(text):
         return w
     return re.sub(r"\b(\d+)\b", card, text)
 
+# ------------------------------------------------------------------ letters, acronyms, symbols
+# The French RHVoice language has no names for letters in character mode (it says « caractère soixante-cinq »),
+# so letters are named here and spoken as words.
+LETTERS = {"a": "a", "b": "bé", "c": "cé", "d": "dé", "e": "eu", "f": "effe", "g": "gé", "h": "ache", "i": "i",
+           "j": "ji", "k": "ka", "l": "elle", "m": "emme", "n": "enne", "o": "o", "p": "pé", "q": "ku", "r": "erre",
+           "s": "esse", "t": "té", "u": "u", "v": "vé", "w": "double vé", "x": "ixe", "y": "i grec", "z": "zède",
+           "é": "e accent aigu", "è": "e accent grave", "ê": "e accent circonflexe", "ë": "e tréma",
+           "à": "a accent grave", "â": "a accent circonflexe", "î": "i accent circonflexe", "ï": "i tréma",
+           "ô": "o accent circonflexe", "ù": "u accent grave", "û": "u accent circonflexe", "ü": "u tréma",
+           "ÿ": "i grec tréma", "ç": "cé cédille", "œ": "o e collés", "æ": "a e collés"}
+# acronyms said as words, not spelled
+WORD_ACRONYMS = {"UNESCO", "OTAN", "ONU", "SIDA", "OVNI", "CAF", "SMIC", "ZUP", "COVID", "NASA", "LASER", "RADAR"}
+
+
+def letter_name(ch):
+    """one character -> its French name, or None (digits and symbols are left to the engine)"""
+    return LETTERS.get(ch.lower())
+
+
+def spell(word):
+    return " ".join(LETTERS.get(c.lower(), c) for c in word)
+
+
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+
+
+def _roman(s):
+    total, prev = 0, 0
+    for c in reversed(s):
+        v = ROMAN[c]
+        total = total - v if v < prev else total + v
+        prev = max(prev, v)
+    return total
+
+
+SYM = {".": "point", "/": "barre oblique", "\\": "barre oblique inversée", "-": "tiret", "_": "tiret bas",
+       ":": "deux-points", "?": "point d'interrogation", "=": "égal", "&": "et", "#": "dièse", "@": "arobase",
+       "~": "tilde", "%": "pour cent", "+": "plus"}
+UNITS = {"km": "kilomètres", "kg": "kilos", "g": "grammes", "mg": "milligrammes", "cm": "centimètres",
+         "mm": "millimètres", "m": "mètres", "km/h": "kilomètres heure", "l": "litres", "ml": "millilitres",
+         "ko": "kilo-octets", "mo": "méga-octets", "go": "giga-octets", "to": "téra-octets", "°c": "degrés",
+         "°": "degrés", "ghz": "gigahertz", "mhz": "mégahertz", "hz": "hertz", "ms": "millisecondes"}
+KEYS = {"ctrl": "Contrôle", "alt": "Alt", "maj": "Majuscule", "shift": "Majuscule", "suppr": "Supprimer",
+        "del": "Supprimer", "échap": "Échap", "esc": "Échap", "entrée": "Entrée", "enter": "Entrée", "tab": "Tab",
+        "inser": "Insérer", "win": "Windows", "nvda": "N V D A"}
+
+
+def _address(s):
+    out = []
+    m = re.match(r"(https?|ftp)://", s, re.I)
+    if m:
+        out.append(spell(m.group(1)) + " deux-points barre oblique barre oblique")
+        s = s[m.end():]
+    for piece in re.split(r"([./\\\-_:?=&#~%+@])", s):
+        if not piece: continue
+        if piece in SYM: out.append(SYM[piece])
+        elif piece.lower() == "www": out.append("trois double vé")
+        elif len(piece) <= 3 and piece.isalpha() and not re.search("[aeiouyéèê]", piece.lower()): out.append(spell(piece))
+        else: out.append(piece)
+    return " ".join(out)
+
+
+LOANWORDS = {"week-end": "ouik-ènde", "week-ends": "ouik-èndes", "e-mail": "i-mèle", "e-mails": "i-mèles", "email": "i-mèle",
+             "iPhone": "aille-fone", "Windows": "Ouinne-dôze", "Wi-Fi": "oui-fi", "Google": "Gougueule", "YouTube": "You-tioube",
+             "Microsoft": "Maïkro-softe", "Facebook": "Fèïce-bouk", "WhatsApp": "Ouatsape", "Bluetooth": "Blou-touce",
+             "smartphone": "smarte-fone", "software": "softe-ouère", "download": "daoune-lôde"}
+
+
+def _symbols(text):
+    text = re.sub(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(LOANWORDS, key=len, reverse=True))) + r")(?![\w-])", lambda m: LOANWORDS[m.group(1)], text)
+    text = re.sub(r"(?:(?:https?|ftp)://|www\.)[^\s<>\"]+[^\s<>\".,;:!?)]", lambda m: _address(m.group(0)), text, flags=re.I)
+    text = re.sub(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b", lambda m: _address(m.group(0)), text)
+    text = re.sub(r"\b(?:[A-Za-zé]+\d*\s*\+\s*)+[A-Za-z0-9]+\b", lambda m: " ".join(
+        KEYS.get(p.lower(), p) for p in re.split(r"\s*\+\s*", m.group(0))), text)
+    # siècles and rois : XXIe siècle, Louis XIV, chapitre III
+    text = re.sub(r"\b([IVXLC]{2,6}|[IVX])(e|ème)\b", lambda m: _ordinal(_roman(m.group(1))), text)
+    text = re.sub(r"\b(Louis|Henri|Charles|François|Napoléon|Philippe|Jean|Pie|Benoît|Léon|Grégoire|Paul|Jean-Paul|Elizabeth|Élisabeth)\s+(I)\b",
+                  lambda m: m.group(1) + " premier", text)
+    text = re.sub(r"\b([A-ZÉ][a-zéèêëàâîïôûç-]+)\s+([IVXLC]{2,6}|[VX])\b", lambda m: m.group(1) + " " + number_words(_roman(m.group(2))), text)
+    def unit(m):
+        u = UNITS[m.group(2).lower()]
+        if m.group(1) in ("1", "un"): u = u[:-1] if u.endswith("s") else u
+        return m.group(1) + " " + u
+    text = re.sub(r"(\d)\s?(km/h|°C|°|" + "|".join(sorted((k for k in UNITS if k[0].isalpha() and "/" not in k), key=len, reverse=True)) + r")(?![\w/])",
+                  unit, text, flags=re.I)
+    # dates : 04/12/2026 -> 4 décembre 2026
+    mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+    def date(m):
+        d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
+        if not (1 <= mo <= 12 and 1 <= d <= 31): return m.group(0)
+        return ("1er" if d == 1 else str(d)) + " " + mois[mo - 1] + " " + y
+    text = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", date, text)
+    text = re.sub(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", lambda m: date(type("M", (), {"group": lambda self, i: [m.group(0), m.group(3), m.group(2), m.group(1)][i]})()), text)
+    # sigles : PDF, SNCF, USB épelés avec les noms des lettres
+    text = re.sub(r"\b[A-Z]{2,5}\b", lambda m: m.group(0) if m.group(0) in WORD_ACRONYMS or m.group(0) in ("XXI",) else spell(m.group(0)), text)
+    text = re.sub(r"(?<=\w)\s*&\s*(?=\w)", " et ", text)
+    return text
+
 
 def _no_liaison(word):
     """Aspirated h and other words refusing liaison, plural and feminine forms included
@@ -153,6 +251,7 @@ def prepare(text):
         text = re.sub(pat, rep, text)
     # numbers with a thousands space or dot (1 000, 1.000) are joined, then read in words
     text = re.sub(r"(?<=\d)[   .](?=\d{3}\b)", "", text)
+    text = _symbols(text)
     text = _numbers(text)
     toks = _TOKEN.findall(text)
     for i, t in enumerate(toks):

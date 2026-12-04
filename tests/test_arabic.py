@@ -315,5 +315,19 @@ check("spell letter with fatha", _ptn.get_single_char_name("بَ"), "بَاء ف
 check("spell shadda before vowel", _ptn.get_single_char_name("بَّ"), "بَاء شَدَّة فَتْحَة")
 check("spell Persian pe", _ptn.get_single_char_name("\u067E"), "بَاءٌ فَارِسِيَّةٌ")
 check("spell lam-alef ligature", _ptn.get_single_char_name("\uFEFB"), "لَامْ أَلِف")
+# 2.1: English and French front ends
+import en_prep as _ep
+for _t, _w in [("$12.50", "12 dollars and 50 cents"), ("€20", "20 euros"), ("1990s", "nineteen nineties"),
+               ("2026-12-04", "the fourth of December twenty twenty-six"), ("Ctrl+Alt+Del", "Control Alt Delete"),
+               ("Alt+F4", "Alt F four"), ("e.g.", "for example"), ("Dr. Smith", "Doctor Smith"), ("A & B", "A and B"),
+               ("readme.md", "readme dot M D"), ("Henry VIII", "Henry the eighth"), ("World War II", "World War two"),
+               ("riad.assoum@gmail.com", "riad dot assoum at gmail dot com"), ("50%", "50 percent")]:
+    check("English: " + _t, _ep.prepare(_t), _w)
+for _t, _w in [("A", "a"), ("É", "e accent aigu"), ("ç", "cé cédille"), ("W", "double vé"), ("5", None)]:
+    check("French letter name: " + _t, _fp.letter_name(_t), _w)
+for _t, _w in [("PDF", "pé dé effe"), ("04/12/2026", "quatre décembre deux mille vingt-six"), ("10 km", "dix kilomètres"),
+               ("Louis XIV", "Louis quatorze"), ("Ctrl+Alt+Suppr", "Contrôle Alt Supprimer")]:
+    check("French: " + _t, _fp.prepare(_t), _w)
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)

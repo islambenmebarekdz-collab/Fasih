@@ -225,6 +225,9 @@ def process(text, diacritize=True, is_cancelled=None):
     if (char_request or len(out.strip()) == 1) and not re.fullmatch(r"\s*[A-Za-z0-9]\s*", out):
         # Arabic letters, harakat and symbols get spoken names; Latin letters stay for the English voice
         name = _step(pt.get_single_char_name, out) if out.strip() else out
+        if name != out and out.strip() == "\u0627" and options.get("lone_alif_tanween"):
+            # 2.1: Khaled holds the l of a lone أَلِف so long that it is heard as «اللف»; only «أَلِفٌ» comes out right
+            return "\u0623\u064e\u0644\u0650\u0641\u064c"
         if name != out:
             # a name is said on its own, so in its pausal form (شَدَّة, not شَدَّةٌ)
             return _engine_safe(_step(ar_prep.mark_wasl, _step(ar_prep.pausal_ending, _alif_fatha(name))))

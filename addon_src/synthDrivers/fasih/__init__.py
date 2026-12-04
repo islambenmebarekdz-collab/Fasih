@@ -728,6 +728,15 @@ def _fr(text):
         return text
 
 
+def _en(text):
+    try:
+        from . import en_prep
+        return en_prep.prepare(text)
+    except Exception:
+        log.error("Fasih: English front end failed", exc_info=True)
+        return text
+
+
 def _split_by_script(text):
     # (is_arabic, chunk) runs, after ClaritySynth. Spaces and punctuation ride with the current
     # run; marks (tashkeel) always belong to Arabic. A number placed between Arabic and Latin text
@@ -1236,6 +1245,7 @@ class SynthDriver(SynthDriver):
         secondary = self._secondary_profile()
         # a French secondary voice: liaison and abbreviations written for it (fr_prep)
         fr_sec = bool(secondary) and self.__voice_languages.get(secondary, "").lower().startswith("fr")
+        arabic_pipeline.options["lone_alif_tanween"] = primary.lower().startswith("khaled")
         rate, pitch, volume, boost = self.__rate, self.__pitch, self.__volume, self.__rate_boost
         langs = self.__voice_languages
 
@@ -1284,12 +1294,27 @@ class SynthDriver(SynthDriver):
 
             def emit_latin(chunk):
                 v = latin[0]
-                if bilingual:
-                    emit(primary, chunk)
+                fr = bool(v) and not bilingual and self.__voice_languages.get(v, "").lower().startswith("fr")
+                if char_mode:
+                    # 2.1: the French language has no letter names (it said « caractère soixante-cinq »):
+                    # the letter is named here and read as a word
+                    if fr and chunk.strip():
+                        from . import fr_prep
+                        name = fr_prep.letter_name(chunk.strip()) if len(chunk.strip()) == 1 else None
+                        if name:
+                            emit(v, CharacterModeCommand(False))
+                            emit(v, name)
+                            emit(v, CharacterModeCommand(True))
+                            return
+                    emit(primary if bilingual or not v else v, chunk)
+                elif bilingual:
+                    emit(primary, _en(chunk))
                 elif not v:
                     emit(primary, arabic_pipeline.latin_to_arabic(chunk))
-                elif self.__voice_languages.get(v, "").lower().startswith("fr"):
+                elif fr:
                     emit(v, _fr(chunk))
+                elif self.__voice_languages.get(v, "").lower().startswith("en"):
+                    emit(v, _en(chunk))
                 else:
                     emit(v, chunk)
 
