@@ -10,6 +10,7 @@ Combines the best processing of three add-ons:
   * This add-on: connected-speech hamzat al-wasl marking (ar_prep), matching training.
 Any failure falls back to the text so far, so speech never stops.
 """
+import os
 import re
 import threading
 
@@ -289,7 +290,127 @@ def _engine_punct(s):
 _ABD = re.compile("(?<![\u0621-\u064a])(\u0639\u0628\u062f)(?=\u0627\u0644[\u0621-\u064a]{2})")
 
 
+# ---------------------------------------------------------------- fixed words (2.1)
+# Names, places, brands and dialect words the diacritizers misread (they learnt Modern Standard Arabic), with their
+# vowels fixed in arabic/ar_fixed.tsv. A name keeps the diacritizer's case ending; a line marked = is used as written.
+_FIXED = None
+_WORD_RE = re.compile("[\u0621-\u064A\u0671][\u0621-\u0652\u0670\u0671]*")
+
+
+def _fixed_table():
+    global _FIXED
+    if _FIXED is None:
+        _FIXED = {}
+        try:
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "arabic", "ar_fixed.tsv")
+            for line in open(path, encoding="utf-8"):
+                if line.startswith("#") or "\t" not in line:
+                    continue
+                parts = line.rstrip("\n").split("\t")
+                _FIXED[parts[0]] = (parts[1], len(parts) > 2 and parts[2] == "=")
+        except Exception:
+            _log_error("Fasih: fixed words not loaded")
+    return _FIXED
+
+
+def _fixed_words(text):
+    table = _fixed_table()
+    if not table:
+        return text
+
+    def repl(m):
+        tok = m.group(0)
+        bare = _MARKS_RE.sub("", tok).replace("\u0671", "\u0627").replace("\u0670", "")
+        for cut in (0, 1, 2):
+            pre, core = bare[:cut], bare[cut:]
+            if cut and (any(c not in "\u0648\u0641\u0628\u0644\u0643" for c in pre) or len(core) < 2):
+                break
+            hit = table.get(core)
+            if not hit:
+                continue
+            vowelled, exact = hit
+            # the prefix letters with the diacritizer's own marks
+            i, seen = 0, 0
+            while seen < cut and i < len(tok):
+                if not _MARKS_RE.match(tok[i]):
+                    seen += 1
+                i += 1
+            while i < len(tok) and _MARKS_RE.match(tok[i]):
+                i += 1
+            head = tok[:i]
+            if exact:
+                return head + vowelled
+            ending = re.search("[\u064B-\u0652]*$", tok).group(0)
+            return head + re.sub("[\u064B-\u0652]+$", "", vowelled) + ending
+        return tok
+    return _WORD_RE.sub(repl, text)
+
+
+# ---------------------------------------------------------------- pauses in long sentences (2.1)
+# A long stretch without punctuation was read in one breath. A short pause is put where a reader takes one:
+# before a word that opens a clause (لكن، حيث، لأن، عندما، ثم...; not before الذي, which binds to its noun), or a clause opened by و (وقال، وفي، وكان...),
+# once the stretch is long, and never in the last two words.
+_BREAK_WORDS = set("لكن لكنّ ولكن ولكنّ لكنه لكنها لكنهم ولكنه ولكنها بل ثم حيث لأن لان لأنه لأنها كما حتى إذ إذا "
+                   "عندما بينما حينما أما إلا كي لكي مما بعدما كلما وذلك فإن وإن وإذا ولكن وبينما وحيث وعندما إنما وهو وهي وهم "
+                   "فهو فهي فهم وقد فقد ولذلك لذلك لذا ولذا وأما".split())
+_WAW_CLAUSE = set("قال كان كانت أكد أضاف أشار أوضح يقول تقول يعتبر تعتبر في من على إن أن قد لم لا ما يمكن تم سيتم بعد قبل خلال "
+                  "منذ هذا هذه ذلك تلك يجب".split())
+_BREAK_EVERY = 8
+
+
+def _phrase_breaks(text):
+    tokens = re.split(r"(\s+)", text)
+    since, words_left = 0, sum(1 for t in tokens if t.strip())
+    out = []
+    for t in tokens:
+        if not t.strip():
+            out.append(t); continue
+        bare = _MARKS_RE.sub("", t).replace("\u0671", "\u0627")
+        words_left -= 1
+        opens = bare in _BREAK_WORDS or (bare[:1] == "\u0648" and bare[1:] in _WAW_CLAUSE)
+        if opens and since >= _BREAK_EVERY and words_left >= 2 and out:
+            k = len(out) - 1
+            while k >= 0 and not out[k].strip():
+                k -= 1
+            if k >= 0 and not re.search(r"[\u060c,.;:!?\u061f\u061b\-]$", out[k]):
+                out[k] = out[k] + "\u060c"
+                since = 0
+        since = 0 if re.search(r"[\u060c,.;:!?\u061f\u061b]$", t) else since + 1
+        out.append(t)
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- Qur'an (Uthmani script)
+# 2.1: the Mushaf's own marks, which the voices do not know, are turned into ordinary spelling:
+# the dagger alif is a long a (ذَٰلِكَ, مَٰلِكِ: maaliki, not maliki), the small waw and ya after a pronoun are long
+# vowels (إِنَّهُۥ, بِهِۦ), the Mushaf's sukun, tanween and madda forms become the usual marks, a letter marked as never
+# pronounced is left out (أُو۟لَٰٓئِكَ), and the pause signs are pauses where stopping is required or preferred.
+_UTH_CHARS = re.compile("[\u0670\u06D6-\u06ED\u08F0-\u08F2\u0656\u0657\u065E]")
+_UTH_MAP = str.maketrans({"\u06E1": "\u0652", "\u0657": "\u064B", "\u065E": "\u064C", "\u0656": "\u064D",
+                          "\u08F0": "\u064B", "\u08F1": "\u064C", "\u08F2": "\u064D", "\u06E2": "", "\u06ED": "",
+                          "\u06E3": "", "\u06E8": "", "\u06EA": "", "\u06EB": "", "\u06EC": "", "\u06DC": "",
+                          "\u06D9": "", "\u06D6": "", "\u06DB": "", "\u06E0": "", "\u06E4": ""})
+
+
+def _uthmani(text):
+    if not _UTH_CHARS.search(text):
+        return text
+    t = re.sub("[\u06D7\u06DA\u06D8]", "\u060c", text)                  # قلى، ج، م: a pause
+    t = re.sub("([\u064E\u064F\u0650])\u06E2", lambda m: {"\u064E": "\u064B", "\u064F": "\u064C", "\u0650": "\u064D"}[m.group(1)], t)  # تَوَّابَۢا: tanween
+    t = re.sub("[\u0621-\u064A]\u06DF", "", t)                           # a letter never pronounced
+    t = t.replace("\u06DF", "")
+    t = re.sub("\u0648\u0670", "\u0627", t)                               # ٱلصَّلَوٰة -> ٱلصَّلَاة
+    t = re.sub("\u0649\u0670", "\u0649", t)                               # عَلَىٰ: already long
+    t = re.sub("\u064E?\u0670", "\u064E\u0627", t)                        # ذَٰلِكَ -> ذَالِكَ
+    t = re.sub("(?<=\u064F)\u06E5|\u06E5", "\u0648", t)                   # إِنَّهُۥ -> إِنَّهُو
+    t = re.sub("\u06E6|\u06E7", "\u064A", t)                              # بِهِۦ -> بِهِي
+    t = t.translate(_UTH_MAP)
+    t = re.sub("\u060c\\s*\u060c", "\u060c", t)
+    return t
+
+
 def _arabic_core(out, diacritize, pt, ar_prep, is_cancelled=None):
+    out = _step(_uthmani, out)
     out = _step(pt.normalize_presentation_forms, out)
     out = _ABD.sub("\\1 ", out)        # names written joined: عبدالله -> عبد الله
     try:
@@ -300,6 +421,9 @@ def _arabic_core(out, diacritize, pt, ar_prep, is_cancelled=None):
     if pt.is_pre_diacritized_spelling(out):
         return _step(ar_prep.mark_wasl, _alif_marks(_alif_fatha(out)))
     out = _step(_tanween_pre, out)
+    # 2.1: a fully vowelled text (the Qur'an, poetry, hadith, school books) keeps the case endings its author wrote
+    letters = len(re.findall("[\u0621-\u064A]", out))
+    vowelled = letters > 3 and len(_MARKS_RE.findall(out)) >= 0.6 * letters
     if diacritize and _boot():
         try:
             from .arabic import ar_tashkeel
@@ -314,7 +438,10 @@ def _arabic_core(out, diacritize, pt, ar_prep, is_cancelled=None):
         out = _step(pt.fix_bare_hamza_vowel, out)
         out = _step(pt.swap_tanween_fatha_alif, out)
     out = _step(_tanween_post, out)
-    if not options.get("full_case", False):
+    if diacritize and not vowelled:
+        out = _step(_fixed_words, out)
+        out = _step(_phrase_breaks, out)
+    if not options.get("full_case", False) and not vowelled:
         out = _step(ar_prep.light_case, out)     # everyday reading: no case endings mid-phrase
     if options.get("pausal_ending", True):
         out = _step(ar_prep.pausal_ending, out)  # our own waqf (PBT's dropped teh marbuta)

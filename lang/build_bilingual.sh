@@ -19,6 +19,7 @@ for f in g2p syl tok downcase gpos spell numbers key msg lseq; do
   python3 "$RH/src/scripts/general/att2bin" $f.att "$OUT/$f.fst"
 done
 python3 "$RH/src/scripts/general/dtree2bin" phrasing.tree "$OUT/phrasing.dt"
+python3 "$RH/src/scripts/general/dtree2bin" "$HERE/pitch-mod-ar.tree" "$OUT/pitch-mod.dt"   # 2.1: question intonation
 cp phonemes.xml "$OUT/"
 cp "$HERE/Arabic/labelling.xml" "$OUT/labelling.xml"   # the same labels as Arabic: the phone names carry the language
 cp "$EN/cmulex.fst" "$EN/cmulex.lts" "$EN/lseq.fst" "$OUT/en/"

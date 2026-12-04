@@ -1,0 +1,53 @@
+--- a/src/core/hts_engine_impl.cpp
++++ b/src/core/hts_engine_impl.cpp
+@@ -76,6 +76,10 @@
+     cfg2.load(path::join(data_path,"voice.params"));
+     if(int_key.is_set())
+       pitch_editor.set_key(int_key);
++    else
++      // Fasih: a voice without a key still gets the language's pitch edits (question intonation), around the
++      // utterance's own mean pitch
++      pitch_editor.set_auto_key();
+   }
+ 
+   hts_engine_impl::pointer hts_engine_impl::create(quality_t q) const
+--- a/src/include/core/pitch.hpp
++++ b/src/include/core/pitch.hpp
+@@ -235,6 +235,9 @@
+     void init(const hts_input*);
+ 
+     void set_key(double k);
++    // Fasih: a voice without a key: the key is taken from each utterance's own pitch
++    void set_auto_key() { set_key(200); auto_key=true; }
++    bool has_auto_key() const { return auto_key; }
+ 
+     bool has_work() const
+     {
+@@ -323,6 +326,7 @@
+     point_t prev_point;
+     label_sequence::const_iterator lab;
+     double key;
++    bool auto_key=false;
+     double bottom_pitch;
+     double top_pitch;
+     double extra_bottom_pitch;
+--- a/src/core/hts_vocoder_wrapper.cpp
++++ b/src/core/hts_vocoder_wrapper.cpp
+@@ -84,6 +84,17 @@
+           ++l;
+       }
+     const auto m=i+n;
++    if(i==0 && pitch_editor->has_auto_key())
++      {
++        // Fasih: the key of a voice without one is the mean pitch of this utterance
++        double sum=0; std::size_t cnt=0, ll=0;
++        const auto total=HTS_PStreamSet_get_total_frame(pss);
++        for(std::size_t j=0; j<total; ++j)
++          if(HTS_PStreamSet_get_msd_flag(pss, 1, j) == TRUE)
++            { sum+=HTS_PStreamSet_get_parameter(pss, 1, ll, 0); ++ll; ++cnt; }
++        if(cnt>0)
++          pitch_editor->set_key(std::exp(sum/cnt));
++      }
+     ms_filter();
+     static FILE* dump=std::getenv("RHVOICE_DUMP_MGC")?std::fopen(std::getenv("RHVOICE_DUMP_MGC"), "ab"):nullptr;
+     for(auto j=i; j<m; ++j)

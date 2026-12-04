@@ -1,0 +1,9 @@
+; Fasih 2.1: question intonation for Arabic. RHVoice marks a sentence ending in ? (the pipeline turns ؟ into ?) as a
+; question (utt_type q); its last syllable rises, through the engine's pitch editor, so no voice needs retraining.
+((utt_type is q)
+ ((R:SylStructure.parent.R:Phrase.parent.phrases_out is 0)
+  ((syl_out is 0)
+   (("[s x) (e h]"))
+   ((NONE)))
+  ((NONE)))
+ ((NONE)))

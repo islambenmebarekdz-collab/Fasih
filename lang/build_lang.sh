@@ -15,6 +15,7 @@ for f in g2p syl tok downcase gpos spell numbers key msg lseq; do
   python3 "$RH/src/scripts/general/att2bin" $f.att "$OUT/$f.fst"
 done
 python3 "$RH/src/scripts/general/dtree2bin" phrasing.tree "$OUT/phrasing.dt"
+python3 "$RH/src/scripts/general/dtree2bin" "$HERE/pitch-mod-ar.tree" "$OUT/pitch-mod.dt"   # 2.1: question intonation
 cp phonemes.xml "$OUT/"
 sed 's/prev_ph_flag_l\|next_ph_flag_l\|ph_flag_l/none/' "$ALB/labelling.xml" > "$OUT/labelling.xml"
 python3 - "$OUT/graph.txt" <<'EOF'

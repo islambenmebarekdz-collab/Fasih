@@ -345,5 +345,21 @@ for _t, _w in [("01:05 م", "الساعة الواحدة وخمس دقائق م�
                ("الساعة الآن 1:00", "الساعة الآن الواحدة صباحا"), ("9:20 صباحا", "الساعة التاسعة والثلث صباحا")]:
     check("time: " + _t, _atn._x_times(_t, {"times": True}), _w)
 
+# 2.1: Uthmani marks, fixed words, ordinals
+_ap3 = open(os.path.join(REPO, "addon_src", "arabic_pipeline.py"), encoding="utf-8").read()
+_u = {"re": re, "os": os, "_log_error": print, "_MARKS_RE": re.compile("[\u064b-\u0652]")}
+exec(_ap3[_ap3.index("# ---------------------------------------------------------------- fixed words"):_ap3.index("def _arabic_core")], _u)
+_u["__file__"] = os.path.join(REPO, "addon_src", "arabic_pipeline.py")
+exec("import os\n_FIXED=None", _u)
+_u["_fixed_table"].__globals__["__file__"] = _u["__file__"]
+for _t, _w in [("مَٰلِكِ يَوۡمِ ٱلدِّينِ", "مَالِكِ يَوْمِ ٱلدِّينِ"), ("ذَٰلِكَ ٱلۡكِتَٰبُ", "ذَالِكَ ٱلْكِتَابُ"), ("إِنَّهُۥ", "إِنَّهُو"),
+               ("ٱلصَّلَوٰةَ", "ٱلصَّلَاةَ"), ("عَلَىٰ هُدٗى", "عَلَى هُدًى"), ("أُو۟لَٰٓئِكَ", "أُلَآئِكَ"), ("رَبِّهِمۡۖ وَ", "رَبِّهِمْ وَ")]:
+    check("Uthmani: " + _t, _u["_uthmani"](_t), _w)
+for _t, _w in [("رياض", "رِيَاض"), ("وبيروت", "وبَيْرُوت"), ("شو", "شُو"), ("ٱلقاهرةِ", "ٱلْقَاهِرَةِ"), ("مُحَمَّدٌ", "مُحَمَّدٌ")]:
+    check("fixed word: " + _t, _u["_fixed_words"](_t), _w)
+for _t, _w in [("الفصل 3", "الفصل الثالث"), ("الصفحة 12", "الصفحة الثانية عشرة"), ("الحرب العالمية 2", "الحرب العالمية الثانية"),
+               ("الغرفة 12", "الغرفة اثنا عشر"), ("الصفحة 12 من 340", "الصفحة اثنا عشر من ثلاثمئة وأربعين")]:
+    check("ordinal: " + _t, _atn.normalize(_t), _w)
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)
