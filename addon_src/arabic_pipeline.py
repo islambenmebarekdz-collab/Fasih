@@ -284,9 +284,16 @@ _BAD_WASL = re.compile("(?<=[\u0621-\u064A\u0671-\u06D3])\u0671")
 _BAD_ZH = re.compile("(?<=[\u0627\u0671])[\u0698\u06A8]|[\u0698\u06A8](?=\u0651)")
 
 
+# A wasl alif is silent only when a word before it carries the voice on; at the start of speech or after a pause
+# (punctuation, a line break, brackets, quotes) it is spoken with its vowel, so it gets back a plain alif there
+# (the engine drops ٱ: "ٱللَّه أَكبر" alone was heard "llah").
+_WASL_AFTER_PAUSE = re.compile("(^|[.!?\u061F:\u061B\u060C,;\n\"'\u00AB\u00BB()\\[\\]{}\u2013\u2014\u2026-])(\\s*)\u0671")
+
+
 def _engine_safe(s):
     if not s:
         return s
+    s = _WASL_AFTER_PAUSE.sub(lambda m: m.group(1) + m.group(2) + "\u0627", s)
     s = _BAD_WASL.sub("\u0627", s.translate(_RARE))
     return _BAD_ZH.sub(lambda m: "\u062C" if m.group(0) == "\u0698" else "\u06AF", s)
 

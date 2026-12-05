@@ -202,7 +202,7 @@ _MASC_AT = set("""ملفات حسابات مطارات فيديوهات مستش
 إعلانات حمامات نباتات ملحقات مرفقات مقترحات مواعيد""".split())
 _FEM_BROKEN = set("""دقائق رسائل مدن دول نساء ليال ليالي جوائز وسائل قصص صور غرف نقاط
 قطع مدارس قرى سور أعين أيد أرجل حروب شمس أنفس نفوس أرض أراض أراضي طرق مرات سنين
-سيوف حقائب جزر ذخائر ركائز فرائض شرائح خرائط حدائق كنائس مساجد بطاقات""".split())
+سيوف حقائب جزر ذخائر ركائز فرائض شرائح خرائط حدائق كنائس مساجد بطاقات نجوم""".split())
 
 
 def _noun_gender(word, n):
@@ -226,6 +226,20 @@ def _noun_gender(word, n):
         return not (3 <= r <= 10)
     return False
 
+
+# what a count of one or two is said with: the singular of plurals screens write after 1 and 2
+_SINGULAR = {"رسائل": "رسالة", "دقائق": "دقيقة", "ساعات": "ساعة", "أيام": "يوم", "ايام": "يوم", "أسابيع": "أسبوع",
+             "أشهر": "شهر", "شهور": "شهر", "سنوات": "سنة", "سنين": "سنة", "مكالمات": "مكالمة", "ملفات": "ملف",
+             "صور": "صورة", "مرات": "مرة", "نقاط": "نقطة", "ثوان": "ثانية", "ثواني": "ثانية", "تعليقات": "تعليق",
+             "إشعارات": "إشعار", "طلبات": "طلب", "مشاركات": "مشاركة", "أشخاص": "شخص", "أعضاء": "عضو",
+             "متابعين": "متابع", "مقاطع": "مقطع", "تحديثات": "تحديث", "رسالات": "رسالة", "صفحات": "صفحة",
+             "كلمات": "كلمة", "أحرف": "حرف", "حروف": "حرف", "عناصر": "عنصر", "مجلدات": "مجلد", "تطبيقات": "تطبيق",
+             "جهات": "جهة", "محادثات": "محادثة", "مجموعات": "مجموعة", "قنوات": "قناة", "فيديوهات": "فيديو",
+             "دقيقتان": "دقيقة", "ساعتان": "ساعة", "يومان": "يوم", "أجهزة": "جهاز", "طلاب": "طالب", "نجوم": "نجمة"}
+_FEM_SING = set("شمس أرض نفس عين يد رجل حرب دار ريح نار".split())
+# words that follow a number without being what it counts (1 من 10, 2 إلى 5, 3 و4)
+_COUNT_STOP = set("""من إلى الى في على عن أو او و ثم مع بين حتى ـ نقطة فاصلة زائد ناقص ضرب على قسمة بالمئة بالمائة
+في المئة ألف آلاف مليون ملايين مليار مليارات صفر""".split())
 
 _GEN_BEFORE = set("""في من إلى الى على عن حتى منذ مذ بعد قبل خلال حوالي حوالى نحو لمدة مدة
 عام سنة العام السنة بين أكثر أقل أي كل بحوالي بنحو وفي ومن وإلى وعلى وعن وبعد وقبل وخلال وحوالي
@@ -482,7 +496,7 @@ def _x_times(t, opts):
             base += " و%s %s" % (_cardinal(mi, fem=True), "دقائق" if 3 <= mi <= 10 else "دقيقة")
         return base + " " + period
 
-    # durations: 1:02:03, 0:45, and m:ss after a word for a recording
+    # durations: what a phone shows for a recording, a call or a video (0:05, 1:23, 00:01:23, 3:21 / 4:05)
     def dur(h, mi, se):
         parts = []
         for n, one, two, few, many in ((h, "ساعة", "ساعتان", "ساعات", "ساعة"), (mi, "دقيقة", "دقيقتان", "دقائق", "دقيقة"),
@@ -494,11 +508,81 @@ def _x_times(t, opts):
             elif n:
                 parts.append("%s %s" % (_cardinal(n, fem=True), few if 3 <= n <= 10 else many))
         return " و".join(parts) or "صفر ثانية"
-    t = re.sub(r"(?<![\d:])(\d{1,2}):(\d{2}):(\d{2})(?![\d:])", lambda m: dur(int(m.group(1)), int(m.group(2)), int(m.group(3))), t)
-    t = re.sub(r"(?<![\d:])0:(\d{2})(?![\d:])", lambda m: dur(0, 0, int(m.group(1))), t)
-    t = re.sub(r"((?:فيديو|مقطع|صوتية|صوتي|المدة|مدة|الطول|طول|أغنية|حلقة|بودكاست)[^\d\n]{0,12}?)(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])",
-               lambda m: m.group(1) + dur(0, int(m.group(2)), int(m.group(3))), t)
-    return re.sub(r"(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])(\s*" + period_words + r")?", repl, t)
+
+    dur_words = r"(?:فيديو|الفيديو|مقطع|المقطع|صوتية|صوتي|المدة|مدة|الطول|طول|أغنية|الأغنية|حلقة|الحلقة|بودكاست|تسجيل|التسجيل|مكالمة|المكالمة|التشغيل)"
+    clock_before = re.compile(r"(?:الساعة|ساعة|في تمام|تمام)\s*$")
+    last = {"end": -1, "dur": False}
+
+    def one(m):
+        h, mi, se, given = int(m.group(1)), int(m.group(2)), m.group(3), m.group(4)
+        before = m.string[:m.start()]
+        # 1. a clock time: ص/م (or صباحا, مساء...) right after it, or الساعة right before it
+        clock = bool(given) or bool(clock_before.search(before))
+        if not clock:
+            # 2. a duration: hours:minutes:seconds, a lone 0:ss, the time after a word for a recording (in the same
+            #    clause), or the second of two times joined by / or من after a duration (3:21 / 4:05)
+            joined = last["dur"] and re.fullmatch(r"\s*(?:/|من|of)\s*", m.string[last["end"]:m.start()] if last["end"] >= 0 else "x")
+            # the start or the end of a range (من 10:00 إلى 11:30, 9:00 - 9:45) is a clock time
+            range_ = re.match(r"\s*(?:إلى|الى|حتى|-|–)\s*\d{1,2}:\d{2}", m.string[m.end():]) or (
+                not last["dur"] and last["end"] >= 0 and re.fullmatch(r"\s*(?:إلى|الى|حتى|-|–)\s*", m.string[last["end"]:m.start()]))
+            ctx = re.search(dur_words + r"([^\d\n.؛;]{0,16})$", before)
+            if not range_ and (se is not None or m.group(1) == "0" or joined or ctx):
+                last.update(end=m.end(), dur=True)
+                if se is not None:
+                    return dur(h, mi, int(se))
+                # مدة الرحلة 2:30 is two hours and a half; المدة 2:30 (a recording's) two minutes and a half
+                if ctx and re.match(r"(?:ال)?(?:مدة|طول)$", ctx.group(0)[:len(ctx.group(0)) - len(ctx.group(1))]) and \
+                        re.search(r"[\u0621-\u064A]{2,}", ctx.group(1)) and not re.search(dur_words, ctx.group(1)) and h <= 23:
+                    return dur(h, mi, 0)
+                return dur(0, h, mi)
+        last.update(end=m.end(), dur=False)
+        if not (0 <= h <= 23 and 0 <= mi <= 59 and (se is None or int(se) <= 59)):
+            return m.group(0)
+        out = repl_clock(h, mi, given, before)
+        if se is not None and int(se):
+            # 12:00:05 ص: the seconds before the part of the day
+            words, period = out.rsplit(" ", 1)
+            out = "%s و%s %s" % (words, _cardinal(int(se), fem=True), "ثوان" if 3 <= int(se) <= 10 else "ثانية") + " " + period
+        return out + ("" if not given or not given[-1:].isspace() else " ")
+
+    def repl_clock(h, mi, given, before):
+        to = {40: "إلا ثلثا", 45: "إلا ربعا", 50: "إلا عشر دقائق", 55: "إلا خمس دقائق"}.get(mi)
+        hh, period = day_part((h + 1) % 24 if to else h)
+        if given:
+            g = given.strip()
+            period = {"ص": "صباحا", "م": "مساء"}.get(g, g)
+            if to and h % 12 == 11:          # 11:45 م is a quarter to midnight; 11:45 ص a quarter to noon
+                period = "ليلا" if period == "مساء" else "ظهرا"
+        # «الساعة الآن 1:00»: the word is already there, it is not said twice
+        said = re.search(r"ساعة(?:\s+\S+){0,2}\s*$", before)
+        base = ("" if said else "الساعة ") + hour_name(hh)
+        if to:
+            base += " " + to
+        elif mi == 15:
+            base += " والربع"
+        elif mi == 20:
+            base += " والثلث"
+        elif mi == 30:
+            base += " والنصف"
+        elif mi == 1:
+            base += " ودقيقة"
+        elif mi == 2:
+            base += " ودقيقتان"
+        elif mi:
+            base += " و%s %s" % (_cardinal(mi, fem=True), "دقائق" if 3 <= mi <= 10 else "دقيقة")
+        return base + " " + period
+
+    t = re.sub(r"(?<![\d:])(\d{1,2}):(\d{2})(?::(\d{2}))?(?![\d:])(?:\s*(" + period_words + r"))?", one, t)
+    # an hour alone after الساعة: الساعة 1 م is الساعة الواحدة مساء, الساعة 3 is الساعة الثالثة
+    def bare(m):
+        h = int(m.group(1))
+        if not 0 <= h <= 24:
+            return m.group(0)
+        g = (m.group(2) or "").strip()
+        hh = h % 12 or 12
+        period = {"ص": "صباحا", "م": "مساء"}.get(g, g)
+        return m.group(0)[:m.start(1) - m.start()] + hour_name(hh) + (" " + period if period else "")
+    return re.sub(r"(?<=الساعة\s)(\d{1,2})(?![\d:.,٫])(\s*" + period_words + r")?", bare, t)
 
 
 def _x_currency(t, opts):
@@ -588,9 +672,11 @@ def _x_ordinals(t, opts):
     masc = ("الفصل|الباب|الدرس|الجزء|الطابق|القرن|المجلد|الصف|العدد|المؤتمر|البند|المستوى|الأسبوع|اليوم|المركز|الشوط|الجيل|"
             "المقطع|المحور|الموسم|المهرجان|الكتاب|الإصحاح|العقد|الحزب|الربع|الفصل الدراسي|الاجتماع|المقال|السطر|التمرين|السؤال")
     fem = ("الصفحة|الحلقة|المرحلة|السورة|الآية|الدورة|النسخة|الطبعة|السنة|الجولة|المادة|الفقرة|الدرجة|العالمية|القمة|"
-           "الوحدة|المحاضرة|الحصة|المباراة|الليلة|الخطوة|المسألة|القاعدة|الجلسة|الفئة|المجموعة|الحركة|المرة")
-    t = re.sub(r"(?<![\u0621-\u064A])(" + masc + "|" + fem + r")\s+(\d{1,2})(?![\d.,:/٫])(?!\s*(?:من|/)\s*\d)",
-               lambda m: m.group(1) + " " + _ordinal_def(int(m.group(2)), m.group(1) in fem.split("|")) if int(m.group(2)) >= 1 else m.group(0), t)
+           "الوحدة|المحاضرة|الحصة|المباراة|الليلة|الخطوة|المسألة|القاعدة|الجلسة|الفئة|المجموعة|الحركة|المرة|الدقيقة")
+    # (also after و or ف: الفصل 1 والفصل 2)
+    t = re.sub(r"(?<![\u0621-\u064A])((?:[وف])?(?:" + masc + "|" + fem + r"))\s+(\d{1,2})(?![\d.,:/٫])(?!\s*(?:من|/)\s*\d)",
+               lambda m: m.group(1) + " " + _ordinal_def(int(m.group(2)), re.sub("^[وف](?=ال)", "", m.group(1)) in fem.split("|"))
+               if int(m.group(2)) >= 1 else m.group(0), t)
     # الـ21 / الـ 21 / ال21 -> definite ordinal, feminine after a feminine noun
     return re.sub(r"([\u0621-\u064A]+\s+)?(?<![\u0621-\u064A])ال(?:ـ\s*)?(\d{1,3})(?!\d)", repl, t)
 
@@ -638,6 +724,29 @@ def _x_numbers(t, opts):
         fem = _noun_gender(noun.group(1), int(s)) if noun and int(s) % 100 not in (1, 2) else False
         return before + _cardinal(s, fem=fem, gen=gen) + after
 
+    # 2.1: one and two come after their noun, two as the dual: 1 رسالة جديدة -> رسالة واحدة جديدة,
+    # منذ 2 ساعة -> منذ ساعتين, 2 رسائل -> رسالتان (a plural is turned to its singular first)
+    def _one_two(m):
+        n, noun = int(m.group(2)), m.group(3)
+        bare = re.sub("[\u064B-\u0652]", "", noun)
+        prev_word = (re.findall("[\u0621-\u064A]+", m.group(1) or "") or [""])[-1]
+        if (bare in _COUNT_STOP or len(bare) < 2 or re.match("^[وفبلك]?ال", bare)
+                or (prev_word.startswith("ال") and prev_word not in _GEN_BEFORE)):
+            return m.group(0)            # not a counted noun, or the number labels the noun before it (المرتبة 1)
+        sing = _SINGULAR.get(bare, bare)
+        if sing == bare and (bare in _FEM_BROKEN or bare in _MASC_AT or bare.endswith("ات")):
+            return m.group(0)            # a plural whose singular is not known: left to the general rule
+        prev = re.findall("[\u0621-\u064A]+", m.group(1) or "")
+        gen = bool(prev) and prev[-1] in _GEN_BEFORE
+        fem = sing.endswith("ة") or sing in _FEM_SING
+        if n == 1:
+            return (m.group(1) or "") + sing + (" واحدة" if fem else " واحد")
+        if sing.endswith("ة"):
+            return (m.group(1) or "") + sing[:-1] + ("تين" if gen else "تان")
+        if sing.endswith(("ى", "ا", "ء")):
+            return m.group(0)
+        return (m.group(1) or "") + sing + ("ين" if gen else "ان")
+    t = re.sub(r"((?:^|[\u0621-\u064A]+)\s*)?(?<![\d.,])([12])\s+([\u0621-\u064A][\u0621-\u064A\u064B-\u0652]+)", _one_two, t)
     # look at the word before (case) and the word after (gender)
     t = re.sub(r"((?:^|[\u0621-\u064A]+)\s*)?(?<!\d)(\d+)(?!\d)(?=(\s*[\u0621-\u064A\u064B-\u0652]*))", _int_repl, t)
     return t
@@ -704,6 +813,22 @@ def normalize(text, opts=None):
         t = re.sub("[\uFE0E\uFE0F\u200D]", "", t)
         # 1,250,000 -> 1250000 (groups of exactly three digits only)
         t = re.sub(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)", lambda m: m.group(0).replace(",", ""), t)
+        # 2.1: 1.500.000 (dots between groups of three, as in Lebanon) is a thousands separator, not a version
+        t = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{3}){2,}(?![\d.])", lambda m: m.group(0).replace(".", ""), t)
+        t = re.sub(r"(?<![\d.])(\d{1,3})\.(\d{3})(?=\s*(?:ل\.ل|ليرة|ل\.س|دينار|ريال|درهم|جنيه|\$|€))", r"\1\2", t)
+        # dates written year first (2026-12-05) or with dots (05.12.2026) are dates, not sums or versions
+        t = re.sub(r"(?<![\d./-])(\d{4})-(\d{1,2})-(\d{1,2})(?![\d./-])", r"\3/\2/\1", t)
+        t = re.sub(r"(?<![\d./])(\d{1,2})\.(\d{1,2})\.(\d{4})(?![\d.])", r"\1/\2/\3", t)
+        # codes and phone numbers are read digit by digit: رمز التحقق 482913, 71-234567, 03 123 456
+        t = re.sub(r"((?:رمز|الرمز|كود|الكود|رقم الهاتف|رقم الجوال|رقم الموبايل|الهاتف|هاتف|جوال|موبايل|رقم الحساب|رمز التحقق|"
+                   r"كلمة المرور|الرقم السري|PIN|OTP|code)\s*:?\s*)(\d[\d\s-]{2,}\d)",
+                   lambda m: m.group(1) + _spell_digits(re.sub(r"\D", "", m.group(2))), t)
+        t = re.sub(r"(?<![\d-])(\d{2,3})-(\d{6,7})(?![\d-])", lambda m: _spell_digits(m.group(1) + m.group(2)), t)
+        # degrees and fractions
+        t = re.sub(r"(\d)\s*°\s*(?:م|C|س)(?![\u0621-\u064Aa-zA-Z])", r"\1 درجة مئوية", t)
+        t = re.sub(r"(\d)\s*°\s*F(?![a-zA-Z])", r"\1 درجة فهرنهايت", t)
+        for a, b in (("½", " نصف "), ("¼", " ربع "), ("¾", " ثلاثة أرباع "), ("⅓", " ثلث "), ("⅔", " ثلثان ")):
+            t = t.replace(a, b)
         # -5 at the start of a number (not a range like 3-5)
         t = re.sub(r"(?:(?<=^)|(?<=[\s(:=]))[-−](?=\d)", "سالب ", t)
         # ص 45 / ج 2 / ع 3 before a number
@@ -725,9 +850,9 @@ def normalize(text, opts=None):
                               "ح": "حَاءْ", "ط": "طَاءْ", "ي": "يَاءْ"}[m.group(1)] + "، ", t)
         # units after a number
         for u, w in ((r"كم\s*/\s*س(?:اعة)?", "كيلومتر في الساعة"), (r"كم", "كيلومتر"), (r"سم", "سنتيمتر"), (r"مم", "مليمتر"),
-                     (r"كغ|كجم", "كيلوغرام"), (r"غ|جم", "غرام"), (r"مل", "مليلتر"), (r"ل", "لتر"), (r"م²", "متر مربع"),
+                     (r"كغ|كجم", "كيلوغرام"), (r"غ|جم", "غرام"), (r"مل", "مليلتر"), (r"ل(?!\.)", "لتر"), (r"م²", "متر مربع"),
                      (r"km/h", "كيلومتر في الساعة"), (r"kg", "كيلوغرام"), (r"km", "كيلومتر"), (r"cm", "سنتيمتر"),
-                     (r"GB|غيغا", "غيغابايت"), (r"MB|ميغا", "ميغابايت"), (r"KB", "كيلوبايت"), (r"TB", "تيرابايت")):
+                     (r"GB|غيغا|ج\.ب|جب", "غيغابايت"), (r"MB|ميغا|م\.ب|مب", "ميغابايت"), (r"KB|ك\.ب|كب", "كيلوبايت"), (r"TB", "تيرابايت")):
             t = re.sub(r"(\d)\s*(?:" + u + r")(?![\u0621-\u064Aa-zA-Z²/])", r"\1 " + w, t)
         # 3-5 is a range
         t = re.sub(r"(?<=\d)[-–](?=\d)(?!\d{1,2}[-/]\d)", " إلى ", t)

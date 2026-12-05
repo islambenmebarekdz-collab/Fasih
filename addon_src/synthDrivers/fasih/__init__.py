@@ -1325,6 +1325,11 @@ class SynthDriver(SynthDriver):
                 if cancel.is_set():
                     return
                 items = [_engine_tidy(x) if isinstance(x, str) else x for x in items]
+                # each segment starts speech anew (after another voice, or a pause): a wasl alif at its start is spoken
+                for i, x in enumerate(items):
+                    if isinstance(x, str) and x.strip():
+                        items[i] = re.sub("^(\\s*)\u0671", "\\1\u0627", x)
+                        break
                 conv = SsmlConverter(self, langs.get(voice, "ar"))
                 task = SpeakText(self.__lib, self.__tts_engine, conv.convertToXml(items), cancel, self.__player)
                 task.final = final

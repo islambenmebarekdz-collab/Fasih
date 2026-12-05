@@ -1,3 +1,4 @@
+import re
 """Arabic regression tests for Fasih.  run: python3 tests/test_arabic.py
 Tests that need no diacritizer always run. Full-pipeline tests (with Rawi) run when
 RAWI_ORT_LIB points to a Linux onnxruntime library and rawi_host is built (see BUILD-NOTES.md)."""
@@ -381,6 +382,53 @@ check("icon-font characters stripped", "[\\ue000-\\uf8ff]" in _ap3 or "\ue000-\u
 _loc = open(os.path.join(REPO, "lang", "ArabicEnglish", "locale.info"), encoding="utf-8").read()
 check("bilingual language: country2 and country3", ("country2=EN" in _loc, "country3=ENG" in _loc), (True, True))
 check("bilingual voices spell English numbers", "_en_bilingual(chunk)" in _drv, True)
+
+# 2.1 sweep: times and durations as phones show them, counts of one and two, dates, codes, Lebanese amounts
+for _src, _want in {
+'رسالة صوتية 0:05': 'رسالة صوتية خمس ثوان',
+'رسالة صوتية، 1:23': 'رسالة صوتية، دقيقة وثلاث وعشرون ثانية',
+'مكالمة صوتية، 00:42': 'مكالمة صوتية، اثنتان وأربعون ثانية',
+'رسالة صوتية، 0:05، 12:05 م': 'رسالة صوتية، خمس ثوان، الساعة الثانية عشرة وخمس دقائق مساء',
+'مكالمة صوتية فائتة 12:05 م': 'مكالمة صوتية فائتة الساعة الثانية عشرة وخمس دقائق مساء',
+'تسجيل 00:05': 'تسجيل خمس ثوان',
+'00:00:05': 'خمس ثوان',
+'الأغنية 3:21 / 4:05': 'الأغنية ثلاث دقائق وإحدى وعشرون ثانية / أربع دقائق وخمس ثوان',
+'12:00:05 ص': 'الساعة الثانية عشرة وخمس ثوان صباحا',
+'الساعة 1': 'الساعة الواحدة',
+'الساعة 1 م': 'الساعة الواحدة مساء',
+'الساعة 1:00:00': 'الساعة الواحدة صباحا',
+'الساعة 12:05': 'الساعة الثانية عشرة وخمس دقائق ظهرا',
+'13:45': 'الساعة الثانية إلا ربعا مساء',
+'1 رسالة جديدة': 'رسالة واحدة جديدة',
+'منذ 2 ساعة': 'منذ ساعتين',
+'منذ 1 يوم': 'منذ يوم واحد',
+'2 رسائل': 'رسالتان',
+'المرتبة 1 والمرتبة 2': 'المرتبة واحد والمرتبة اثنان',
+'الفصل 1 والفصل 2': 'الفصل الأول والفصل الثاني',
+'5 نجوم': 'خمس نجوم',
+'2026-12-05': 'الخامس من ديسمبر ألفين وستة وعشرين',
+'05.12.2026': 'الخامس من ديسمبر ألفين وستة وعشرين',
+'1.500.000 ل.ل': 'مليون وخمسمئة ألف ليرة لبنانية',
+'رمز التحقق 482913': 'رمز التحقق أَرْبَعَهْ ثَمَانِيَهْ اِثْنَانْ تِسْعَهْ وَاحِدْ ثَلَاثَهْ',
+'71-234567': 'سَبْعَهْ وَاحِدْ اِثْنَانْ ثَلَاثَهْ أَرْبَعَهْ خَمْسَهْ سِتَّهْ سَبْعَهْ',
+'25°م': 'خمس وعشرون درجة مئوية',
+'½ ساعة': 'نصف ساعة',
+'1.2 ك.ب': 'واحد فاصلة اِثْنَانْ كيلوبايت',
+'الدقيقة 45': 'الدقيقة الخامسة والأربعون',
+'الإصدار 2.1.3': 'الإصدار اثنان نقطة واحد نقطة ثلاثة',
+}.items():
+    check("textnorm " + _src, _tn.normalize(_src), _want)
+# a wasl alif at the start of speech or after a pause is spoken (الله أكبر, «قال: الله»); inside a sentence it stays silent
+_ap_src = open(os.path.join(REPO, "addon_src", "arabic_pipeline.py"), encoding="utf-8").read()
+_i = _ap_src.index("_WASL_AFTER_PAUSE ="); _ns = {"re": re}
+exec(_ap_src[_i:_ap_src.index("\n", _i)], _ns)
+for _src, _want in {"ٱللَّه أَكبر": "اللَّه أَكبر", "قَال: ٱللَّه": "قَال: اللَّه", "«ٱللَّه»": "«اللَّه»", "بِسْمِ ٱللَّه": "بِسْمِ ٱللَّه"}.items():
+    check("wasl after a pause: " + _src, _ns["_WASL_AFTER_PAUSE"].sub(lambda m: m.group(1) + m.group(2) + "\u0627", _src), _want)
+
+for _src, _want in {"مدة الاجتماع من 10:00 إلى 11:30": "مدة الاجتماع من الساعة العاشرة صباحا إلى الساعة الحادية عشرة والنصف صباحا",
+                    "مدة الرحلة 2:30": "مدة الرحلة ساعتان وثلاثون دقيقة", "المدة 2:30": "المدة دقيقتان وثلاثون ثانية",
+                    "مدة المكالمة 2:30": "مدة المكالمة دقيقتان وثلاثون ثانية"}.items():
+    check("textnorm " + _src, _tn.normalize(_src), _want)
 
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)
