@@ -542,3 +542,654 @@ msgstr "فصيح %s (صوت عربي ممتاز)"
 
 msgid "Fasih %s (Arabic voice)"
 msgstr "فصيح %s (صوت عربي)"
+
+msgid "My own recordings, shared under CC BY 4.0"
+msgstr "تسجيلاتي الخاصة، مشاركة برخصة CC BY 4.0"
+
+msgid "CC0 (public domain)"
+msgstr "CC0 (ملكية عامة)"
+
+msgid "Personal, non-commercial use only"
+msgstr "للاستخدام الشخصي غير التجاري فقط"
+
+msgid "preparing the recordings"
+msgstr "تجهيز التسجيلات"
+
+msgid "converting the recordings to 24 kHz"
+msgstr "تحويل التسجيلات إلى 24 كيلوهرتز"
+
+msgid "reading the texts (labels)"
+msgstr "قراءة النصوص (التسميات)"
+
+msgid "measuring pitch and spectrum"
+msgstr "قياس الطبقة والطيف"
+
+msgid "detailed spectrum"
+msgstr "الطيف المفصَّل"
+
+msgid "aligning the texts with the recordings"
+msgstr "مواءمة النصوص مع التسجيلات"
+
+msgid "training the models, first round"
+msgstr "تدريب النماذج، الجولة الأولى"
+
+msgid "training the models, second round"
+msgstr "تدريب النماذج، الجولة الثانية"
+
+msgid "refining duration and pitch"
+msgstr "تحسين المدّة والطبقة"
+
+msgid "writing the voice and its quality settings"
+msgstr "كتابة الصوت وإعدادات جودته"
+
+msgid "packing the voice and recording its sample"
+msgstr "حزم الصوت وتسجيل عيّنته"
+
+msgid "building the unit database"
+msgstr "بناء قاعدة الوحدات"
+
+msgid "pitch marks"
+msgstr "علامات الطبقة"
+
+msgid "duration, pitch and spectrum models"
+msgstr "نماذج المدّة والطبقة والطيف"
+
+msgid "compressing the audio (Opus)"
+msgstr "ضغط الصوت (Opus)"
+
+msgid "removing the units the voice never uses"
+msgstr "حذف الوحدات التي لا يستخدمها الصوت"
+
+msgid "system packages (compiler, Python, git)"
+msgstr "حزم النظام (المترجم، بايثون، git)"
+
+msgid "Python libraries (numpy, scipy, numba, pyworld...)"
+msgstr "مكتبات بايثون (numpy وscipy وnumba وpyworld...)"
+
+msgid "Fasih's training tools"
+msgstr "أدوات التدريب من فصيح"
+
+msgid "the speech engine and its training tools (this takes a while)"
+msgstr "محرّك الكلام وأدوات تدريبه (يستغرق ذلك وقتًا)"
+
+msgid "ready"
+msgstr "جاهز"
+
+msgid "less than a minute"
+msgstr "أقل من دقيقة"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "French"
+msgstr "الفرنسية"
+
+msgid "Arabic and English (one bilingual voice)"
+msgstr "العربية والإنجليزية (صوت واحد ثنائي اللغة)"
+
+msgid "Compact (statistical voice, a few megabytes; two hours of recordings or more)"
+msgstr "مُدمَج (صوت إحصائي، بضعة ميغابايتات؛ ساعتان من التسجيلات أو أكثر)"
+
+msgid "Premium (made of the real recordings, about 20 MB per hour; five hours or more, ten is better)"
+msgstr "مُمتاز (مصنوع من التسجيلات الحقيقية، نحو 20 ميغابايت لكل ساعة؛ خمس ساعات أو أكثر، والعشر أفضل)"
+
+msgid "Looking for Ubuntu's base system..."
+msgstr "جارٍ البحث عن نظام أوبونتو الأساسي..."
+
+msgid "Unpacking..."
+msgstr "جارٍ فك الضغط..."
+
+msgid "Installing the trainer's Linux system..."
+msgstr "جارٍ تثبيت نظام لينكس الخاص بالمدرِّب..."
+
+msgid "The training could not be started."
+msgstr "تعذّر بدء التدريب."
+
+msgid "Start"
+msgstr "البداية"
+
+msgid "The voice"
+msgstr "الصوت"
+
+msgid "Recordings"
+msgstr "التسجيلات"
+
+msgid "Name and details"
+msgstr "الاسم والتفاصيل"
+
+msgid "Summary"
+msgstr "الملخّص"
+
+msgid "Training"
+msgstr "التدريب"
+
+msgid "&Next >"
+msgstr "ال&تالي >"
+
+msgid "The trainer makes a new Fasih voice from recordings of one speaker, on this computer, exactly the way Fasih's own voices are made. You choose the language, the quality and the recordings, give the voice a name, and the trainer does the rest: it prepares the recordings, trains the voice, packs it and records a sample of it saying its name. Then you can install it in Fasih, keep it for yourself, or submit it to become an official Fasih voice.\n\nWhat it needs:\n- Windows 10 or 11 with the Windows Subsystem for Linux (WSL). The trainer installs it if needed (once, with administrator rights and a restart).\n- An internet connection for the first setup (about 1.5 GB to download), and about 10 GB of free disk space plus three times the size of the recordings.\n- Time: a compact voice takes many hours (often a night or more), a premium voice one to a few hours. The computer must stay on; the trainer keeps it awake while NVDA runs. You can close this window and even NVDA: the training goes on, and you can come back here to follow it.\n- Recordings of one speaker: at least two hours for a compact voice, five or more for a premium one. Each recording needs its text."
+msgstr "يصنع المدرِّب صوتًا جديدًا لفصيح من تسجيلات متحدّث واحد، على هذا الحاسوب، بالطريقة نفسها التي صُنعت بها أصوات فصيح. تختار اللغة والجودة والتسجيلات، وتسمّي الصوت، ويتولّى المدرِّب الباقي: يجهّز التسجيلات، ويدرّب الصوت، ويحزمه، ويسجّل عيّنة منه يقول فيها اسمه. بعدها يمكنك تثبيته في فصيح، أو الاحتفاظ به لنفسك، أو إرساله ليصبح صوتًا رسميًا من أصوات فصيح.\n\nما يحتاج إليه:\n- ويندوز 10 أو 11 مع نظام ويندوز الفرعي للينكس (WSL). يثبّته المدرِّب عند الحاجة (مرة واحدة، بصلاحيات المسؤول ثم إعادة تشغيل الحاسوب).\n- اتصال بالإنترنت للإعداد الأول (نحو 1.5 غيغابايت للتنزيل)، ونحو 10 غيغابايت من المساحة الفارغة على القرص، إضافة إلى ثلاثة أضعاف حجم التسجيلات.\n- الوقت: يستغرق الصوت المدمج ساعات كثيرة (ليلة أو أكثر غالبًا)، والصوت الممتاز من ساعة إلى بضع ساعات. يجب أن يبقى الحاسوب يعمل، ويُبقيه المدرِّب مستيقظًا ما دام NVDA يعمل. يمكنك إغلاق هذه النافذة بل وإغلاق NVDA: يستمرّ التدريب، ويمكنك العودة إلى هنا لمتابعته.\n- تسجيلات متحدّث واحد: ساعتان على الأقل للصوت المدمج، وخمس أو أكثر للممتاز. ويحتاج كل تسجيل إلى نصّه."
+
+msgid "The trainer on this computer:"
+msgstr "المدرِّب على هذا الحاسوب:"
+
+msgid "&Voices trained or in training:"
+msgstr "الأ&صوات المدرَّبة أو قيد التدريب:"
+
+msgid "Checking..."
+msgstr "جارٍ الفحص..."
+
+msgid "The Windows Subsystem for Linux (WSL) is not installed. Set up the trainer to install it: Windows asks for administrator rights, then the computer must restart. Then come back here and set up the trainer again."
+msgstr "نظام ويندوز الفرعي للينكس (WSL) غير مثبّت. اختر إعداد المدرِّب لتثبيته: سيطلب ويندوز صلاحيات المسؤول، ثم يجب إعادة تشغيل الحاسوب. بعدها عُد إلى هنا واختر إعداد المدرِّب مرة أخرى."
+
+msgid "WSL is installed. The trainer's own Linux system is not set up yet: set up the trainer (about 1.5 GB to download, 20 to 40 minutes)."
+msgstr "نظام WSL مثبّت. لم يُعَدّ نظام لينكس الخاص بالمدرِّب بعد: اختر إعداد المدرِّب (نحو 1.5 غيغابايت للتنزيل، من 20 إلى 40 دقيقة)."
+
+msgid "The trainer's setup has not finished. Set up the trainer again: it continues where it stopped."
+msgstr "لم يكتمل إعداد المدرِّب. اختر إعداد المدرِّب مرة أخرى: سيكمل من حيث توقّف."
+
+msgid "Setting up the trainer..."
+msgstr "جارٍ إعداد المدرِّب..."
+
+msgid "Choose the voice's language, its quality and the speaker's gender.\n\nLanguage: the language of the recordings. A bilingual voice is one Arabic voice that also reads English itself, in the same breath, from recordings that mix both languages (Fasih's bilingual recording script).\n\nQuality: a compact voice is a statistical voice (like most of Fasih's voices): small, smooth and steady, and fine with two hours of recordings. A premium voice is made of pieces of the real recordings: it sounds exactly like the speaker, but needs more recordings (five hours or more) and is larger. You can train both from the same recordings, one after the other.\n\nGender sets the pitch range the trainer looks for."
+msgstr "اختر لغة الصوت وجودته وجنس المتحدّث.\n\nاللغة: لغة التسجيلات. الصوت ثنائي اللغة صوت عربي واحد يقرأ الإنجليزية بنفسه أيضًا، في النَّفَس نفسه، ويُدرَّب على تسجيلات تمزج اللغتين (نصّ التسجيل ثنائي اللغة في فصيح).\n\nالجودة: الصوت المدمج صوت إحصائي (كأغلب أصوات فصيح): صغير وسلس وثابت، وتكفيه ساعتان من التسجيلات. والصوت الممتاز مصنوع من مقاطع التسجيلات الحقيقية: يبدو تمامًا كالمتحدّث، لكنه يحتاج إلى تسجيلات أكثر (خمس ساعات أو أكثر) وحجمه أكبر. يمكنك تدريب النوعين من التسجيلات نفسها، واحدًا بعد الآخر.\n\nويحدّد الجنسُ مجالَ طبقة الصوت الذي يبحث فيه المدرِّب."
+
+msgid "Choose the recordings and their texts. You can pick a whole folder, a zip file, or the audio files together with their text file; the trainer finds out by itself how they belong together:\n- a table of file names and texts, such as metadata.csv (\"name|text\" or \"name,text\", with or without a header; LJSpeech, Fasih's numbered recording script \"00001|text\", Hugging Face audio folders), a .tsv or .txt file;\n- a JSON or JSON Lines file with an audio path and a text for each recording;\n- a text file next to each recording, with the same name (name.wav and name.txt);\n- a plain list of sentences, one per line, with recordings numbered in the same order (1.wav is the first line).\nAudio can be WAV, FLAC, MP3, OGG or Opus, at any sample rate, mono or stereo. Recordings longer than 40 seconds are left out.\nArabic text should be fully diacritized. If it is not, the trainer can diacritize it with Rawi and Barq, as Fasih does when it reads."
+msgstr "اختر التسجيلات ونصوصها. يمكنك اختيار مجلد كامل، أو ملف مضغوط (zip)، أو الملفات الصوتية مع ملف نصوصها؛ ويكتشف المدرِّب بنفسه كيف يرتبط بعضها ببعض:\n- جدول بأسماء الملفات ونصوصها، مثل metadata.csv (\"الاسم|النص\" أو \"الاسم,النص\"، بعنوان أو بدونه؛ LJSpeech، ونصّ التسجيل المرقَّم في فصيح \"00001|النص\"، ومجلدات الصوت في Hugging Face)، أو ملف ‎.tsv أو ‎.txt؛\n- ملف JSON أو JSON Lines فيه مسار صوت ونصّ لكل تسجيل؛\n- ملف نصّي بجانب كل تسجيل، بالاسم نفسه (name.wav وname.txt)؛\n- قائمة جمل بسيطة، جملة في كل سطر، مع تسجيلات مرقَّمة بالترتيب نفسه (1.wav هو السطر الأول).\nيمكن أن يكون الصوت WAV أو FLAC أو MP3 أو OGG أو Opus، بأي معدّل عيّنات، أحاديًا أو ستيريو. وتُستبعَد التسجيلات التي تزيد على 40 ثانية.\nيجب أن يكون النص العربي مشكولًا شكلًا تامًّا. وإن لم يكن كذلك، يستطيع المدرِّب تشكيله براوي وبرق، كما يفعل فصيح حين يقرأ."
+
+msgid "What the trainer &found:"
+msgstr "ما و&جده المدرِّب:"
+
+msgid "Looking at the recordings..."
+msgstr "جارٍ فحص التسجيلات..."
+
+msgid "a table of names and texts"
+msgstr "جدول أسماء ونصوص"
+
+msgid "a JSON file"
+msgstr "ملف JSON"
+
+msgid "a text file next to each recording"
+msgstr "ملف نصّي بجانب كل تسجيل"
+
+msgid "a list of sentences in the order of the numbered recordings"
+msgstr "قائمة جمل بترتيب التسجيلات المرقَّمة"
+
+msgid "Give the voice a name in Latin letters (it names its files and appears in NVDA's voice list) and, for Arabic voices, in Arabic; diacritize the Arabic name if you can, so the sample says it right. The sample is a short sentence in which the voice introduces itself by its name.\n\nThe details are kept with the voice and shown when it is installed. If you want the voice to become an official Fasih voice (offered to everyone in Tools > Fasih > Download voices), tick the box: then say who made it, where the recordings come from and under which licence they may be shared. You will be able to send it when the training has finished; Riad Assoum reviews every voice before it is published."
+msgstr "سمِّ الصوت بحروف لاتينية (بهذا الاسم تُسمّى ملفاته ويظهر في قائمة أصوات NVDA)، وبالعربية للأصوات العربية؛ واشكُل الاسم العربي إن استطعت، لتنطقه العيّنة صحيحًا. والعيّنة جملة قصيرة يعرّف فيها الصوت بنفسه باسمه.\n\nتُحفظ التفاصيل مع الصوت وتُعرض عند تثبيته. وإن أردت أن يصبح الصوت صوتًا رسميًا من أصوات فصيح (يُعرض على الجميع في أدوات > فصيح > تنزيل الأصوات)، فحدِّد المربّع: واذكر حينها من صنعه، ومصدر التسجيلات، والرخصة التي يجوز نشرها بها. ستتمكّن من إرساله عند انتهاء التدريب؛ ويراجع رياض أَسّوم كل صوت قبل نشره."
+
+msgid "Name in &Latin letters:"
+msgstr "الاسم بالحروف ال&لاتينية:"
+
+msgid "Name in &Arabic:"
+msgstr "الاسم بال&عربية:"
+
+msgid "&Made by:"
+msgstr "&صنعه:"
+
+msgid "Description in &English:"
+msgstr "الوصف بالإن&جليزية:"
+
+msgid "Description in A&rabic:"
+msgstr "الوصف بالع&ربية:"
+
+msgid "&Source of the recordings:"
+msgstr "م&صدر التسجيلات:"
+
+msgid "Sa&mple sentence:"
+msgstr "جملة الع&يّنة:"
+
+msgid "Check everything, then start the training. You can stop it at any time with Stop: what is done is kept, and Continue goes on from there, even days later. The pitch range is found from the gender; change it only if the speaker's voice is unusually low or high."
+msgstr "راجع كل شيء، ثم ابدأ التدريب. يمكنك إيقافه متى شئت بزر الإيقاف: يُحفظ ما أُنجز، ويكمل زر المتابعة من هناك، ولو بعد أيام. يُحدَّد مجال طبقة الصوت من الجنس؛ فلا تغيّره إلا إذا كان صوت المتحدّث منخفضًا أو مرتفعًا على غير المعتاد."
+
+msgid "Su&mmary:"
+msgstr "ال&ملخّص:"
+
+msgid "Training started"
+msgstr "بدأ التدريب"
+
+msgid "The progress of the setup or of the training. The status below is updated every few seconds; the stage is also spoken when it changes. You can close this window: the training goes on, and Tools > Fasih > Train a voice shows it again."
+msgstr "تقدُّم الإعداد أو التدريب. تتحدّث الحالة أدناه كل بضع ثوانٍ، وتُنطق المرحلة أيضًا عند تغيّرها. يمكنك إغلاق هذه النافذة: يستمرّ التدريب، ويعرضه أدوات > فصيح > تدريب صوت من جديد."
+
+msgid "S&tatus:"
+msgstr "ال&حالة:"
+
+msgid "Your browser opens a new report on Fasih's GitHub page, with the voice's details already written. Then:\n1. Sign in to GitHub (a free account) if asked.\n2. Attach the voice pack ({pack}) and sample.wav by dragging them into the text box or with \"Paste, drop, or click to add files\". The folder with both files opens too.{big}\n3. Tick the box saying you have the right to share the recordings, and submit.\n\nThe text is also copied to the clipboard, in case you prefer to send it another way. Open the page now?"
+msgstr "سيفتح متصفّحك بلاغًا جديدًا في صفحة فصيح على GitHub، وفيه تفاصيل الصوت مكتوبة مسبقًا. ثم:\n1. سجِّل الدخول إلى GitHub (حساب مجاني) إن طُلب منك.\n2. أرفِق حزمة الصوت ({pack}) والملف sample.wav بسحبهما إلى مربّع النص أو بزر \"Paste, drop, or click to add files\". وسيُفتح المجلد الذي فيه الملفّان أيضًا.{big}\n3. حدِّد المربّع الذي تقرّ فيه بحقّك في مشاركة التسجيلات، ثم أرسِل.\n\nويُنسخ النص أيضًا إلى الحافظة، إن فضّلت إرساله بطريقة أخرى. أتفتح الصفحة الآن؟"
+
+msgid "Submit as an official voice"
+msgstr "الإرسال صوتًا رسميًا"
+
+msgid "{h} h {m:02d} min"
+msgstr "{h} س {m:02d} د"
+
+msgid "{m} min"
+msgstr "{m} د"
+
+msgid "Ubuntu's base system was not found."
+msgstr "لم يُعثر على نظام أوبونتو الأساسي."
+
+msgid "The download is damaged (checksum mismatch). Try again."
+msgstr "الملف المنزَّل تالف (المجموع الاختباري غير مطابق). حاول مرة أخرى."
+
+msgid "Fasih voice trainer"
+msgstr "مدرِّب أصوات فصيح"
+
+msgid "< &Back"
+msgstr "< ال&سابق"
+
+msgid "Wait until the recordings have been checked."
+msgstr "انتظر حتى ينتهي فحص التسجيلات."
+
+msgid "Choose the recordings first: a folder, a zip file, or the audio files with their text file."
+msgstr "اختر التسجيلات أولًا: مجلدًا، أو ملفًا مضغوطًا، أو الملفات الصوتية مع ملف نصوصها."
+
+msgid "Write the voice's name in Latin letters (2 to 31 letters, digits, spaces or hyphens), for example Bassam."
+msgstr "اكتب اسم الصوت بحروف لاتينية (من 2 إلى 31 حرفًا أو رقمًا أو مسافة أو شَرطة)، مثل Bassam."
+
+msgid "&Set up the trainer"
+msgstr "إ&عداد المدرِّب"
+
+msgid "&Train a new voice..."
+msgstr "&تدريب صوت جديد..."
+
+msgid "&Open the selected voice"
+msgstr "&فتح الصوت المحدَّد"
+
+msgid "&Delete the selected voice"
+msgstr "&حذف الصوت المحدَّد"
+
+msgid "&Update the trainer"
+msgstr "&تحديث المدرِّب"
+
+msgid "Installing WSL... Answer Windows' question about administrator rights."
+msgstr "جارٍ تثبيت WSL... أجِب عن سؤال ويندوز بشأن صلاحيات المسؤول."
+
+msgid "WSL was not installed (administrator rights were refused)."
+msgstr "لم يُثبَّت WSL (رُفضت صلاحيات المسؤول)."
+
+msgid "Stop the training first."
+msgstr "أوقف التدريب أولًا."
+
+msgid "&Language"
+msgstr "ال&لغة"
+
+msgid "&Quality"
+msgstr "ال&جودة"
+
+msgid "Speaker's &gender"
+msgstr "&جنس المتحدّث"
+
+msgid "Choose a &folder..."
+msgstr "اختيار م&جلد..."
+
+msgid "Choose a &zip file or files..."
+msgstr "اختيار ملف م&ضغوط أو ملفات..."
+
+msgid "C&lear"
+msgstr "م&سح"
+
+msgid "&Diacritize the texts that are not diacritized (Rawi + Barq), recommended"
+msgstr "&تشكيل النصوص غير المشكولة (راوي + برق)، مستحسَن"
+
+msgid "Folder with the recordings and their texts"
+msgstr "المجلد الذي فيه التسجيلات ونصوصها"
+
+msgid "All files"
+msgstr "كل الملفات"
+
+msgid "Zip file, or recordings with their text file"
+msgstr "ملف مضغوط، أو تسجيلات مع ملف نصوصها"
+
+msgid "No texts were found for the recordings. Add the text file (for example metadata.csv) or the folder that holds it."
+msgstr "لم يُعثر على نصوص للتسجيلات. أضِف ملف النصوص (مثل metadata.csv) أو المجلد الذي فيه."
+
+msgid "Some texts contain Latin letters: for Arabic voices that also read English, choose the bilingual language."
+msgstr "في بعض النصوص حروف لاتينية: للأصوات العربية التي تقرأ الإنجليزية أيضًا، اختر اللغة الثنائية."
+
+msgid "I want to submit this voice to become an &official Fasih voice"
+msgstr "أريد إرسال هذا الصوت ليصبح صوتًا &رسميًا من أصوات فصيح"
+
+msgid "&Keep the computer awake while training (while NVDA runs)"
+msgstr "إبقاء الحاسوب م&ستيقظًا أثناء التدريب (ما دام NVDA يعمل)"
+
+msgid "&Start training"
+msgstr "&بدء التدريب"
+
+msgid "Texts without harakat are diacritized first (Rawi + Barq)."
+msgstr "تُشكَّل النصوص غير المشكولة أولًا (راوي + برق)."
+
+msgid "&Continue"
+msgstr "م&تابعة"
+
+msgid "&Listen to the sample"
+msgstr "الا&ستماع إلى العيّنة"
+
+msgid "&Install the voice"
+msgstr "ت&ثبيت الصوت"
+
+msgid "Open the &folder"
+msgstr "فتح الم&جلد"
+
+msgid "Su&bmit as an official voice..."
+msgstr "الإر&سال صوتًا رسميًا..."
+
+msgid "Show the lo&g"
+msgstr "عرض ال&سجلّ"
+
+msgid "Back to the &start"
+msgstr "العودة إلى ال&بداية"
+
+msgid "Stopping..."
+msgstr "جارٍ الإيقاف..."
+
+msgid "The trainer is not ready: set it up first."
+msgstr "المدرِّب غير جاهز: أعِدّه أولًا."
+
+msgid "{path} is not on a drive of this computer."
+msgstr "{path} ليس على قرص في هذا الحاسوب."
+
+msgid "WSL could not install the trainer's system."
+msgstr "لم يتمكّن WSL من تثبيت نظام المدرِّب."
+
+msgid "not started"
+msgstr "لم يبدأ"
+
+msgid "training"
+msgstr "قيد التدريب"
+
+msgid "stopped"
+msgstr "متوقّف"
+
+msgid "interrupted"
+msgstr "انقطع"
+
+msgid "failed"
+msgstr "فشل"
+
+msgid "About this step:"
+msgstr "عن هذه الخطوة:"
+
+msgid "Fasih voice trainer: step {n} of {t}, {name}"
+msgstr "مدرِّب أصوات فصيح: الخطوة {n} من {t}، {name}"
+
+msgid "(none yet)"
+msgstr "(لا شيء بعد)"
+
+msgid "The trainer is ready (Fasih's training tools {v})."
+msgstr "المدرِّب جاهز (أدوات التدريب من فصيح {v})."
+
+msgid "WSL could not be checked: {e}"
+msgstr "تعذّر فحص WSL: {e}"
+
+msgid "Windows will ask for administrator rights to install the Windows Subsystem for Linux. When it has finished, restart the computer, then open the trainer again and choose Set up the trainer. Install WSL now?"
+msgstr "سيطلب ويندوز صلاحيات المسؤول لتثبيت نظام ويندوز الفرعي للينكس. عند انتهائه أعِد تشغيل الحاسوب، ثم افتح المدرِّب مرة أخرى واختر إعداد المدرِّب. أتثبّت WSL الآن؟"
+
+msgid "WSL is installed. Restart the computer, then open the trainer again and choose Set up the trainer."
+msgstr "ثُبِّت WSL. أعِد تشغيل الحاسوب، ثم افتح المدرِّب مرة أخرى واختر إعداد المدرِّب."
+
+msgid "WSL is installed. Restart the computer, then open Tools > Fasih > Train a voice again and choose Set up the trainer."
+msgstr "ثُبِّت WSL. أعِد تشغيل الحاسوب، ثم افتح أدوات > فصيح > تدريب صوت مرة أخرى واختر إعداد المدرِّب."
+
+msgid "The setup was stopped. Set up the trainer again to continue."
+msgstr "أُوقف الإعداد. اختر إعداد المدرِّب مرة أخرى للمتابعة."
+
+msgid "Setting up the trainer: step {n} of {t}, {what}\nTime so far: {spent}\n{detail}"
+msgstr "إعداد المدرِّب: الخطوة {n} من {t}، {what}\nالوقت المنقضي: {spent}\n{detail}"
+
+msgid "Male"
+msgstr "ذكر"
+
+msgid "Female"
+msgstr "أنثى"
+
+msgid "Recordings, texts and zip files"
+msgstr "تسجيلات ونصوص وملفات مضغوطة"
+
+msgid "Recordings found: {n}"
+msgstr "التسجيلات الموجودة: {n}"
+
+msgid "{h:.1f} hours"
+msgstr "{h:.1f} ساعة"
+
+msgid "Licen&ce:"
+msgstr "الر&خصة:"
+
+msgid "Lowest &pitch (Hz):"
+msgstr "أدنى &طبقة (هرتز):"
+
+msgid "&Highest pitch (Hz):"
+msgstr "أ&على طبقة (هرتز):"
+
+msgid "Voice: {n}{ar}"
+msgstr "الصوت: {n}{ar}"
+
+msgid "Language: {l}"
+msgstr "اللغة: {l}"
+
+msgid "Quality: {q}"
+msgstr "الجودة: {q}"
+
+msgid "Speaker: {g}"
+msgstr "المتحدّث: {g}"
+
+msgid "Recordings: {n}, {h:.1f} hours"
+msgstr "التسجيلات: {n}، {h:.1f} ساعة"
+
+msgid "Sample sentence: {s}"
+msgstr "جملة العيّنة: {s}"
+
+msgid "Rough estimate of the training time on this computer ({c} processor threads): {t}. The real time is shown as the training goes."
+msgstr "تقدير تقريبي لمدة التدريب على هذا الحاسوب ({c} من خيوط المعالج): {t}. ويظهر الوقت الحقيقي أثناء التدريب."
+
+msgid "{name}: {lang}, {q} voice"
+msgstr "{name}: {lang}، صوت {q}"
+
+msgid "Install it to use it in Fasih, keep the file, or submit it as an official voice."
+msgstr "ثبّته لتستخدمه في فصيح، أو احتفظ بالملف، أو أرسله صوتًا رسميًا."
+
+msgid "Stop the training? What is done is kept; Continue goes on from there."
+msgstr "أتوقف التدريب؟ يُحفظ ما أُنجز، ويكمل زر المتابعة من هناك."
+
+msgid "The setup is still running. Stop it? (Setting up again continues where it stopped.)"
+msgstr "ما زال الإعداد جاريًا. أتوقفه؟ (إعادة الإعداد تكمل من حيث توقّف.)"
+
+msgid "The pack is larger than GitHub accepts (25 MB): upload it to Google Drive, Dropbox or similar and paste its link instead."
+msgstr "الحزمة أكبر مما يقبله GitHub (25 ميغابايت): ارفعها إلى Google Drive أو Dropbox أو ما شابههما والصق رابطها بدلًا منها."
+
+msgid "Fasih: the voice {name} is ready. Open the trainer (Tools > Fasih > Train a voice) to listen to it and install it."
+msgstr "فصيح: الصوت {name} جاهز. افتح المدرِّب (أدوات > فصيح > تدريب صوت) للاستماع إليه وتثبيته."
+
+msgid "Fasih: the training of {name} failed. Open the trainer (Tools > Fasih > Train a voice) for the details."
+msgstr "فصيح: فشل تدريب {name}. افتح المدرِّب (أدوات > فصيح > تدريب صوت) لمعرفة التفاصيل."
+
+msgid "A voice named {name} is already being trained. Continue it from the first step, or choose another name."
+msgstr "يجري تدريب صوت باسم {name} من قبل. تابِعه من الخطوة الأولى، أو اختر اسمًا آخر."
+
+msgid "Set up the trainer again to update its tools to Fasih {v}."
+msgstr "أعِد إعداد المدرِّب لتحديث أدواته إلى فصيح {v}."
+
+msgid "The setup was stopped."
+msgstr "أُوقف الإعداد."
+
+msgid "The trainer is ready."
+msgstr "المدرِّب جاهز."
+
+msgid "Delete {name}: its training work and its files (the voice pack and sample too, unless you have kept a copy)?"
+msgstr "أتحذف {name}: عمل تدريبه وملفاته (وحزمة الصوت والعيّنة أيضًا، ما لم تكن احتفظت بنسخة)؟"
+
+msgid "Unpacking the zip file"
+msgstr "فكّ ضغط الملف"
+
+msgid "Reading the text files"
+msgstr "قراءة الملفات النصّية"
+
+msgid "Measuring the recordings"
+msgstr "قياس التسجيلات"
+
+msgid "The recordings could not be read: {e}"
+msgstr "تعذّرت قراءة التسجيلات: {e}"
+
+msgid "Recordings with their text: {n}, found through {how}{file}"
+msgstr "التسجيلات التي لها نصّ: {n}، عُثر عليها عبر {how}{file}"
+
+msgid "about {h:.1f} hours (measured exactly during the training)"
+msgstr "نحو {h:.1f} ساعة (تُقاس بدقة أثناء التدريب)"
+
+msgid "Length: {l}"
+msgstr "المدّة: {l}"
+
+msgid "First recording: {f}\nIts text: {t}"
+msgstr "أول تسجيل: {f}\nنصّه: {t}"
+
+msgid "Recordings without a text (left out): {n}, for example {f}"
+msgstr "تسجيلات بلا نصّ (مستبعَدة): {n}، مثل {f}"
+
+msgid "Lines of text without a recording (left out): {n}"
+msgstr "أسطر نصّ بلا تسجيل (مستبعَدة): {n}"
+
+msgid "Warning: the texts are in Arabic but the language chosen is {l}."
+msgstr "تنبيه: النصوص عربية لكن اللغة المختارة {l}."
+
+msgid "Diacritized Arabic words: {p}%"
+msgstr "الكلمات العربية المشكولة: {p}%"
+
+msgid "To be submitted as an official voice. Made by {a}; source: {s}; licence: {l}."
+msgstr "سيُرسَل صوتًا رسميًا. صنعه {a}؛ المصدر: {s}؛ الرخصة: {l}."
+
+msgid "Stopped before the training started."
+msgstr "أُوقف قبل بدء التدريب."
+
+msgid "Stage {n} of {t}: {what}{detail}"
+msgstr "المرحلة {n} من {t}: {what}{detail}"
+
+msgid "Done: {p}%"
+msgstr "المُنجَز: {p}%"
+
+msgid "Time so far: {t}"
+msgstr "الوقت المنقضي: {t}"
+
+msgid "Time left: {t}"
+msgstr "الوقت المتبقّي: {t}"
+
+msgid "The sample could not be recorded; the log says why."
+msgstr "تعذّر تسجيل العيّنة؛ والسبب في السجلّ."
+
+msgid "Continue tries again from where it stopped. Show the log for the details."
+msgstr "تحاول المتابعة مرة أخرى من حيث توقّف. اعرض السجلّ لمعرفة التفاصيل."
+
+msgid "Recordings used: {n}, {h:.2f} hours{sk}"
+msgstr "التسجيلات المستخدَمة: {n}، {h:.2f} ساعة{sk}"
+
+msgid "To submit the voice as an official Fasih voice, also fill in: {list}."
+msgstr "لإرسال الصوت صوتًا رسميًا لفصيح، املأ أيضًا: {list}."
+
+msgid "Virtualization may be turned off in the computer's firmware (BIOS/UEFI) settings."
+msgstr "قد تكون المحاكاة الافتراضية (Virtualization) معطّلة في إعدادات البرنامج الثابت للحاسوب (BIOS/UEFI)."
+
+msgid "The WSL installer ended with error {code}. Restart the computer and try again."
+msgstr "انتهى مثبّت WSL بالخطأ {code}. أعِد تشغيل الحاسوب وحاول مرة أخرى."
+
+msgid "Warning: a {q} voice needs at least {n} hours; with less, it can sound unclear."
+msgstr "تنبيه: يحتاج الصوت ال{q} إلى {n} ساعات على الأقل؛ وبأقلّ منها قد يبدو غير واضح."
+
+msgid "being estimated..."
+msgstr "قيد التقدير..."
+
+msgid "The voice is ready: {pack} ({mb:.1f} MB)."
+msgstr "الصوت جاهز: {pack} ({mb:.1f} ميغابايت)."
+
+msgid "your name"
+msgstr "اسمك"
+
+msgid "where the recordings come from"
+msgstr "مصدر التسجيلات"
+
+msgid "the licence"
+msgstr "الرخصة"
+
+msgid "the English description"
+msgstr "الوصف بالإنجليزية"
+
+msgid "starting"
+msgstr "البدء"
+
+msgid "The training failed: {e}"
+msgstr "فشل التدريب: {e}"
+
+msgid "Downloading Ubuntu's base system: {pct}%"
+msgstr "جارٍ تنزيل نظام أوبونتو الأساسي: {pct}%"
+
+msgid "Preparing the texts: {a} of {b}\nTime so far: {t}"
+msgstr "جارٍ تجهيز النصوص: {a} من {b}\nالوقت المنقضي: {t}"
+
+msgid "about {t}"
+msgstr "نحو {t}"
+
+msgid "The training is stopped at stage {n} of {t} ({p}% done). Continue goes on from there."
+msgstr "التدريب متوقّف عند المرحلة {n} من {t} (أُنجز {p}%). وتكمل المتابعة من هناك."
+
+msgid "; left out: {k} (see the log)"
+msgstr "؛ المستبعَدة: {k} (انظر السجلّ)"
+
+msgid "The setup failed (error {rc})."
+msgstr "فشل الإعداد (الخطأ {rc})."
+
+msgid "Install a voice"
+msgstr "تثبيت صوت"
+
+msgid "Install this voice? It will be available after NVDA restarts."
+msgstr "أتثبّت هذا الصوت؟ سيتاح بعد إعادة تشغيل NVDA."
+
+msgid "No voice was found in this file (it has no voice.info)."
+msgstr "لم يُعثر على صوت في هذا الملف (ليس فيه voice.info)."
+
+msgid "&Train a voice..."
+msgstr "&تدريب صوت..."
+
+msgid "Make a new Fasih voice from your own recordings"
+msgstr "اصنع صوتًا جديدًا لفصيح من تسجيلاتك"
+
+msgid "&Install a voice from a file..."
+msgstr "ت&ثبيت صوت من ملف..."
+
+msgid "Install a voice pack (.zip), official or not"
+msgstr "تثبيت حزمة صوت (‎.zip)، رسمية أو غير رسمية"
+
+msgid "This file is not a voice: it is not a zip file."
+msgstr "هذا الملف ليس صوتًا: ليس ملفًا مضغوطًا."
+
+msgid "The sample could not be downloaded. Check your internet connection."
+msgstr "تعذّر تنزيل العيّنة. تحقّق من اتصالك بالإنترنت."
+
+msgid "Voice: {name}"
+msgstr "الصوت: {name}"
+
+msgid "Language: {lang}"
+msgstr "اللغة: {lang}"
+
+msgid "A voice named {name} is already installed. Replace it? The new one is used after NVDA restarts."
+msgstr "صوت باسم {name} مثبّت من قبل. أتستبدله؟ يُستخدم الجديد بعد إعادة تشغيل NVDA."
+
+msgid "{name} is installed. Restart NVDA now to use it?"
+msgstr "ثُبِّت {name}. أتعيد تشغيل NVDA الآن لاستخدامه؟"
+
+msgid "The voice trainer could not be opened. See NVDA's log for details."
+msgstr "تعذّر فتح مدرِّب الأصوات. انظر سجلّ NVDA لمعرفة التفاصيل."
+
+msgid "Voice to install"
+msgstr "الصوت المراد تثبيته"
+
+msgid "Made by: {a}"
+msgstr "صنعه: {a}"
+
+msgid "Source of the recordings: {s}"
+msgstr "مصدر التسجيلات: {s}"
+
+msgid "Licence: {l}"
+msgstr "الرخصة: {l}"
+
+msgid "Warning: Fasih has no {lang} language, so this voice may not speak."
+msgstr "تنبيه: ليس في فصيح اللغة {lang}، لذا قد لا ينطق هذا الصوت."
+
+msgid "Voice packs"
+msgstr "حزم الأصوات"

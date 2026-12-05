@@ -18,6 +18,7 @@ cp "$HERE/arabic_pipeline.py" "$HERE/loudness.py" "$REPO/scripts/fr_prep.py" "$R
 cp -r "$HERE/locale" "$B/"
 # Tools > Fasih > Download voices (catalogue of RHVoice Voice Manager, by Alexander Linkov)
 mkdir -p "$B/globalPlugins"; cp "$HERE/globalPlugins/fasihVoices.py" "$B/globalPlugins/"
+mkdir -p "$B/trainer"; cp "$HERE"/trainer/fasih_trainer.py "$HERE"/trainer/corpus_scan.py "$HERE"/trainer/job.py "$HERE"/trainer/setup.sh "$B/trainer/"   # 2.1: Tools > Fasih > Train a voice
 mkdir -p "$B/samples"; cp "$HERE"/samples/*.wav "$B/samples/"   # Listen, in Tools > Fasih > Download voices
 mkdir -p "$B/doc/en" "$B/doc/ar"         # help pages generated from the READMEs, so they never fall behind
 python3 "$REPO/tools/md2html.py" "$REPO/README.md" "$B/doc/en/readme.html" en
@@ -28,6 +29,9 @@ cp "$T/rhvoice-win-x64/RHVoice.dll" "$T/rhvoice-win-x64/libRHVoice_core.dll" "$D
 cp -r "$REPO/lang/Arabic" "$D/data/languages/"
 cp -r "$REPO/lang_fr/French" "$D/data/languages/"
 cp -r "$REPO/lang_en_gb/EnglishGB" "$D/data/languages/"   # British English (RP), for Arthur and other British voices
+# 2.1: the bilingual Arabic + English language, for bilingual voices (trained with the trainer, or Bassam)
+[ -s "$REPO/lang/ArabicEnglish/en/cmulex.fst" ] || RH="$REPO/build/rhvoice" bash "$REPO/lang/build_bilingual.sh" >/dev/null
+cp -r "$REPO/lang/ArabicEnglish" "$D/data/languages/"
 mkdir -p "$D/data/languages/English"; cp -r "$T/rhvoice-english/." "$D/data/languages/English/"
 # the add-on carries the core voices; the others are voice packs (tools/make_packs.py) that
 # Tools > Fasih > Download voices installs. FASIH_ALL=1 puts every voice in the add-on.

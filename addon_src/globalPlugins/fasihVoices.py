@@ -9,6 +9,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 import threading
@@ -612,6 +613,122 @@ class VoicesDialog(wx.Dialog):
 		self.Destroy()
 		if restart:
 			promptUserForRestart()
+
+
+def _voice_info(text):
+	return dict(l.strip().split("=", 1) for l in text.splitlines() if "=" in l)
+
+
+def install_voice_file(path, parent=None):
+	"""Tools > Fasih > Install a voice from a file: a voice pack from Fasih's trainer or from the voices release (official or
+	not), an RHVoice voice add-on (.nvda-addon), or a zip of a voice folder (voice.info with its files). Returns True if installed."""
+	parent = parent or gui.mainFrame
+	title = _("Install a voice")
+	try:
+		z = zipfile.ZipFile(path)
+	except (OSError, zipfile.BadZipFile):
+		messageBox(_("This file is not a voice: it is not a zip file."), title, wx.OK | wx.ICON_ERROR, parent)
+		return False
+	names = z.namelist()
+	if "manifest.ini" in names and not any(n.startswith("variants/") for n in names):
+		# an NVDA add-on (an RHVoice voice from RHVoice's site, say): NVDA installs it itself
+		z.close()
+		from gui import addonGui
+		addonGui.installAddon(parent, path)
+		return True
+	info_name = next((n for n in names if n.endswith("voice.info") and n.count("/") <= 2), None)
+	if not info_name:
+		messageBox(_("No voice was found in this file (it has no voice.info)."), title, wx.OK | wx.ICON_ERROR, parent)
+		return False
+	info = _voice_info(z.read(info_name).decode("utf-8", "replace"))
+	try:
+		meta = json.loads(z.read("fasih-voice.json").decode("utf-8"))
+	except (KeyError, ValueError):
+		meta = {}
+	name = meta.get("name") or info.get("name") or os.path.splitext(os.path.basename(path))[0]
+	base = info_name[:-len("voice.info")]          # "data/" in a pack, "Name/" or "" in a zipped voice folder
+	premium = any(n.startswith(base) and n[len(base):] in ("units.bin", "units.bin.q", "units.bin.t", "audio.opa") for n in names)
+	work = Path(tempfile.mkdtemp(dir=str(Path(globalVars.appArgs.configPath, "Fasih-config"))))
+	pack = work.joinpath("pack.zip")
+	try:
+		if base == "data/":
+			shutil.copy(path, str(pack))
+		else:
+			# a voice folder: its files go to data/, as in a pack
+			with zipfile.ZipFile(str(pack), "w", zipfile.ZIP_STORED) as out:
+				for n in names:
+					if n.startswith(base) and not n.endswith("/"):
+						out.writestr("data/" + n[len(base):], z.read(n))
+		z.close()
+		lang = info.get("language", "")
+		voice = {"id": meta.get("id") or re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-"), "name": name,
+		         "name_ar": meta.get("name_ar", name), "gender": meta.get("gender") or info.get("gender", "male"),
+		         "quality": meta.get("quality") or ("premium" if premium else "compact"), "version": str(meta.get("version") or "1.0"),
+		         "description": meta.get("description", ""), "description_ar": meta.get("description_ar", ""),
+		         "author": meta.get("author") or "Riad Assoum"}
+		bundle = FasihVoiceBundle(voice)
+		bundle.files = {"pack": str(pack)}
+		details = [_("Voice: {name}").format(name=_localized(voice, "name")), _("Language: {lang}").format(lang=lang),
+		           _("Quality: {q}").format(q=_("premium") if voice["quality"] == "premium" else _("compact"))]
+		if meta.get("author"):
+			details.append(_("Made by: {a}").format(a=meta["author"]))
+		if meta.get("source"):
+			details.append(_("Source of the recordings: {s}").format(s=meta["source"]))
+		if meta.get("license"):
+			details.append(_("Licence: {l}").format(l=meta["license"]))
+		if lang and lang not in _installed_languages():
+			details.append(_("Warning: Fasih has no {lang} language, so this voice may not speak.").format(lang=lang))
+		question = _("Install this voice? It will be available after NVDA restarts.")
+		if bundle.isInstalled:
+			question = _("A voice named {name} is already installed. Replace it? The new one is used after NVDA restarts.").format(name=name)
+		if messageBox("\n".join(details) + "\n\n" + question, title, wx.YES_NO | wx.ICON_QUESTION, parent) != wx.YES:
+			return False
+		update = bundle.isInstalled
+		try:
+			addon = addonHandler.installAddonBundle(bundle)
+		except Exception:
+			log.error("Fasih: installing a voice from a file failed", exc_info=True)
+			addon = None
+		if addon is None:
+			shutil.rmtree(bundle.pendingInstallPath, ignore_errors=True)
+			messageBox(_("The voice could not be installed."), _("Error"), wx.OK | wx.ICON_ERROR, parent)
+			return False
+		if update:
+			addonHandler.Addon(bundle.installPath).requestRemove()
+	finally:
+		shutil.rmtree(str(work), ignore_errors=True)
+	if messageBox(_("{name} is installed. Restart NVDA now to use it?").format(name=name), title, wx.YES_NO | wx.ICON_QUESTION, parent) == wx.YES:
+		import core
+		core.restart()
+	return True
+
+
+def _installed_languages():
+	langs = set()
+	try:
+		import importlib
+		drv = importlib.import_module("synthDrivers.fasih")
+		langs.update(os.listdir(os.path.join(drv.data_dir, "languages")))
+	except Exception:
+		langs.update(("Arabic", "English", "French", "EnglishGB", "ArabicEnglish"))
+	for a in addonHandler.getRunningAddons():
+		if os.path.isfile(os.path.join(a.path, "langdata", "language.info")):
+			langs.add(_voice_info(open(os.path.join(a.path, "langdata", "language.info"), encoding="utf-8").read()).get("name", ""))
+	return langs
+
+
+def _trainer():
+	"""The voice trainer (trainer/fasih_trainer.py in the add-on), loaded when first used."""
+	import importlib.util
+	import sys
+	mod = sys.modules.get("fasih_trainer")
+	if mod is None:
+		path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "trainer", "fasih_trainer.py")
+		spec = importlib.util.spec_from_file_location("fasih_trainer", path)
+		mod = importlib.util.module_from_spec(spec)
+		sys.modules["fasih_trainer"] = mod
+		spec.loader.exec_module(mod)
+	return mod
 
 
 def _catalogue():
@@ -1342,6 +1459,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onDictionary, item)
 		item = self.menu.Append(wx.ID_ANY, _("Dia&critize text..."), _("Add harakat to Arabic text of any length, with the diacritizer you choose"))
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onDiacritize, item)
+		item = self.menu.Append(wx.ID_ANY, _("&Train a voice..."), _("Make a new Fasih voice from your own recordings"))
+		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onTrainer, item)
+		item = self.menu.Append(wx.ID_ANY, _("&Install a voice from a file..."), _("Install a voice pack (.zip), official or not"))
+		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onInstallFile, item)
 		self.menu.AppendSeparator()
 		item = self.menu.Append(wx.ID_ANY, _("Check for &updates..."), _("See whether a newer Fasih or newer voices are available"))
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, lambda e: self.updater.check(manual=True), item)
@@ -1355,6 +1476,32 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.updater = _UpdateChecker(self)
 		wx.CallLater(6000, self._movedVoiceNotice)
 		wx.CallLater(20000, self.updater.maybe_auto)
+		wx.CallLater(15000, self._trainerMonitor)
+
+	def _trainerMonitor(self):
+		"""Voices being trained when NVDA starts: keep the computer awake and say when they are ready."""
+		try:
+			if os.path.isdir(os.path.join(os.environ.get("LOCALAPPDATA", ""), "Fasih", "Trainer", "jobs")):
+				_trainer()._monitor.start()
+		except Exception:
+			log.error("Fasih: trainer monitor", exc_info=True)
+
+	def onTrainer(self, evt=None):
+		try:
+			_trainer().open_trainer()
+		except Exception:
+			log.error("Fasih: the trainer could not be opened", exc_info=True)
+			messageBox(_("The voice trainer could not be opened. See NVDA's log for details."), _("Error"), wx.OK | wx.ICON_ERROR)
+
+	def onInstallFile(self, evt=None):
+		gui.mainFrame.prePopup()
+		try:
+			with wx.FileDialog(gui.mainFrame, _("Voice to install"), wildcard=_("Voice packs") + " (*.zip;*.nvda-addon)|*.zip;*.nvda-addon|" + _("All files") + " (*.*)|*.*",
+			                   style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as d:
+				if d.ShowModal() == wx.ID_OK:
+					install_voice_file(d.GetPath(), gui.mainFrame)
+		finally:
+			gui.mainFrame.postPopup()
 
 	def _movedVoiceNotice(self):
 		"""Once after updating from 1.2: the chosen voice is now a download."""

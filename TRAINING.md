@@ -10,6 +10,12 @@ Fasih has two kinds of voices, and anyone can train either from the same recordi
 | Neural parts | none | none |
 | Script | `train_compact_voice.sh` | `train_premium_voice.sh` |
 
+## The easy way: the trainer in NVDA
+
+On Windows, Tools > Fasih > Train a voice does everything below for you: it installs the Windows Subsystem for Linux and a small Ubuntu system of its own (named FasihTrainer), sets up these tools there, recognises the layout of your corpus, trains, packs the voice and records a sample. Its files are in `addon_src/trainer`: `setup.sh` prepares the Linux system, `job.py` runs one training and reports its progress, `corpus_scan.py` finds the recordings and their texts, and `fasih_trainer.py` is the window. The training work lives in FasihTrainer under `/root/fasih-jobs`, and each voice's settings, progress, log, pack and sample in `%LOCALAPPDATA%\Fasih\Trainer\jobs`. The setup downloads the training tools of the matching Fasih release from GitHub.
+
+The rest of this page is for training by hand on Linux.
+
 ## The corpus
 
 Both scripts take the same folder:
