@@ -227,7 +227,7 @@ def load_tts_library():
     lib.RHVoice_are_languages_compatible.restype = c_int
     lib.RHVoice_new_message.argtypes = (RHVoice_tts_engine, c_char_p, c_uint, c_int, POINTER(RHVoice_synth_params), c_void_p)
     lib.RHVoice_new_message.restype = RHVoice_message
-    lib.RHVoice_delete_message.arg_types = (RHVoice_message,)
+    lib.RHVoice_delete_message.argtypes = (RHVoice_message,)
     lib.RHVoice_delete_message.restype = None
     lib.RHVoice_speak.argtypes = (RHVoice_message,)
     lib.RHVoice_speak.restype = c_int
@@ -302,6 +302,16 @@ class AudioPlayer:
             self._feed(player, data)
             if self.__cancel_flag.is_set():
                 player.stop()
+
+    def skip_message(self, text, final):
+        """The engine refused a message: its index marks and, at the end, done are still reported,
+        so say all moves on instead of waiting forever."""
+        import re as _re
+        self.__pending = []
+        for m in _re.findall(rb'<mark name="(\d+)"', text):
+            synthIndexReached.notify(synth=self.__synth, index=int(m))
+        if final:
+            synthDoneSpeaking.notify(synth=self.__synth)
 
     def _feed(self, player, data):
         marks, self.__pending = self.__pending, []
@@ -560,6 +570,9 @@ class SpeakText:
             if getattr(self, "final", True):
                 self.__player.idle()
             self.__lib.RHVoice_delete_message(msg)
+        else:
+            log.error("Fasih: the engine refused a message")
+            self.__player.skip_message(self.__text, getattr(self, "final", True))
 
 
 
@@ -1263,7 +1276,6 @@ class SynthDriver(SynthDriver):
         primary = self.__profile.split("+")[0]
         secondary = self._secondary_profile()
         # a French secondary voice: liaison and abbreviations written for it (fr_prep)
-        fr_sec = bool(secondary) and self.__voice_languages.get(secondary, "").lower().startswith("fr")
         arabic_pipeline.options["lone_alif_tanween"] = primary.lower().startswith("khaled")
         rate, pitch, volume, boost = self.__rate, self.__pitch, self.__volume, self.__rate_boost
         langs = self.__voice_languages

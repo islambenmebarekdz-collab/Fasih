@@ -426,7 +426,7 @@ def _play_sample(path):
 	if not path.startswith("https://"):
 		nvwave.playWaveFile(path, asynchronous=True)
 		return
-	cache = os.path.join(tempfile.gettempdir(), "fasih-sample-" + os.path.basename(path.split("?")[0]))
+	cache = os.path.join(tempfile.gettempdir(), "fasih-sample-%s-%s" % (hashlib.md5(path.encode("utf-8")).hexdigest()[:8], os.path.basename(path.split("?")[0])))
 
 	def run():
 		try:
@@ -573,10 +573,12 @@ class VoicesDialog(wx.Dialog):
 				_("Error"), style=wx.OK | wx.ICON_ERROR, parent=self)
 			return
 		try:
-			if bundle.isInstalled:
-				# an update: NVDA swaps the old version for the new one at restart
-				addonHandler.Addon(bundle.installPath).requestRemove()
+			update = bundle.isInstalled
 			addon = addonHandler.installAddonBundle(bundle)
+			if addon is not None and update:
+				# an update: NVDA swaps the old version for the new one at restart (only once the new one is in place,
+				# so a failed install never leaves the voice removed)
+				addonHandler.Addon(bundle.installPath).requestRemove()
 		except Exception:
 			log.error("Fasih: voice installation failed", exc_info=True)
 			addon = None
@@ -624,9 +626,16 @@ def _catalogue():
 			return data
 	except (OSError, ValueError):
 		pass
-	resp = requests.get(PKG_URL.format(version=PKG_VERSION), timeout=15)
-	resp.raise_for_status()
-	data = resp.json()
+	try:
+		resp = requests.get(PKG_URL.format(version=PKG_VERSION), timeout=15)
+		resp.raise_for_status()
+		data = resp.json()
+	except Exception as e:
+		# offline or server error: an expired copy still lists the voices
+		try:
+			return json.loads(path.read_text(encoding="utf-8"))
+		except (OSError, ValueError):
+			raise e
 	tmp = Path(str(path) + ".tmp")
 	tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 	tmp.replace(path)

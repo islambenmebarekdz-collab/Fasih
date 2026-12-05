@@ -1,3 +1,4 @@
+import time
 # Fasih's version of ClaritySynth's ar_tashkeel.py (third_party/claritysynth, Riad Assoum), edited directly since Fasih 2.0;
 # it includes the Rawi client (Rawi runs in rawi_host) and Fasih's fixes.
 # -*- coding: utf-8 -*-
@@ -412,7 +413,7 @@ class _Rawi(object):
                 box["err"] = True
         t = threading.Thread(target=io, daemon=True)
         t.start()
-        t.join(self.TIMEOUT if not getattr(self, "_warm", False) else 1.0)
+        t.join(self.TIMEOUT if not getattr(self, "_warm", False) else 1.0 + n / 500.0)
         if t.is_alive() or "res" not in box:
             self._kill()                  # hung or broken: drop it, the io thread ends with the pipe
             return None
@@ -433,15 +434,20 @@ class _Rawi(object):
         with self._lock:
             if self._proc is None or self._proc.poll() is not None:
                 if self._fails >= 5:
-                    return None          # helper keeps failing: speak without added diacritics
+                    # helper keeps failing: speak without added diacritics, and try again a minute later
+                    if time.monotonic() - getattr(self, "_failed_at", 0) < 60:
+                        return None
+                    self._fails = 4
                 try:
                     self._start()
                 except Exception:
                     self._fails += 1
+                    self._failed_at = time.monotonic()
                     return None
             res = self._exchange(struct.pack("<I%dq" % len(ids), len(ids), *ids), len(ids))
             if res is None:
                 self._fails += 1
+                self._failed_at = time.monotonic()
             else:
                 self._fails = 0
                 self._warm = True

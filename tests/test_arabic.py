@@ -368,5 +368,14 @@ check("pause model loads", bool(_pz["_pause_model"]()), True)
 check("pause before وقال in a long sentence", "المعدية\u060c وقال" in _pz["_phrase_breaks"]("أعلنت وزارة الصحة اليوم عن إطلاق حملة وطنية جديدة للتطعيم ضد الأمراض المعدية وقال الوزير إن الحملة ستشمل جميع المحافظات خلال الأشهر المقبلة"), True)
 check("no pause in a short sentence", _pz["_phrase_breaks"]("أحب القراءة والكتابة"), "أحب القراءة والكتابة")
 
+# 2.1 bug sweep: words that only look like a prefix + a short or exact entry stay as they are
+for _t in ("لدي", "لبس", "كبس", "باكو", "بسامي"):
+    check("no partial fixed word: " + _t, _u["_fixed_words"](_t), _t)
+check("exact entry with و", _u["_fixed_words"]("وسامي"), "وسَامِي")
+_drv = open(os.path.join(REPO, "addon_src", "synthDrivers", "fasih", "__init__.py"), encoding="utf-8").read()
+check("delete_message argtypes spelled right", ".arg_types" in _drv, False)
+check("a refused message still reports done", "skip_message(self.__text" in _drv, True)
+check("icon-font characters stripped", "[\\ue000-\\uf8ff]" in _ap3 or "\ue000-\uf8ff" in _ap3, True)
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)

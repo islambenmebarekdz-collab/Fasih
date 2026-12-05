@@ -217,6 +217,10 @@ def process(text, diacritize=True, is_cancelled=None):
     from .pbt import pbt_textnorm as pt
     from .arabic import ar_prep
     char_request = not diacritize
+    # icon-font characters (Private Use Area) would collide with the placeholders used below
+    text = re.sub("[\ue000-\uf8ff]", "", text)
+    if not text.strip():
+        return text
     if _INVISIBLE.search(text) or _TATWEEL in text:
         new = _clean_invisible(text)
         if new != text and not new.strip():
@@ -327,12 +331,14 @@ def _fixed_words(text):
         bare = _MARKS_RE.sub("", tok).replace("\u0671", "\u0627").replace("\u0670", "")
         for cut in (0, 1, 2):
             pre, core = bare[:cut], bare[cut:]
-            if cut and (any(c not in "\u0648\u0641\u0628\u0644\u0643" for c in pre) or len(core) < 2):
+            if cut and (any(c not in "\u0648\u0641\u0628\u0644\u0643" for c in pre) or len(core) < 3):
                 break
             hit = table.get(core)
             if not hit:
                 continue
             vowelled, exact = hit
+            if cut and exact and pre != "\u0648":
+                continue         # an exact entry (= in ar_fixed.tsv) never stands for part of a longer word
             # the prefix letters with the diacritizer's own marks
             i, seen = 0, 0
             while seen < cut and i < len(tok):
