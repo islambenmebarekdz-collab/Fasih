@@ -39,7 +39,6 @@ cp -r "$REPO/lang/Arabic" "$D/data/languages/"
 cp -r "$REPO/lang_fr/French" "$D/data/languages/"
 cp -r "$REPO/lang_en_gb/EnglishGB" "$D/data/languages/"   # British English (RP), for Arthur and other British voices
 # 2.1: the bilingual Arabic + English language, for bilingual voices (trained with the trainer, or Bassam)
-[ -s "$REPO/lang/ArabicEnglish/en/cmulex.fst" ] || RH="$REPO/build/rhvoice" bash "$REPO/lang/build_bilingual.sh" >/dev/null
 cp -r "$REPO/lang/ArabicEnglish" "$D/data/languages/"
 mkdir -p "$D/data/languages/English"; cp -r "$T/rhvoice-english/." "$D/data/languages/English/"
 # the add-on carries the core voices; the others are voice packs (tools/make_packs.py) that

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phonemes>
+<phoneme name="a" vc="+" vlng="s" vheight="l" vfront="c" cons="-" lang="a"/>
+<phoneme name="i" vc="+" vlng="s" vheight="h" vfront="f" cons="-" lang="a"/>
+<phoneme name="u" vc="+" vlng="s" vheight="h" vfront="b" cons="-" lang="a"/>
+<phoneme name="aa" vc="+" vlng="l" vheight="l" vfront="c" cons="-" lang="a"/>
+<phoneme name="ii" vc="+" vlng="l" vheight="h" vfront="f" cons="-" lang="a"/>
+<phoneme name="uu" vc="+" vlng="l" vheight="h" vfront="b" cons="-" lang="a"/>
+<phoneme name="b" vc="-" cons="+" cplace="lab" ctype="s" cvox="+" emph="-" lang="a"/>
+<phoneme name="t" vc="-" cons="+" cplace="alv" ctype="s" cvox="-" emph="-" lang="a"/>
+<phoneme name="th" vc="-" cons="+" cplace="den" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="j" vc="-" cons="+" cplace="pal" ctype="a" cvox="+" emph="-" lang="a"/>
+<phoneme name="H" vc="-" cons="+" cplace="phar" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="x" vc="-" cons="+" cplace="uvu" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="d" vc="-" cons="+" cplace="alv" ctype="s" cvox="+" emph="-" lang="a"/>
+<phoneme name="dh" vc="-" cons="+" cplace="den" ctype="f" cvox="+" emph="-" lang="a"/>
+<phoneme name="r" vc="-" cons="+" cplace="alv" ctype="r" cvox="+" emph="-" lang="a"/>
+<phoneme name="z" vc="-" cons="+" cplace="alv" ctype="f" cvox="+" emph="-" lang="a"/>
+<phoneme name="s" vc="-" cons="+" cplace="alv" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="sh" vc="-" cons="+" cplace="pal" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="S" vc="-" cons="+" cplace="alv" ctype="f" cvox="-" emph="+" lang="a"/>
+<phoneme name="D" vc="-" cons="+" cplace="alv" ctype="s" cvox="+" emph="+" lang="a"/>
+<phoneme name="T" vc="-" cons="+" cplace="alv" ctype="s" cvox="-" emph="+" lang="a"/>
+<phoneme name="Z" vc="-" cons="+" cplace="den" ctype="f" cvox="+" emph="+" lang="a"/>
+<phoneme name="E" vc="-" cons="+" cplace="phar" ctype="f" cvox="+" emph="-" lang="a"/>
+<phoneme name="g" vc="-" cons="+" cplace="uvu" ctype="f" cvox="+" emph="-" lang="a"/>
+<phoneme name="f" vc="-" cons="+" cplace="lab" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="q" vc="-" cons="+" cplace="uvu" ctype="s" cvox="-" emph="+" lang="a"/>
+<phoneme name="k" vc="-" cons="+" cplace="vel" ctype="s" cvox="-" emph="-" lang="a"/>
+<phoneme name="l" vc="-" cons="+" cplace="alv" ctype="l" cvox="+" emph="-" lang="a"/>
+<phoneme name="m" vc="-" cons="+" cplace="lab" ctype="n" cvox="+" emph="-" lang="a"/>
+<phoneme name="n" vc="-" cons="+" cplace="alv" ctype="n" cvox="+" emph="-" lang="a"/>
+<phoneme name="h" vc="-" cons="+" cplace="glo" ctype="f" cvox="-" emph="-" lang="a"/>
+<phoneme name="w" vc="-" cons="+" cplace="lab" ctype="g" cvox="+" emph="-" lang="a"/>
+<phoneme name="y" vc="-" cons="+" cplace="pal" ctype="g" cvox="+" emph="-" lang="a"/>
+<phoneme name="Q" vc="-" cons="+" cplace="glo" ctype="s" cvox="-" emph="-" lang="a"/>
+<phoneme name="v" vc="-" cons="+" cplace="lab" ctype="f" cvox="+" emph="-" lang="a"/>
+<phoneme name="p" vc="-" cons="+" cplace="lab" ctype="s" cvox="-" emph="-" lang="a"/>
+<phoneme name="G" vc="-" cons="+" cplace="vel" ctype="s" cvox="+" emph="-" lang="a"/>
+<phoneme name="ch" vc="-" cons="+" cplace="pal" ctype="a" cvox="-" emph="-" lang="a"/>
+<phoneme name="pau" vc="-" cons="-" lang="0"/>
+<phoneme name="eaa" vc="+" vlng="l" vheight="l" vfront="b" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eae" vc="+" vlng="s" vheight="l" vfront="f" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eah" vc="+" vlng="s" vheight="m" vfront="c" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eao" vc="+" vlng="l" vheight="m" vfront="b" vrnd="+" cons="-" lang="e"/>
+<phoneme name="eaw" vc="+" vlng="d" vheight="l" vfront="c" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eax" vc="+" vlng="s" vheight="m" vfront="c" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eay" vc="+" vlng="d" vheight="l" vfront="c" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eeh" vc="+" vlng="s" vheight="m" vfront="f" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eer" vc="+" vlng="l" vheight="m" vfront="c" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eey" vc="+" vlng="d" vheight="m" vfront="f" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eih" vc="+" vlng="s" vheight="h" vfront="f" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eiy" vc="+" vlng="l" vheight="h" vfront="f" vrnd="-" cons="-" lang="e"/>
+<phoneme name="eow" vc="+" vlng="d" vheight="m" vfront="b" vrnd="+" cons="-" lang="e"/>
+<phoneme name="eoy" vc="+" vlng="d" vheight="m" vfront="b" vrnd="+" cons="-" lang="e"/>
+<phoneme name="euh" vc="+" vlng="s" vheight="h" vfront="b" vrnd="+" cons="-" lang="e"/>
+<phoneme name="euw" vc="+" vlng="l" vheight="h" vfront="b" vrnd="+" cons="-" lang="e"/>
+<phoneme name="eb" vc="-" cons="+" cplace="lab" ctype="s" cvox="+" emph="-" lang="e"/>
+<phoneme name="ech" vc="-" cons="+" cplace="pal" ctype="a" cvox="-" emph="-" lang="e"/>
+<phoneme name="ed" vc="-" cons="+" cplace="alv" ctype="s" cvox="+" emph="-" lang="e"/>
+<phoneme name="edh" vc="-" cons="+" cplace="den" ctype="f" cvox="+" emph="-" lang="e"/>
+<phoneme name="ef" vc="-" cons="+" cplace="lab" ctype="f" cvox="-" emph="-" lang="e"/>
+<phoneme name="eg" vc="-" cons="+" cplace="vel" ctype="s" cvox="+" emph="-" lang="e"/>
+<phoneme name="ehh" vc="-" cons="+" cplace="glo" ctype="f" cvox="-" emph="-" lang="e"/>
+<phoneme name="ejh" vc="-" cons="+" cplace="pal" ctype="a" cvox="+" emph="-" lang="e"/>
+<phoneme name="ek" vc="-" cons="+" cplace="vel" ctype="s" cvox="-" emph="-" lang="e"/>
+<phoneme name="el" vc="-" cons="+" cplace="alv" ctype="l" cvox="+" emph="-" lang="e"/>
+<phoneme name="em" vc="-" cons="+" cplace="lab" ctype="n" cvox="+" emph="-" lang="e"/>
+<phoneme name="en" vc="-" cons="+" cplace="alv" ctype="n" cvox="+" emph="-" lang="e"/>
+<phoneme name="eng" vc="-" cons="+" cplace="vel" ctype="n" cvox="+" emph="-" lang="e"/>
+<phoneme name="ep" vc="-" cons="+" cplace="lab" ctype="s" cvox="-" emph="-" lang="e"/>
+<phoneme name="er" vc="-" cons="+" cplace="alv" ctype="r" cvox="+" emph="-" lang="e"/>
+<phoneme name="es" vc="-" cons="+" cplace="alv" ctype="f" cvox="-" emph="-" lang="e"/>
+<phoneme name="esh" vc="-" cons="+" cplace="pal" ctype="f" cvox="-" emph="-" lang="e"/>
+<phoneme name="et" vc="-" cons="+" cplace="alv" ctype="s" cvox="-" emph="-" lang="e"/>
+<phoneme name="eth" vc="-" cons="+" cplace="den" ctype="f" cvox="-" emph="-" lang="e"/>
+<phoneme name="ev" vc="-" cons="+" cplace="lab" ctype="f" cvox="+" emph="-" lang="e"/>
+<phoneme name="ew" vc="-" cons="+" cplace="lab" ctype="g" cvox="+" emph="-" lang="e"/>
+<phoneme name="ey" vc="-" cons="+" cplace="pal" ctype="g" cvox="+" emph="-" lang="e"/>
+<phoneme name="ez" vc="-" cons="+" cplace="alv" ctype="f" cvox="+" emph="-" lang="e"/>
+<phoneme name="ezh" vc="-" cons="+" cplace="pal" ctype="f" cvox="+" emph="-" lang="e"/>
+</phonemes>

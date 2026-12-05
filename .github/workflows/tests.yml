@@ -17,6 +17,8 @@ jobs:
         run: python -m compileall -q addon_src scripts tools tests
       - name: Text and driver tests
         run: python tests/test_arabic.py
+      - name: Voice trainer tests
+        run: python tests/test_trainer.py
       - name: Build the add-on from a clean checkout
         run: bash addon_src/build_release.sh ci build/Fasih-ci.nvda-addon
       - name: Nothing that silences the engine leaves the text pipeline
