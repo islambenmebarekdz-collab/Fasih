@@ -377,5 +377,10 @@ check("delete_message argtypes spelled right", ".arg_types" in _drv, False)
 check("a refused message still reports done", "skip_message(self.__text" in _drv, True)
 check("icon-font characters stripped", "[\\ue000-\\uf8ff]" in _ap3 or "\ue000-\uf8ff" in _ap3, True)
 
+# 2.1: a bilingual voice is reported as ar_EN only when its language has a three-letter country code too
+_loc = open(os.path.join(REPO, "lang", "ArabicEnglish", "locale.info"), encoding="utf-8").read()
+check("bilingual language: country2 and country3", ("country2=EN" in _loc, "country3=ENG" in _loc), (True, True))
+check("bilingual voices spell English numbers", "_en_bilingual(chunk)" in _drv, True)
+
 print("\n%d failure(s)" % fails)
 sys.exit(1 if fails else 0)

@@ -36,6 +36,6 @@ with open(sys.argv[1], "w", encoding="utf-8") as f:
         f.write(f"{ch} {'v' if ch in 'aeiouy' else 'c'}\n")
 PY
 printf 'name=ArabicEnglish\ndata_only=true\nformat=1\nrevision=1\n' > "$OUT/language.info"
-printf 'language2=ar\nlanguage3=ara\ncountry2=EN\nms_id=1025\n' > "$OUT/locale.info"
+printf 'language2=ar\nlanguage3=ara\ncountry2=EN\ncountry3=ENG\nms_id=1025\n' > "$OUT/locale.info"
 printf 'g2p.case=false\nuse_pseudo_english=false\n' > "$OUT/language.conf"
 echo "built $OUT"

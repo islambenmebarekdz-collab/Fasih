@@ -769,6 +769,31 @@ def _en(text, homographs=False):
         return text
 
 
+def _en_bilingual(text):
+    """English for a bilingual voice: as for the English voices, plus every number still written in digits spelled in
+    English words, because the bilingual language reads digits in Arabic ("3 files" said ثلاثة files)."""
+    t = _en(text)
+    try:
+        from . import en_prep
+
+        def num(m):
+            whole, frac = m.group(1).replace(",", ""), m.group(2)
+            out = en_prep.words(int(whole))
+            if frac:
+                out += " point " + " ".join(en_prep.words(int(d)) for d in frac)
+            return out
+        # up to three letters glued to digits are an abbreviation, spelled (mp3 = M P three, H264 = H two hundred...)
+        t = re.sub(r"\b([A-Za-z]{1,3})(?=\d)", lambda m: " ".join(m.group(1).upper()) + " ", t)
+        # digits glued to letters too (4K): " four", spaced so the letters stay a word of their own
+        t = re.sub(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d])",
+                   lambda m: (" " if m.start() and t[m.start() - 1].isalpha() else "") + num(m) +
+                   (" " if m.end() < len(t) and t[m.end()].isalpha() else ""), t)
+        return t
+    except Exception:
+        log.error("Fasih: English numbers for a bilingual voice failed", exc_info=True)
+        return t
+
+
 def _split_by_script(text):
     # (is_arabic, chunk) runs, after ClaritySynth. Spaces and punctuation ride with the current
     # run; marks (tashkeel) always belong to Arabic. A number placed between Arabic and Latin text
@@ -1339,7 +1364,7 @@ class SynthDriver(SynthDriver):
                             return
                     emit(primary if bilingual or not v else v, chunk)
                 elif bilingual:
-                    emit(primary, _en(chunk))           # the bilingual language keeps its own English lexicon: no homograph keys
+                    emit(primary, _en_bilingual(chunk))  # its own English lexicon (no homograph keys); numbers spelled in English
                 elif not v:
                     emit(primary, arabic_pipeline.latin_to_arabic(chunk))
                 elif fr:
