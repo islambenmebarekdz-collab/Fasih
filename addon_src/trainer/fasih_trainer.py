@@ -159,9 +159,15 @@ class Runtime:
 					# only the DLLs, next to python.exe, where Windows looks for them first
 					for m in z.namelist():
 						parts = m.split("/")
-						if len(parts) == 3 and parts[0].endswith(".data") and parts[1] == "data" and m.lower().endswith(".dll"):
-							with z.open(m) as src, open(os.path.join(new, parts[2]), "wb") as out:
-								shutil.copyfileobj(src, out)
+						# data/*.dll, and from data/Scripts/ the vcruntime140 files, which replace the embeddable Python's older
+						# ones: this msvcp140.dll needs a vcruntime140.dll at least as new as itself
+						name = parts[-1]
+						if not (m.lower().endswith(".dll") and parts[0].endswith(".data") and parts[1] == "data"):
+							continue
+						if not (len(parts) == 3 or (len(parts) == 4 and parts[2] == "Scripts" and name.lower().startswith("vcruntime140"))):
+							continue
+						with z.open(m) as src, open(os.path.join(new, name), "wb") as out:
+							shutil.copyfileobj(src, out)
 				else:
 					z.extractall(new if f is spec["python"] else os.path.join(new, "Lib", "site-packages"))
 		# without python312._pth the embeddable Python finds Lib\site-packages and each script's own folder, as a normal one does
@@ -169,10 +175,20 @@ class Runtime:
 			if x.endswith("._pth"):
 				os.remove(os.path.join(new, x))
 		status(len(files), len(files), _("checking"), total, total, t0)
-		p = subprocess.run([os.path.join(new, "python.exe"), "-c", "import numpy, scipy, sklearn, numba, pyworld, soundfile, soxr; print('ok')"],
-		                   capture_output=True, timeout=600, creationflags=NO_WINDOW)
-		if b"ok" not in p.stdout:
-			raise RuntimeError(_("The trainer's Python does not work: {e}").format(e=(p.stderr or p.stdout).decode("utf-8", "replace")[-400:]))
+		# each library on its own, and for scipy its first compiled module directly, so a failure names the real cause
+		check = ("import importlib, traceback\n"
+		         "for m in ('numpy', 'scipy._lib._ccallback_c', 'scipy', 'scipy.signal', 'sklearn', 'sklearn.tree', 'numba', 'pyworld', 'soundfile', 'soxr'):\n"
+		         "    try:\n        importlib.import_module(m)\n"
+		         "    except BaseException as e:\n        print('FAILED', m, '-', type(e).__name__, e)\n        traceback.print_exc()\n        raise SystemExit(1)\n"
+		         "print('ok')\n")
+		env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PYTHON")}
+		p = subprocess.run([os.path.join(new, "python.exe"), "-c", check], capture_output=True, timeout=600, creationflags=NO_WINDOW, env=env, cwd=new)
+		out = (p.stdout + p.stderr).decode("utf-8", "replace")
+		with open(os.path.join(ROOT, "setup.log"), "w", encoding="utf-8") as f:
+			f.write(out)
+		if p.returncode != 0 or "ok" not in out.splitlines()[-1:]:
+			first = next((l for l in out.splitlines() if l.startswith("FAILED")), out.strip()[-300:])
+			raise RuntimeError(_("The trainer's Python does not work: {e}").format(e=first))
 		with open(os.path.join(new, "ready.json"), "w", encoding="utf-8") as f:
 			json.dump({"runtime": spec["version"], "installed": time.time()}, f)
 		shutil.rmtree(PYDIR, ignore_errors=True)
