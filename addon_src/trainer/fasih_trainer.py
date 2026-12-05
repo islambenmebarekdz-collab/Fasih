@@ -306,7 +306,9 @@ def sample_text(lang, name, name_ar):
 		return "Hello, I'm %s, a new Fasih voice. I'm happy to read anything you like." % name
 	if lang == "French":
 		return "Bonjour, je m'appelle %s, une nouvelle voix de Fasih. Je lis volontiers tout ce que vous voulez." % name
-	return "مَرْحَبًا، أَنَا %s، صَوْتٌ جَدِيدٌ مِنْ أَصْوَاتِ فَصِيحٍ. And I can read English too: hello, I'm %s." % (ar, name)
+	# a bilingual voice shows what it is for: both languages, switching inside one sentence, in one breath
+	return ("مَرْحَبًا، أَنَا %s، صَوْتٌ جَدِيدٌ مِنْ أَصْوَاتِ فَصِيحٍ، أَقْرَأُ العَرَبِيَّةَ وَالEnglish مَعًا. "
+	        "Hello, I'm %s, وَأَنْتَقِلُ بَيْنَ اللُّغَتَيْنِ in the same sentence دُونَ أَيِّ تَوَقُّفٍ.") % (ar, name)
 
 
 def _fasih_module(name):

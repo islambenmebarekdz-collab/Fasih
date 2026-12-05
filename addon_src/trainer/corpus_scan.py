@@ -70,36 +70,41 @@ def read_text(path_or_bytes):
 def expand(paths, extract_dir, progress=None, cancelled=None):
 	"""Every audio and text file in the picked paths. Zips are unpacked (only their audio and text files) into extract_dir."""
 	audio, texts = [], []
+	paths = list(paths)
+	zips = []
 	for p in paths:
 		if os.path.isdir(p):
 			for root, dirs, files in os.walk(p):
 				dirs[:] = [d for d in dirs if not d.startswith(".") and d != "__MACOSX"]
-				for f in files:
-					_add(os.path.join(root, f), audio, texts)
-		elif p.lower().endswith(".zip"):
-			dest = os.path.join(extract_dir, re.sub(r"[^\w.-]+", "_", os.path.splitext(os.path.basename(p))[0]))
-			with zipfile.ZipFile(p) as z:
-				names = [n for n in z.namelist() if not n.endswith("/") and "__MACOSX" not in n and n.lower().endswith(AUDIO_EXT + TEXT_EXT)]
-				for i, n in enumerate(names):
-					if cancelled and cancelled():
-						raise KeyboardInterrupt
-					out = os.path.normpath(os.path.join(dest, n))
-					if not out.startswith(os.path.normpath(dest) + os.sep):
-						continue          # a name that would leave the folder
-					if not os.path.exists(out) or os.path.getsize(out) != z.getinfo(n).file_size:
-						os.makedirs(os.path.dirname(out), exist_ok=True)
-						with z.open(n) as src, open(out + ".part", "wb") as dst:
-							while True:
-								b = src.read(1 << 20)
-								if not b:
-									break
-								dst.write(b)
-						os.replace(out + ".part", out)
-					_add(out, audio, texts)
-					if progress and i % 25 == 0:
-						progress(i, len(names))
+				for f in sorted(files):
+					if f.lower().endswith(".zip"):
+						zips.append(os.path.join(root, f))      # zips inside the folder are opened too
+					else:
+						_add(os.path.join(root, f), audio, texts)
 		else:
-			_add(p, audio, texts)
+			zips.append(p) if p.lower().endswith(".zip") else _add(p, audio, texts)
+	for p in zips:
+		dest = os.path.join(extract_dir, re.sub(r"[^\w.-]+", "_", os.path.splitext(os.path.basename(p))[0]))
+		with zipfile.ZipFile(p) as z:
+			names = [n for n in z.namelist() if not n.endswith("/") and "__MACOSX" not in n and n.lower().endswith(AUDIO_EXT + TEXT_EXT)]
+			for i, n in enumerate(names):
+				if cancelled and cancelled():
+					raise KeyboardInterrupt
+				out = os.path.normpath(os.path.join(dest, n))
+				if not out.startswith(os.path.normpath(dest) + os.sep):
+					continue          # a name that would leave the folder
+				if not os.path.exists(out) or os.path.getsize(out) != z.getinfo(n).file_size:
+					os.makedirs(os.path.dirname(out), exist_ok=True)
+					with z.open(n) as src, open(out + ".part", "wb") as dst:
+						while True:
+							b = src.read(1 << 20)
+							if not b:
+								break
+							dst.write(b)
+					os.replace(out + ".part", out)
+				_add(out, audio, texts)
+				if progress and i % 25 == 0:
+					progress(i, len(names))
 	return audio, texts
 
 
