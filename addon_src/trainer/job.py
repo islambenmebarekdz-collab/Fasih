@@ -217,7 +217,7 @@ def run(cmd, env=None, cwd=None, parallel=False):
     while any(p.poll() is None for p in children):
         time.sleep(1)
         if cancelled():
-            stop_children()
+            stop_children(cleanup=True)
             raise Stopped()
         if any(p.poll() not in (None, 0) for p in children):
             break
@@ -237,7 +237,10 @@ def run(cmd, env=None, cwd=None, parallel=False):
 children = []
 
 
-def stop_children():
+def stop_children(cleanup=False):
+    """Ends the running steps. cleanup (only when the user stops the training): files written in the last two minutes may
+    be cut short, so they are removed and their step makes them again. A step that failed by itself wrote its files
+    completely (or not at all), and the next step may need them, so nothing is removed then."""
     global children
     for p in children:
         if p.poll() is not None:
@@ -256,7 +259,8 @@ def stop_children():
         except (ProcessLookupError, OSError):
             pass
     children = []
-    # files being written when the step stopped may be cut short: remove the newest ones, their step makes them again
+    if not cleanup:
+        return
     cut = time.time() - 120
     for root, dirs, files in os.walk(WORK):
         for f in files:
