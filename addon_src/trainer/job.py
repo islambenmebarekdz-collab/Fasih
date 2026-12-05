@@ -197,22 +197,24 @@ def update_progress():
     state.update(stage=key, stage_title=title, stage_no=cur + 1, progress=round(p, 4), detail=detail)
 
 
-def _start(cmd, e, cwd):
+def _start(cmd, e, cwd, out=None):
+    out = out or LOG
     if WIN:
-        return subprocess.Popen(cmd, stdout=LOG, stderr=subprocess.STDOUT, cwd=cwd, env=e,
+        return subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, cwd=cwd, env=e,
                                 creationflags=0x08000000 | 0x00000200)     # no window, own process group
-    return subprocess.Popen(cmd, stdout=LOG, stderr=subprocess.STDOUT, cwd=cwd, env=e, preexec_fn=os.setsid)
+    return subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, cwd=cwd, env=e, preexec_fn=os.setsid)
 
 
-def run(cmd, env=None, cwd=None, parallel=False):
+def run(cmd, env=None, cwd=None, parallel=False, quiet=False):
     """A training step (or, with parallel, several at once) in its own process group, so cancelling stops all of it."""
     global children
     cmds = cmd if parallel else [cmd]
     e = dict(os.environ)
     e.update(env or {})
-    for c in cmds:
-        log("$ " + " ".join(str(x) for x in c))
-    children = [_start([str(x) for x in c], e, cwd) for c in cmds]
+    if not quiet:
+        for c in cmds:
+            log("$ " + " ".join(str(x) for x in c))
+    children = [_start([str(x) for x in c], e, cwd, subprocess.DEVNULL if quiet else None) for c in cmds]
     last = 0
     while any(p.poll() is None for p in children):
         time.sleep(1)

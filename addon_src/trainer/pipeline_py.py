@@ -178,7 +178,10 @@ def _unreadable(c, R, e):
         with open(os.path.join(T, "t.ssml"), "w", encoding="utf-8") as f:
             f.write(head + "\n".join(sents[lo:hi]) + "\n</speak>\n")
         try:
-            c.run([c.labels, "-p", "u", os.path.join(T, "t.ssml"), os.path.join(T, "out")], env=e, cwd=R)
+            try:
+                c.run([c.labels, "-p", "u", os.path.join(T, "t.ssml"), os.path.join(T, "out")], env=e, cwd=R, quiet=True)
+            except TypeError:       # a run() without quiet
+                c.run([c.labels, "-p", "u", os.path.join(T, "t.ssml"), os.path.join(T, "out")], env=e, cwd=R)
             return False
         except RuntimeError:
             return True
@@ -197,6 +200,7 @@ def _unreadable(c, R, e):
             if fails(a, b):
                 stack.append((a, b))
     shutil.rmtree(T, ignore_errors=True)
+    c.stage("%d sentence(s) cannot be read and are left out" % len(bad))
     return set(bad)
 
 
