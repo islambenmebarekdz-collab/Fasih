@@ -122,7 +122,10 @@ class Runtime:
 		os.makedirs(ROOT, exist_ok=True)
 		dl = os.path.join(ROOT, "downloads")
 		os.makedirs(dl, exist_ok=True)
-		files = [spec["python"]] + spec["wheels"]
+		# the Microsoft C++ runtime (msvcp140.dll, vcomp140.dll...) that scipy and scikit-learn need: computers without
+		# Visual C++ installed lack it, and the embeddable Python only brings vcruntime140
+		dlls = spec.get("runtime_dlls")
+		files = [spec["python"]] + ([dlls] if dlls else []) + spec["wheels"]
 		total = sum(f["size"] for f in files)
 		done = 0
 		t0 = time.time()
@@ -151,9 +154,16 @@ class Runtime:
 			else:
 				done += f["size"]
 				status(n, len(files), name, done, total, t0)
-			dest = new if f is spec["python"] else os.path.join(new, "Lib", "site-packages")
 			with zipfile.ZipFile(path) as z:
-				z.extractall(dest)
+				if f is dlls:
+					# only the DLLs, next to python.exe, where Windows looks for them first
+					for m in z.namelist():
+						parts = m.split("/")
+						if len(parts) == 3 and parts[0].endswith(".data") and parts[1] == "data" and m.lower().endswith(".dll"):
+							with z.open(m) as src, open(os.path.join(new, parts[2]), "wb") as out:
+								shutil.copyfileobj(src, out)
+				else:
+					z.extractall(new if f is spec["python"] else os.path.join(new, "Lib", "site-packages"))
 		# without python312._pth the embeddable Python finds Lib\site-packages and each script's own folder, as a normal one does
 		for x in os.listdir(new):
 			if x.endswith("._pth"):
