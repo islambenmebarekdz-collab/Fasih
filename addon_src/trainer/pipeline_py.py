@@ -423,7 +423,7 @@ def premium(c, name, src, R, opus_kbps=48):
     c.py([os.path.join(unit, "compact_voice.py"), V], cwd=R)
     if not ok(V, "weights.txt"):
         with open(os.path.join(V, "weights.txt"), "w") as f:
-            f.write("join_f0 12\nmax_cands 60\nling 0.5\ndur 0.6\nf0 0.6\nspec 0.4\njoin 1.5\njoin_base_edge 3\nvocoder 0\n")
+            f.write("join_f0 12\nmax_cands 150\nling 0.5\ndur 0.6\nf0 0.6\nspec 0.4\njoin 1.5\njoin_base_edge 3\nvocoder 0\n")
     with open(os.path.join(V, "voice.info"), "w") as f:
         f.write("name=%s\nlanguage=%s\ngender=%s\nformat=3\nrevision=1\n" % (name, c.lang, c.gender))
     return V

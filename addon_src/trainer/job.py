@@ -442,9 +442,8 @@ def _vq_units():
     return ns["vq_units"]
 
 
-def sample():
-    """sample.wav: the new voice saying the sample text (prepared by the add-on the way Fasih prepares text when speaking)."""
-    text = cfg.get("sample_text") or NAME
+def _engine():
+    """An engine data folder with the new voice and its language, and sample.py, which speaks with it."""
     data = os.path.join(HOME, "sampledata")
     if os.path.exists(data):
         pipeline_py._rmtree_links(data)
@@ -464,6 +463,7 @@ def sample():
 import sys, os, tempfile, wave, numpy as np
 from ctypes import *
 lib = CDLL(sys.argv[1]); data, voice, out = sys.argv[2], sys.argv[3], sys.argv[4]; text = open(sys.argv[5], encoding="utf-8").read()
+LEVEL = out == "-"         # measure: each line spoken, the mean speech level printed (dBFS)
 SR_CB = CFUNCTYPE(c_int, c_int, c_void_p); SPEECH_CB = CFUNCTYPE(c_int, POINTER(c_short), c_uint, c_void_p)
 MARK_CB = CFUNCTYPE(c_int, c_char_p, c_void_p); WORD_CB = CFUNCTYPE(c_int, c_uint, c_uint, c_void_p)
 AUDIO_CB = CFUNCTYPE(c_int, c_char_p, c_void_p); DONE_CB = CFUNCTYPE(None, c_void_p)
@@ -487,6 +487,24 @@ cbs = Callbacks(SR_CB(on_sr), SPEECH_CB(on_speech), MARK_CB(lambda *a: 1), WORD_
 eng = lib.RHVoice_new_tts_engine(byref(Init(data.encode(), tempfile.mkdtemp().encode(), (c_char_p * 1)(None), cbs, 0)))
 assert eng, "the engine did not start"
 p = Params(voice.encode(), 0, 0, 0, 1, 1, 1, 0, None, 0, 0); b = text.encode("utf-8")
+if LEVEL:
+    lv = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        del buf[:]
+        b = line.encode("utf-8")
+        m = lib.RHVoice_new_message(eng, b, len(b), 0, byref(p), None)
+        if not m:
+            continue
+        lib.RHVoice_speak(m); lib.RHVoice_delete_message(m)
+        if buf:
+            x = np.concatenate(buf).astype(np.float64) / 32768
+            x = x[np.abs(x) > 0.01]
+            if len(x):
+                lv.append(np.sqrt((x ** 2).mean()))
+    print("LEVEL %.2f" % (20 * np.log10(np.mean(lv))))
+    raise SystemExit(0)
 m = lib.RHVoice_new_message(eng, b, len(b), 0, byref(p), None); assert m, "the engine refused the text"
 lib.RHVoice_speak(m); lib.RHVoice_delete_message(m)
 x = np.concatenate(buf) if buf else np.zeros(1, np.int16)
@@ -495,6 +513,42 @@ with wave.open(out, "wb") as w:
 print("sample: %.1f s" % (len(x) / rate[0]))
 '''
     open(os.path.join(HOME, "sample.py"), "w").write(code)
+    return data
+
+
+TARGET_DB = -27.0     # the speech level of Fasih's premium voices, matched to the compact ones
+
+
+def match_level():
+    """A premium voice speaks at the level of its recordings; Fasih's premium voices are all matched to one level
+    (a voice that is too loud also clips). The level is measured on a dozen of its own sentences and written as
+    level_db in weights.txt."""
+    w = os.path.join(V, "weights.txt")
+    lines = open(w, encoding="utf-8").read().splitlines() if os.path.exists(w) else []
+    if any(l.startswith("level_db ") for l in lines):
+        return
+    rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(WORK, "corpus", "text.tsv"), encoding="utf-8")]
+    texts = [r[2] for r in rows if len(r) >= 3][::max(1, len(rows) // 12)][:12]
+    data = _engine()
+    open(os.path.join(HOME, "level.txt"), "w", encoding="utf-8").write("\n".join(texts))
+    out = os.path.join(HOME, "level.out")
+    with open(out, "w") as f:
+        p = subprocess.run([sys.executable, os.path.join(HOME, "sample.py"), LIB, data, NAME, "-", os.path.join(HOME, "level.txt")],
+                           stdout=f, stderr=subprocess.STDOUT, creationflags=0x08000000 if WIN else 0)
+    got = re.findall(r"LEVEL (-?[\d.]+)", open(out).read())
+    if p.returncode != 0 or not got:
+        log("the level could not be measured; the voice keeps its own level")
+        return
+    db = round(max(-24.0, min(6.0, TARGET_DB - float(got[0]))), 1)
+    lines.append("level_db %.1f" % db)
+    open(w, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    log("speech level %.1f dBFS, matched to %.0f dBFS: level_db %.1f" % (float(got[0]), TARGET_DB, db))
+
+
+def sample():
+    """sample.wav: the new voice saying the sample text (prepared by the add-on the way Fasih prepares text when speaking)."""
+    text = cfg.get("sample_text") or NAME
+    data = _engine()
     open(os.path.join(HOME, "sample.txt"), "w", encoding="utf-8").write(text)
     run([sys.executable, os.path.join(HOME, "sample.py"), LIB, data, NAME, os.path.join(JOB, "sample.wav.tmp"), os.path.join(HOME, "sample.txt")])
     _replace(os.path.join(JOB, "sample.wav.tmp"), os.path.join(JOB, "sample.wav"))
@@ -531,6 +585,11 @@ def main():
         update_progress()
         state.update(stage="pack", stage_title=STAGES[-1][1], stage_no=len(STAGES))
         save_status()
+        if QUALITY == "premium":
+            try:
+                match_level()
+            except Exception as e:
+                log("the level could not be matched: %s" % e)
         z = pack()
         try:
             sample()
