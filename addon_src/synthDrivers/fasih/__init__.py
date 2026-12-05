@@ -772,6 +772,10 @@ def _en(text, homographs=False):
 def _en_bilingual(text):
     """English for a bilingual voice: as for the English voices, plus every number still written in digits spelled in
     English words, because the bilingual language reads digits in Arabic ("3 files" said ثلاثة files)."""
+    # names written joined up are read as their words (PlanetBlindTech, WhatsApp, YouTube), and a small letter before
+    # capitals is spelled (iOS = i O S): the bilingual language's English dictionary knows the words, not the brands
+    text = re.sub(r"\b([a-z])([A-Z]{2,})\b", lambda m: m.group(1) + " " + " ".join(m.group(2)), text)
+    text = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", text)
     t = _en(text)
     try:
         from . import en_prep
