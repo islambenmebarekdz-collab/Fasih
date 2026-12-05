@@ -96,12 +96,12 @@ os.environ["LOCALAPPDATA"] = tempfile.mkdtemp()
 import fasih_trainer as ft
 ft._setting = lambda k, d=None: d
 ft._set_setting = lambda k, v: None
-ft.Wsl.state = classmethod(lambda cls: ("ready", "2.1"))
+check("runtime list: Python and every library pinned with a checksum",
+      all(len(f["sha256"]) == 64 and f["url"].startswith("https://") for f in [ft._runtime_spec()["python"]] + ft._runtime_spec()["wheels"]), True)
+check("trainer not set up yet", ft.Runtime.state()[0], "not_ready")
+ft.Runtime.state = classmethod(lambda cls: ("ready", "1"))
 started = []
-ft.Wsl.start_job = classmethod(lambda cls, d: started.append(d))
-with mock.patch("os.path.abspath", lambda p: p):
-    check("Windows paths become WSL paths", ft.to_linux("D:\\Recordings\\صوت 1\\a.wav"), "/mnt/d/Recordings/صوت 1/a.wav")
-ft.to_linux = lambda p: "/mnt/c/" + p.lstrip("/")
+ft.Runtime.start_job = classmethod(lambda cls, d: started.append(d))
 d = ft.TrainerDialog(None)
 check("system ready", d.sysState, "ready")
 d.go(1); d.quality.SetSelection(1)
@@ -131,7 +131,8 @@ jd = started[0] if started else None
 check("job started", bool(jd), True)
 cfg = json.load(open(os.path.join(jd, "job.json"), encoding="utf-8"))
 check("job settings", (cfg["name"], cfg["quality"], cfg["language"], cfg["official_request"]), ("Bassam", "premium", "Arabic", True))
-check("corpus lines", len(open(os.path.join(jd, "corpus.tsv"), encoding="utf-8").readlines()), 5)
+lines = open(os.path.join(jd, "corpus.tsv"), encoding="utf-8").readlines()
+check("corpus lines with the recordings' own paths", (len(lines), lines[0].split("\t")[1].startswith(T)), (5, True))
 json.dump({"state": "running", "stage": "alignment", "stage_no": 5, "stages": 11, "progress": 0.4, "eta": 3700, "heartbeat": time.time(), "_run_start": time.time() - 60},
           open(os.path.join(jd, "status.json"), "w"))
 d.onTimer()

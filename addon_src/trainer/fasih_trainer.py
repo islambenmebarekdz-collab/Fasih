@@ -1,16 +1,16 @@
 # Fasih voice trainer for NVDA (Tools > Fasih > Train a voice).
 # Trains a compact or premium Fasih voice on the user's own computer from their recordings, the same way Fasih's own voices
-# are trained. The training tools are Linux programs, so they run in a small Linux system of their own ("FasihTrainer")
-# under the Windows Subsystem for Linux (WSL), which this module installs and drives:
-#   1. WSL itself (once, with administrator rights, then a restart of Windows)
-#   2. FasihTrainer: an Ubuntu base system imported into WSL, then setup.sh (compiler, Python libraries, Fasih's tools, engine)
-#   3. a job: the recordings are found (corpus_scan.py), their texts diacritized if needed, then job.py trains the voice,
+# are trained, natively on Windows:
+#   1. once, the trainer's own Python (python.org's embeddable Python and the libraries the training uses, about 120 MB,
+#      every file checked against its published SHA-256) is downloaded into %LOCALAPPDATA%\Fasih\Trainer\python
+#   2. a job: the recordings are found (corpus_scan.py), their texts diacritized if needed, then job.py trains the voice
+#      with the training scripts shipped in trainer/code, the tools in trainer/bin and Fasih's own engine and languages,
 #      writing its progress to the job folder, which this dialog shows; the voice pack and a sample come out at the end.
-# A job keeps running when the dialog or NVDA is closed (it is its own Windows process) and continues where it stopped
-# when it is started again. Author: Riad Assoum (Fasih), GPL-3.0.
+# No administrator rights, no Linux, no restart. A job keeps running when the dialog or NVDA is closed (it is its own
+# process) and continues where it stopped when it is started again. Author: Riad Assoum (Fasih), GPL-3.0.
 
 import ctypes
-import gzip
+import zipfile
 import hashlib
 import json
 import os
@@ -42,10 +42,12 @@ if HERE not in __import__("sys").path:
 	__import__("sys").path.insert(0, HERE)
 import corpus_scan  # noqa: E402
 
-DISTRO = "FasihTrainer"
-UBUNTU_BASE = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/"
 ROOT = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "Fasih", "Trainer")
 JOBS = os.path.join(ROOT, "jobs")
+WORK = os.path.join(ROOT, "work")
+PYDIR = os.path.join(ROOT, "python")
+ADDON = os.path.dirname(HERE)
+ENGINE_DIR = os.path.join(ADDON, "synthDrivers", "fasih")
 NO_WINDOW = 0x08000000
 NEW_GROUP = 0x00000200
 BREAKAWAY = 0x01000000
@@ -66,24 +68,12 @@ STAGE_NAMES = {
 	"units": _("building the unit database"), "marks": _("pitch marks"), "models": _("duration, pitch and spectrum models"),
 	"audio": _("compressing the audio (Opus)"), "prune": _("removing the units the voice never uses"),
 }
-SETUP_STEPS = {1: _("system packages (compiler, Python, git)"), 2: _("Python libraries (numpy, scipy, numba, pyworld...)"),
-               3: _("Fasih's training tools"), 4: _("the speech engine and its training tools (this takes a while)"), 5: _("ready")}
-
 
 def fasih_version():
 	try:
 		return addonHandler.getCodeAddon().version.split("-")[0]
 	except Exception:
 		return "main"
-
-
-def to_linux(path):
-	"""C:\\Users\\x -> /mnt/c/Users/x (FasihTrainer keeps WSL's default mount point)."""
-	path = os.path.abspath(path)
-	m = re.match(r"^([A-Za-z]):[\\/](.*)$", path)
-	if not m:
-		raise ValueError(_("{path} is not on a drive of this computer.").format(path=path))
-	return "/mnt/%s/%s" % (m.group(1).lower(), m.group(2).replace("\\", "/"))
 
 
 def _fmt_duration(sec):
@@ -97,143 +87,113 @@ def _fmt_duration(sec):
 	return _("less than a minute")
 
 
-# ================================================================== WSL
-def _wsl_exe():
-	root = os.environ.get("SystemRoot", r"C:\Windows")
-	# a 32-bit NVDA (before 2026.1) sees SysWOW64 as System32, which has no wsl.exe; Sysnative is the real one
-	for d in ("Sysnative", "System32"):
-		p = os.path.join(root, d, "wsl.exe")
-		if os.path.exists(p):
-			return p
-	return os.path.join(root, "System32", "wsl.exe")
+# ================================================================== the trainer's Python
+def _runtime_spec():
+	with open(os.path.join(HERE, "runtime.json"), encoding="utf-8") as f:
+		return json.load(f)
 
 
-class Wsl:
-	exe = _wsl_exe()
+class Runtime:
+	"""The trainer's own Python, in PYDIR: python.org's embeddable Python with the training libraries unpacked into it."""
 
-	@classmethod
-	def run(cls, args, timeout=60, input=None):
-		env = dict(os.environ, WSL_UTF8="1")
-		try:
-			p = subprocess.run([cls.exe] + args, capture_output=True, timeout=timeout, env=env, creationflags=NO_WINDOW, input=input)
-		except (OSError, subprocess.TimeoutExpired) as e:
-			return -1, str(e)
-		out = p.stdout + p.stderr
-		text = out.decode("utf-16-le", "replace") if out[1:2] == b"\0" else out.decode("utf-8", "replace")
-		return p.returncode, text.replace("\0", "").strip()
-
-	@classmethod
-	def linux(cls, command, timeout=120):
-		return cls.run(["-d", DISTRO, "-u", "root", "--", "bash", "-c", command], timeout=timeout)
+	@staticmethod
+	def python():
+		return os.path.join(PYDIR, "python.exe")
 
 	@classmethod
 	def state(cls):
-		"""("no_wsl" | "no_distro" | "not_ready" | "ready", detail)"""
-		if not os.path.exists(cls.exe):
-			return "no_wsl", ""
-		rc, out = cls.run(["--status"], timeout=30)
-		if rc != 0 and ("not installed" in out.lower() or "--install" in out):
-			return "no_wsl", out
-		rc, out = cls.run(["-l", "-q"], timeout=30)
-		if rc != 0 and "--install" in out:
-			return "no_wsl", out
-		if DISTRO.lower() not in [l.strip().lower() for l in out.splitlines()]:
-			return "no_distro", ""
-		rc, out = cls.linux("cat /opt/fasih/ready 2>/dev/null", timeout=90)
-		if rc == 0 and out.strip():
-			return "ready", out.strip().splitlines()[-1]
-		return "not_ready", out
+		"""("not_ready" | "outdated" | "ready", detail)"""
+		try:
+			with open(os.path.join(PYDIR, "ready.json"), encoding="utf-8") as f:
+				ready = json.load(f)
+		except (OSError, ValueError):
+			return "not_ready", ""
+		if not os.path.isfile(cls.python()):
+			return "not_ready", ""
+		if ready.get("runtime") != _runtime_spec()["version"]:
+			return "outdated", ready.get("runtime", "")
+		return "ready", ready.get("runtime", "")
 
 	@classmethod
-	def install_wsl(cls):
-		"""Windows asks for administrator rights; returns the installer's exit code once it has finished (None if refused)."""
-		class SEI(ctypes.Structure):
-			_fields_ = [("cbSize", ctypes.c_ulong), ("fMask", ctypes.c_ulong), ("hwnd", ctypes.c_void_p), ("lpVerb", ctypes.c_wchar_p),
-			            ("lpFile", ctypes.c_wchar_p), ("lpParameters", ctypes.c_wchar_p), ("lpDirectory", ctypes.c_wchar_p),
-			            ("nShow", ctypes.c_int), ("hInstApp", ctypes.c_void_p), ("lpIDList", ctypes.c_void_p), ("lpClass", ctypes.c_wchar_p),
-			            ("hkeyClass", ctypes.c_void_p), ("dwHotKey", ctypes.c_ulong), ("hIcon", ctypes.c_void_p), ("hProcess", ctypes.c_void_p)]
-		sei = SEI()
-		sei.cbSize = ctypes.sizeof(SEI)
-		sei.fMask = 0x40                     # SEE_MASK_NOCLOSEPROCESS
-		sei.lpVerb, sei.lpFile, sei.lpParameters, sei.nShow = "runas", cls.exe, "--install --no-distribution", 1
-		if not ctypes.windll.shell32.ShellExecuteExW(ctypes.byref(sei)) or not sei.hProcess:
-			return None
-		ctypes.windll.kernel32.WaitForSingleObject(ctypes.c_void_p(sei.hProcess), 0xFFFFFFFF)
-		code = ctypes.c_ulong()
-		ctypes.windll.kernel32.GetExitCodeProcess(ctypes.c_void_p(sei.hProcess), ctypes.byref(code))
-		ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(sei.hProcess))
-		return code.value
-
-	@classmethod
-	def import_distro(cls, status, cancelled):
-		"""Downloads Ubuntu's minimal base system (about 30 MB, checked against Ubuntu's SHA256SUMS) and imports it as FasihTrainer."""
+	def setup(cls, status, cancelled):
+		"""Downloads what is missing (each file checked against its SHA-256), unpacks it and checks that it works."""
 		import requests
+		spec = _runtime_spec()
 		os.makedirs(ROOT, exist_ok=True)
-		status(_("Looking for Ubuntu's base system..."))
-		sums = requests.get(UBUNTU_BASE + "SHA256SUMS", timeout=30).text
-		files = re.findall(r"^([0-9a-f]{64}) \*?(ubuntu-base-24\.04(?:\.(\d+))?-base-amd64\.tar\.gz)$", sums, re.M)
-		if not files:
-			raise RuntimeError(_("Ubuntu's base system was not found."))
-		sha, name, _p = max(files, key=lambda f: int(f[2] or 0))
-		tgz = os.path.join(ROOT, name)
-		h = hashlib.sha256()
-		with requests.get(UBUNTU_BASE + name, stream=True, timeout=(15, 60)) as r:
-			r.raise_for_status()
-			total = int(r.headers.get("Content-Length", 0)) or None
-			done = 0
-			with open(tgz, "wb") as f:
-				for chunk in r.iter_content(1 << 16):
-					if cancelled():
-						raise KeyboardInterrupt
-					f.write(chunk)
-					h.update(chunk)
-					done += len(chunk)
-					if total:
-						status(_("Downloading Ubuntu's base system: {pct}%").format(pct=done * 100 // total))
-		if h.hexdigest() != sha:
-			os.remove(tgz)
-			raise RuntimeError(_("The download is damaged (checksum mismatch). Try again."))
-		status(_("Unpacking..."))
-		tar = tgz[:-3]
-		with gzip.open(tgz, "rb") as src, open(tar, "wb") as dst:
-			shutil.copyfileobj(src, dst, 1 << 20)
-		os.remove(tgz)
-		target = os.path.join(ROOT, "system")
-		os.makedirs(target, exist_ok=True)
-		status(_("Installing the trainer's Linux system..."))
-		rc, out = cls.run(["--import", DISTRO, target, tar, "--version", "2"], timeout=900)
-		if rc != 0:
-			# WSL 2 needs virtualization; WSL 1 does not, and is enough for training (somewhat slower)
-			log.warning("Fasih trainer: WSL 2 import failed (%s), trying WSL 1" % out)
-			rc, out = cls.run(["--import", DISTRO, target, tar, "--version", "1"], timeout=900)
-		os.remove(tar)
-		if rc != 0:
-			raise RuntimeError(out or _("WSL could not install the trainer's system."))
-
-	@classmethod
-	def setup(cls, line_cb):
-		"""Runs setup.sh; line_cb(line) for each line it prints. Returns the Popen."""
-		p = subprocess.Popen([cls.exe, "-d", DISTRO, "-u", "root", "--", "bash", to_linux(os.path.join(HERE, "setup.sh")), fasih_version()],
-		                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=NO_WINDOW, env=dict(os.environ, WSL_UTF8="1"))
-
-		def reader():
-			for raw in iter(p.stdout.readline, b""):
-				line_cb(raw.decode("utf-8", "replace").rstrip())
-			p.wait()
-			line_cb(None)
-		threading.Thread(target=reader, daemon=True).start()
-		return p
+		dl = os.path.join(ROOT, "downloads")
+		os.makedirs(dl, exist_ok=True)
+		files = [spec["python"]] + spec["wheels"]
+		total = sum(f["size"] for f in files)
+		done = 0
+		t0 = time.time()
+		new = PYDIR + ".new"
+		shutil.rmtree(new, ignore_errors=True)
+		os.makedirs(os.path.join(new, "Lib", "site-packages"))
+		for n, f in enumerate(files, 1):
+			name = f["url"].rsplit("/", 1)[-1]
+			path = os.path.join(dl, name)
+			if not (os.path.isfile(path) and _sha256(path) == f["sha256"]):
+				h = hashlib.sha256()
+				with requests.get(f["url"], stream=True, timeout=(15, 60)) as r:
+					r.raise_for_status()
+					with open(path + ".part", "wb") as out:
+						for chunk in r.iter_content(1 << 16):
+							if cancelled():
+								raise KeyboardInterrupt
+							out.write(chunk)
+							h.update(chunk)
+							done += len(chunk)
+							status(n, len(files), name, done, total, t0)
+				if h.hexdigest() != f["sha256"]:
+					os.remove(path + ".part")
+					raise RuntimeError(_("{name} is damaged (checksum mismatch). Try again.").format(name=name))
+				os.replace(path + ".part", path)
+			else:
+				done += f["size"]
+				status(n, len(files), name, done, total, t0)
+			dest = new if f is spec["python"] else os.path.join(new, "Lib", "site-packages")
+			with zipfile.ZipFile(path) as z:
+				z.extractall(dest)
+		# without python312._pth the embeddable Python finds Lib\site-packages and each script's own folder, as a normal one does
+		for x in os.listdir(new):
+			if x.endswith("._pth"):
+				os.remove(os.path.join(new, x))
+		status(len(files), len(files), _("checking"), total, total, t0)
+		p = subprocess.run([os.path.join(new, "python.exe"), "-c", "import numpy, scipy, sklearn, numba, pyworld, soundfile, soxr; print('ok')"],
+		                   capture_output=True, timeout=600, creationflags=NO_WINDOW)
+		if b"ok" not in p.stdout:
+			raise RuntimeError(_("The trainer's Python does not work: {e}").format(e=(p.stderr or p.stdout).decode("utf-8", "replace")[-400:]))
+		with open(os.path.join(new, "ready.json"), "w", encoding="utf-8") as f:
+			json.dump({"runtime": spec["version"], "installed": time.time()}, f)
+		shutil.rmtree(PYDIR, ignore_errors=True)
+		os.replace(new, PYDIR)
+		shutil.rmtree(dl, ignore_errors=True)
 
 	@classmethod
 	def start_job(cls, job_dir):
-		"""job.py as a Windows process of its own: it goes on when NVDA or this dialog is closed."""
-		args = [cls.exe, "-d", DISTRO, "-u", "root", "--", "/opt/fasih/venv/bin/python3", to_linux(os.path.join(HERE, "job.py")), to_linux(job_dir)]
+		"""job.py as a process of its own: it goes on when NVDA or this dialog is closed."""
+		env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8",
+		           FASIH_WORK=WORK, FASIH_CODE=os.path.join(HERE, "code"), FASIH_BIN=os.path.join(HERE, "bin"),
+		           FASIH_LANGS=os.path.join(ENGINE_DIR, "data", "languages"), FASIH_LIB=os.path.join(ENGINE_DIR, "lib", "x64", "RHVoice.dll"))
+		env.pop("PYTHONHOME", None)
+		env.pop("PYTHONPATH", None)
+		os.makedirs(WORK, exist_ok=True)
+		args = [cls.python(), os.path.join(HERE, "job.py"), job_dir]
 		for flags in (NO_WINDOW | NEW_GROUP | BREAKAWAY, NO_WINDOW | NEW_GROUP):
 			try:
-				return subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+				return subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+				                        creationflags=flags, close_fds=True, env=env, cwd=WORK)
 			except OSError:
 				continue
 		raise RuntimeError(_("The training could not be started."))
+
+
+def _sha256(path):
+	h = hashlib.sha256()
+	with open(path, "rb") as f:
+		for b in iter(lambda: f.read(1 << 20), b""):
+			h.update(b)
+	return h.hexdigest()
 
 
 # ================================================================== jobs
@@ -260,7 +220,7 @@ class Job:
 		except (OSError, ValueError):
 			return {"state": "new"}
 		if st.get("state") == "running" and time.time() - st.get("heartbeat", 0) > 90:
-			st["state"] = "interrupted"         # the computer was turned off, or WSL stopped it
+			st["state"] = "interrupted"         # the computer was turned off or restarted
 		return st
 
 	def running(self):
@@ -284,7 +244,7 @@ class Job:
 				os.remove(os.path.join(self.path, f))
 			except OSError:
 				pass
-		Wsl.start_job(self.path)
+		Runtime.start_job(self.path)
 
 	def describe(self):
 		c, st = self.cfg, self.status()
@@ -354,7 +314,6 @@ class TrainerDialog(wx.Dialog):
 		self.scan = None
 		self.paths = []
 		self.job = None
-		self.setup_proc = None
 		self._busy = False
 		self._cancel = threading.Event()
 		self._last_stage = None
@@ -388,7 +347,8 @@ class TrainerDialog(wx.Dialog):
 		self.Bind(wx.EVT_TIMER, self.onTimer, self.timer)
 		self.CentreOnScreen()
 		self.go(0)
-		self.checkSystem()
+		self.sysState = "unknown"
+		wx.CallAfter(self.checkSystem)
 
 	# ---------------------------------------------------------- helpers
 	def _explain(self, page, text, lines=7):
@@ -452,8 +412,9 @@ class TrainerDialog(wx.Dialog):
 			"trains the voice, packs it and records a sample of it saying its name. Then you can install it in Fasih, keep it for yourself, or submit it "
 			"to become an official Fasih voice.\n\n"
 			"What it needs:\n"
-			"- Windows 10 or 11 with the Windows Subsystem for Linux (WSL). The trainer installs it if needed (once, with administrator rights and a restart).\n"
-			"- An internet connection for the first setup (about 1.5 GB to download), and about 10 GB of free disk space plus three times the size of the recordings.\n"
+			"- Once, an internet connection to download the trainer's own Python and its libraries (about 120 MB). "
+			"No administrator rights, no restart and nothing else to install.\n"
+			"- Free disk space: about 2 GB plus three times the size of the recordings.\n"
 			"- Time: a compact voice takes many hours (often a night or more), a premium voice one to a few hours. The computer must stay on; "
 			"the trainer keeps it awake while NVDA runs. You can close this window and even NVDA: the training goes on, and you can come back here to follow it.\n"
 			"- Recordings of one speaker: at least two hours for a compact voice, five or more for a premium one. Each recording needs its text."), lines=12)
@@ -487,136 +448,64 @@ class TrainerDialog(wx.Dialog):
 		self.deleteBtn.Enable(has)
 
 	def checkSystem(self):
-		self.systemText.SetValue(_("Checking..."))
-		self.setupBtn.Disable()
-		self.newBtn.Disable()
-
-		def work():
-			try:
-				st = Wsl.state()
-			except Exception as e:
-				st = ("error", str(e))
-			wx.CallAfter(self._systemChecked, st)
-		threading.Thread(target=work, daemon=True).start()
-
-	def _systemChecked(self, st):
-		if not self:
-			return
+		try:
+			st = Runtime.state()
+		except Exception as e:
+			st = ("error", str(e))
 		self.sysState, detail = st
 		texts = {
-			"no_wsl": _("The Windows Subsystem for Linux (WSL) is not installed. Set up the trainer to install it: Windows asks for administrator rights, then the computer must restart. Then come back here and set up the trainer again."),
-			"no_distro": _("WSL is installed. The trainer's own Linux system is not set up yet: set up the trainer (about 1.5 GB to download, 20 to 40 minutes)."),
-			"not_ready": _("The trainer's setup has not finished. Set up the trainer again: it continues where it stopped."),
-			"ready": _("The trainer is ready (Fasih's training tools {v}).").format(v=detail),
-			"error": _("WSL could not be checked: {e}").format(e=detail),
+			"not_ready": _("The trainer is not set up yet. Set it up to download its own Python and libraries (about 120 MB, a few minutes)."),
+			"outdated": _("This version of Fasih needs newer training libraries. Set up the trainer again to download them."),
+			"ready": _("The trainer is ready."),
+			"error": _("The trainer could not be checked: {e}").format(e=detail),
 		}
-		text = texts.get(self.sysState, detail)
-		if self.sysState == "ready" and detail != fasih_version():
-			text += " " + _("Set up the trainer again to update its tools to Fasih {v}.").format(v=fasih_version())
-		self.systemText.SetValue(text)
-		self.setupBtn.SetLabel(_("&Update the trainer") if self.sysState == "ready" else _("&Set up the trainer"))
+		self.systemText.SetValue(texts.get(self.sysState, detail))
+		self.setupBtn.SetLabel(_("&Set up the trainer again") if self.sysState == "ready" else _("&Set up the trainer"))
 		self.setupBtn.Enable()
 		self.newBtn.Enable(self.sysState == "ready")
 
 	def onSetup(self, evt):
-		if self.sysState == "no_wsl":
-			if messageBox(_("Windows will ask for administrator rights to install the Windows Subsystem for Linux. When it has finished, restart the computer, "
-			                "then open the trainer again and choose Set up the trainer. Install WSL now?"), _("Fasih voice trainer"), wx.YES_NO | wx.ICON_QUESTION, self) != wx.YES:
-				return
-			self.systemText.SetValue(_("Installing WSL... Answer Windows' question about administrator rights."))
-			self.setupBtn.Disable()
-
-			def work():
-				code = Wsl.install_wsl()
-				wx.CallAfter(self._wslInstalled, code)
-			threading.Thread(target=work, daemon=True).start()
-			return
 		self.go(5)
 		self.progressMode("setup")
 		self._cancel.clear()
-		self.setupLines = []
+		self.gauge.SetValue(0)
+		self.setStatus(_("Setting up the trainer..."))
+		last = [0.0]
 
-		def status(text):
-			wx.CallAfter(self.setStatus, text)
+		def status(n, total_files, name, done, total, t0):
+			now = time.time()
+			if now - last[0] < 0.5 and done < total:
+				return
+			last[0] = now
+			speed = done / max(0.1, now - t0)
+			left = (total - done) / speed if speed > 0 and done < total else 0
+			text = _("Setting up the trainer: file {n} of {t}, {name}\nDownloaded: {d:.0f} of {all:.0f} MB\nTime left: {left}").format(
+				n=n, t=total_files, name=name, d=done / 1e6, all=total / 1e6, left=_fmt_duration(left) if left else _("a moment"))
+			wx.CallAfter(self._setupProgress, text, done * 100 // max(1, total))
 
 		def work():
 			try:
-				if self.sysState == "no_distro":
-					Wsl.import_distro(status, self._cancel.is_set)
-				wx.CallAfter(self._runSetup)
+				Runtime.setup(status, self._cancel.is_set)
+				wx.CallAfter(self._setupFinished, True, _("The trainer is ready."))
 			except KeyboardInterrupt:
-				wx.CallAfter(self._setupFinished, False, _("The setup was stopped."))
+				wx.CallAfter(self._setupFinished, False, _("The setup was stopped. Set up the trainer again to continue: what was downloaded is kept."))
 			except Exception as e:
-				log.error("Fasih trainer: system install failed", exc_info=True)
-				msg = str(e)
-				if "virtual" in msg.lower() or "0x80370102" in msg:
-					msg += "\n" + _("Virtualization may be turned off in the computer's firmware (BIOS/UEFI) settings.")
-				wx.CallAfter(self._setupFinished, False, msg)
+				log.error("Fasih trainer: setup failed", exc_info=True)
+				wx.CallAfter(self._setupFinished, False, _("The setup failed: {e}\nCheck your internet connection and try again.").format(e=e))
 		threading.Thread(target=work, daemon=True).start()
 
-	def _wslInstalled(self, code):
+	def _setupProgress(self, text, pct):
 		if not self:
 			return
-		if code is None:
-			self.systemText.SetValue(_("WSL was not installed (administrator rights were refused)."))
-		elif code == 0:
-			self.systemText.SetValue(_("WSL is installed. Restart the computer, then open the trainer again and choose Set up the trainer."))
-			messageBox(_("WSL is installed. Restart the computer, then open Tools > Fasih > Train a voice again and choose Set up the trainer."),
-			           _("Fasih voice trainer"), wx.OK | wx.ICON_INFORMATION, self)
-		else:
-			self.systemText.SetValue(_("The WSL installer ended with error {code}. Restart the computer and try again.").format(code=code))
-		self.setupBtn.Enable()
-
-	STEPS = 4
-
-	def _runSetup(self):
-		self.setStatus(_("Setting up the trainer..."))
-		self.setupStart = time.time()
-
-		def line(text):
-			wx.CallAfter(self._setupLine, text)
-		try:
-			self.setup_proc = Wsl.setup(line)
-		except Exception as e:
-			self._setupFinished(False, str(e))
-
-	def _setupLine(self, text):
-		if not self:
-			return
-		if text is None:
-			rc = self.setup_proc.returncode if self.setup_proc else -1
-			self.setup_proc = None
-			err = next((l[6:] for l in reversed(self.setupLines) if l.startswith("ERROR ")), "")
-			if self._cancel.is_set():
-				self._setupFinished(False, _("The setup was stopped. Set up the trainer again to continue."))
-			elif rc == 0:
-				self._setupFinished(True, _("The trainer is ready."))
-			else:
-				tail = "\n".join(l for l in self.setupLines[-8:])
-				self._setupFinished(False, (err or _("The setup failed (error {rc}).").format(rc=rc)) + "\n\n" + tail)
-			return
-		self.setupLines.append(text)
-		if len(self.setupLines) > 400:
-			del self.setupLines[:100]
-		with open(os.path.join(ROOT, "setup.log"), "a", encoding="utf-8") as f:
-			f.write(text + "\n")
-		m = re.match(r"STEP (\d+) (.*)", text)
-		if m:
-			n = int(m.group(1))
-			self.setupStep = (n, SETUP_STEPS.get(n, m.group(2)))
-			self.gauge.SetValue(min(100, (n - 1) * 100 // self.STEPS))
-			if self.IsActive():
-				ui.message(self.setupStep[1])
-		step = getattr(self, "setupStep", (1, ""))
-		detail = text[7:] if text.startswith("DETAIL ") else ""
-		self.setStatus(_("Setting up the trainer: step {n} of {t}, {what}\nTime so far: {spent}\n{detail}").format(
-			n=min(step[0], self.STEPS), t=self.STEPS, what=step[1], spent=_fmt_duration(time.time() - self.setupStart), detail=detail[:200]))
+		self.setStatus(text)
+		self.gauge.SetValue(min(100, pct))
 
 	def _setupFinished(self, ok, msg):
 		if not self:
 			return
 		self.setStatus(msg)
-		self.gauge.SetValue(100 if ok else self.gauge.GetValue())
+		if ok:
+			self.gauge.SetValue(100)
 		self.progressMode("setup_done")
 		ui.message(msg.split("\n")[0])
 		self.checkSystem()
@@ -643,7 +532,7 @@ class TrainerDialog(wx.Dialog):
 		if messageBox(_("Delete {name}: its training work and its files (the voice pack and sample too, unless you have kept a copy)?").format(name=j.cfg.get("name", j.id)),
 		              _("Fasih voice trainer"), wx.YES_NO | wx.ICON_QUESTION, self) != wx.YES:
 			return
-		Wsl.linux("rm -rf /root/fasih-jobs/%s" % re.sub(r"[^\w.-]", "", j.id), timeout=600)
+		shutil.rmtree(os.path.join(WORK, re.sub(r"[^\w.-]", "", j.id)), ignore_errors=True)
 		shutil.rmtree(j.path, ignore_errors=True)
 		self.refreshJobs()
 
@@ -915,7 +804,7 @@ class TrainerDialog(wx.Dialog):
 						har = re.findall("[\u064b-\u0652]", text)
 						if diac and ar and len(har) < 0.5 * len(ar):
 							text = diacritize(text)
-					rows.append("%s\t%s\t%s\n" % ("u%05d" % (i + 1), to_linux(audio), " ".join(text.replace("\t", " ").split())))
+					rows.append("%s\t%s\t%s\n" % ("u%05d" % (i + 1), audio, " ".join(text.replace("\t", " ").split())))
 					if i % 20 == 0:
 						wx.CallAfter(self.setStatus, _("Preparing the texts: {a} of {b}\nTime so far: {t}").format(a=i, b=len(items), t=_fmt_duration(time.time() - t0)))
 						wx.CallAfter(self.gauge.SetValue, i * 100 // max(1, len(items)))
@@ -1043,11 +932,6 @@ class TrainerDialog(wx.Dialog):
 	def onStop(self, evt):
 		if self.mode == "setup":
 			self._cancel.set()
-			if self.setup_proc:
-				try:
-					self.setup_proc.terminate()
-				except Exception:
-					pass
 			return
 		if self.mode == "prepare":
 			self._cancel.set()
@@ -1102,16 +986,10 @@ class TrainerDialog(wx.Dialog):
 
 	def onClose(self, evt):
 		self.timer.Stop()
-		if self.setup_proc and self.setup_proc.poll() is None:
+		if self.mode == "setup" and not self._cancel.is_set():
 			if messageBox(_("The setup is still running. Stop it? (Setting up again continues where it stopped.)"), _("Fasih voice trainer"),
 			              wx.YES_NO | wx.ICON_QUESTION, self) != wx.YES:
-				self.timer.Start(2000)
 				return
-			self._cancel.set()
-			try:
-				self.setup_proc.terminate()
-			except Exception:
-				pass
 		self._cancel.set()
 		self.Destroy()
 

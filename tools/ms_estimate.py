@@ -8,7 +8,11 @@ import os, sys, subprocess, tempfile, json
 import numpy as np
 import soundfile as sf
 import pyworld as pw
-import pysptk
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+try:
+    import pysptk
+except ImportError:      # no pysptk build for Windows: the same function in numpy
+    import sptk_lite as pysptk
 
 voice, data_dir, corpus, out = sys.argv[1:5]
 N = int(sys.argv[5]) if len(sys.argv) > 5 else 80

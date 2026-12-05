@@ -6,9 +6,13 @@ Synthesizes each held-out sentence, aligns it to the recording (DTW) and reports
   GV   : variance of the synthetic spectrum relative to natural (1.0 = as lively as the speaker)"""
 import sys, os
 from ctypes import *
-import numpy as np, pyworld as pw, pysptk
+import numpy as np, pyworld as pw
 from numba import njit
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+try:
+    import pysptk
+except ImportError:      # no pysptk build for Windows: the same function in numpy
+    import sptk_lite as pysptk
 from ar_prep import mark_wasl
 if os.environ.get("RHV_LANG") == "French":
     from fr_prep import prepare as mark_wasl

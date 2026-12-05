@@ -18,7 +18,16 @@ cp "$HERE/arabic_pipeline.py" "$HERE/loudness.py" "$REPO/scripts/fr_prep.py" "$R
 cp -r "$HERE/locale" "$B/"
 # Tools > Fasih > Download voices (catalogue of RHVoice Voice Manager, by Alexander Linkov)
 mkdir -p "$B/globalPlugins"; cp "$HERE/globalPlugins/fasihVoices.py" "$B/globalPlugins/"
-mkdir -p "$B/trainer"; cp "$HERE"/trainer/fasih_trainer.py "$HERE"/trainer/corpus_scan.py "$HERE"/trainer/job.py "$HERE"/trainer/setup.sh "$B/trainer/"   # 2.1: Tools > Fasih > Train a voice
+# 2.1: Tools > Fasih > Train a voice: the window, the job runner, the training steps, the training scripts in the repository's
+# layout (trainer/code), and the Windows tools (trainer/bin); the engine and the languages are the add-on's own
+mkdir -p "$B/trainer/bin" "$B/trainer/code/scripts" "$B/trainer/code/tools" "$B/trainer/code/unit" "$B/trainer/code/engine" "$B/trainer/code/addon_src"
+cp "$HERE"/trainer/fasih_trainer.py "$HERE"/trainer/corpus_scan.py "$HERE"/trainer/job.py "$HERE"/trainer/pipeline_py.py "$HERE"/trainer/runtime.json "$B/trainer/"
+cp "$T"/trainer-win-x64/*.exe "$B/trainer/bin/"
+cp "$REPO"/scripts/*.py "$REPO/tools/lexicons/en_homographs.tsv" "$B/trainer/code/scripts/"
+cp "$REPO"/tools/eval_voice.py "$REPO"/tools/ms_estimate.py "$REPO"/tools/make_packs.py "$B/trainer/code/tools/"
+cp "$REPO"/unit/build_units.py "$REPO"/unit/build_models.py "$REPO"/unit/compact_voice.py "$REPO"/unit/prune_voice.py "$REPO"/unit/prune_audio.py "$REPO"/unit/vq_units.py "$B/trainer/code/unit/"
+cp "$REPO/engine/bpf.txt" "$B/trainer/code/engine/"; cp "$HERE/mkpatch.py" "$B/trainer/code/addon_src/"
+rm -f "$B"/trainer/code/scripts/fetch_*.py
 mkdir -p "$B/samples"; cp "$HERE"/samples/*.wav "$B/samples/"   # Listen, in Tools > Fasih > Download voices
 mkdir -p "$B/doc/en" "$B/doc/ar"         # help pages generated from the READMEs, so they never fall behind
 python3 "$REPO/tools/md2html.py" "$REPO/README.md" "$B/doc/en/readme.html" en

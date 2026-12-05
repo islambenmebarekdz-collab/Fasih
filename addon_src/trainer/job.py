@@ -1,7 +1,13 @@
-"""Fasih voice trainer: trains one voice inside the FasihTrainer Linux system (WSL), started by the NVDA add-on
-(Tools > Fasih > Train a voice). Usage: job.py JOB_DIR
+"""Fasih voice trainer: trains one voice, started by the NVDA add-on (Tools > Fasih > Train a voice). Usage: job.py JOB_DIR
+It runs natively on Windows with the trainer's own Python (and on Linux the same way); the training steps are in
+pipeline_py.py. Where things are comes from the environment the add-on sets:
+  FASIH_WORK   folder for the heavy work (default /root/fasih-jobs)
+  FASIH_CODE   the training scripts in the repository's layout (default /opt/fasih/code)
+  FASIH_LANGS  folder of language folders Arabic, English, French, ArabicEnglish (default: inside FASIH_CODE)
+  FASIH_BIN    RHVoice-make-hts-labels, fasih-us-encode, fasih-us-usage (default: the engine build in FASIH_CODE)
+  FASIH_LIB    the engine library, RHVoice.dll or libRHVoice.so
 
-JOB_DIR is the job's folder on the Windows side (seen here under /mnt/...). The add-on writes into it:
+JOB_DIR is the job's folder. The add-on writes into it:
   job.json    the voice's settings (names, language, quality, gender, metadata, sample text)
   corpus.tsv  one recording per line: id <TAB> audio file (a Linux path) <TAB> text
 and reads from it what this script writes:
@@ -11,19 +17,31 @@ and reads from it what this script writes:
 Writing a file named "cancel" into JOB_DIR stops the training; running job.py again continues where it stopped
 (every stage keeps its results). The heavy work lives in /root/fasih-jobs/ID, on the Linux disk, which is much faster.
 Author: Riad Assoum (Fasih), GPL-3.0."""
-import json, os, signal, subprocess, sys, time, shutil, zipfile, re, fcntl
+import json, os, signal, subprocess, sys, time, shutil, zipfile, re
 
 JOB = sys.argv[1]
-CODE = "/opt/fasih/code"
-VENV = "/opt/fasih/venv/bin"
-os.environ["PATH"] = VENV + ":" + os.environ.get("PATH", "")
+WIN = os.name == "nt"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pipeline_py  # noqa: E402
+CODE = os.environ.get("FASIH_CODE", "/opt/fasih/code")
+_B = os.path.join(CODE, "build", "rhvoice", "b", "src")
+BIN = os.environ.get("FASIH_BIN") or os.path.join(CODE, "unit", "bin")
+LABELS = os.path.join(BIN, "RHVoice-make-hts-labels.exe") if os.environ.get("FASIH_BIN") and WIN else \
+    (os.path.join(BIN, "RHVoice-make-hts-labels") if os.environ.get("FASIH_BIN") else os.path.join(_B, "utils", "RHVoice-make-hts-labels"))
+LIB = os.environ.get("FASIH_LIB") or os.path.join(_B, "lib", "libRHVoice.so")
+if not WIN:
+    os.environ["LD_LIBRARY_PATH"] = os.path.join(_B, "core") + ":" + os.environ.get("LD_LIBRARY_PATH", "")
+    os.environ["PATH"] = os.path.dirname(sys.executable) + ":" + os.environ.get("PATH", "")
+else:
+    # the label maker finds the engine's core library next to RHVoice.dll
+    os.environ["PATH"] = os.path.dirname(LIB) + os.pathsep + os.environ.get("PATH", "")
 cfg = json.load(open(os.path.join(JOB, "job.json"), encoding="utf-8"))
 NAME = cfg["name"]                       # the voice's (Latin) name, also its folder name
 LANG = cfg["language"]                   # Arabic, English, French or ArabicEnglish
 QUALITY = cfg["quality"]                 # compact or premium
 GENDER = cfg.get("gender", "male")
 VOICE_NAME = NAME + " Premium" if QUALITY == "premium" else NAME   # the name NVDA lists
-HOME = os.path.join("/root/fasih-jobs", cfg["id"])
+HOME = os.path.join(os.environ.get("FASIH_WORK", "/root/fasih-jobs"), cfg["id"])
 SRC = os.path.join(HOME, "src")          # metadata.csv + wavs/
 WORK = os.path.join(HOME, QUALITY)
 os.makedirs(HOME, exist_ok=True)
@@ -32,7 +50,6 @@ CORES = os.cpu_count() or 2
 T0 = time.time()
 state = {"state": "running", "started": T0, "stage": "", "stage_no": 0, "stages": 0, "progress": 0.0,
          "eta": None, "detail": "", "error": "", "hours": None, "recordings": None, "skipped": 0}
-child = None
 
 
 def log(msg):
@@ -82,7 +99,7 @@ if QUALITY == "compact":
     V = os.path.join(WORK, "voice", NAME)
     STAGES = [
         ("prepare", "preparing the recordings", 3, lambda: exists(SRC, "metadata.csv"), None),
-        ("corpus", "converting the recordings to 24 kHz", 2, lambda: exists(WORK, "corpus", "text.tsv"), lambda: (count_dir(os.path.join(WORK, "corpus", "wav"), ".wav"), state["recordings"] or 0)),
+        ("corpus", "converting the recordings to 24 kHz", 2, lambda: exists(T, "corpus", "text.tsv"), lambda: (count_dir(os.path.join(T, "corpus", "wav"), ".wav"), state["recordings"] or 0)),
         ("labels", "reading the texts (labels)", 2, lambda: n_ids() and count_dir(os.path.join(T, "work", "lab0"), ".lab") >= n_ids(), lambda: (count_dir(os.path.join(T, "work", "lab0"), ".lab"), n_ids())),
         ("features", "measuring pitch and spectrum", 14, lambda: n_ids() and count_dir(os.path.join(T, "work", "feat", "bap"), ".bap") >= n_ids() or exists(T, "work", "mono.ssml"), lambda: (count_dir(os.path.join(T, "work", "feat", "bap"), ".bap"), n_ids())),
         ("spectrum", "detailed spectrum", 8, lambda: n_ids() and count_dir(os.path.join(T, "work", "feat2", "vuv"), ".vuv") >= n_ids() or exists(T, "work", "mono.ssml"), lambda: (count_dir(os.path.join(T, "work", "feat2", "vuv"), ".vuv"), n_ids())),
@@ -98,7 +115,7 @@ else:
     V = os.path.join(WORK, "voice", NAME)
     STAGES = [
         ("prepare", "preparing the recordings", 3, lambda: exists(SRC, "metadata.csv"), None),
-        ("corpus", "converting the recordings to 24 kHz", 3, lambda: exists(WORK, "corpus", "text.tsv"), lambda: (count_dir(os.path.join(WORK, "corpus", "wav"), ".wav"), state["recordings"] or 0)),
+        ("corpus", "converting the recordings to 24 kHz", 3, lambda: exists(T, "corpus", "text.tsv"), lambda: (count_dir(os.path.join(T, "corpus", "wav"), ".wav"), state["recordings"] or 0)),
         ("labels", "reading the texts (labels)", 2, lambda: n_ids() and count_dir(os.path.join(T, "work", "lab0"), ".lab") >= n_ids(), lambda: (count_dir(os.path.join(T, "work", "lab0"), ".lab"), n_ids())),
         ("features", "measuring pitch and spectrum", 18, lambda: n_ids() and count_dir(os.path.join(T, "work", "feat", "bap"), ".bap") >= n_ids() or exists(T, "work", "mono.ssml"), lambda: (count_dir(os.path.join(T, "work", "feat", "bap"), ".bap"), n_ids())),
         ("alignment", "aligning the texts with the recordings", 25, lambda: exists(T, "work", "mono.ssml"), None),
@@ -155,45 +172,75 @@ def update_progress():
     state.update(stage=key, stage_title=title, stage_no=cur + 1, progress=round(p, 4), detail=detail)
 
 
-def run(cmd, env=None, cwd=None):
-    """A training step in its own process group, so cancelling stops all of it."""
-    global child
-    log("$ " + " ".join(cmd))
+def _start(cmd, e, cwd):
+    if WIN:
+        return subprocess.Popen(cmd, stdout=LOG, stderr=subprocess.STDOUT, cwd=cwd, env=e,
+                                creationflags=0x08000000 | 0x00000200)     # no window, own process group
+    return subprocess.Popen(cmd, stdout=LOG, stderr=subprocess.STDOUT, cwd=cwd, env=e, preexec_fn=os.setsid)
+
+
+def run(cmd, env=None, cwd=None, parallel=False):
+    """A training step (or, with parallel, several at once) in its own process group, so cancelling stops all of it."""
+    global children
+    cmds = cmd if parallel else [cmd]
     e = dict(os.environ)
     e.update(env or {})
-    child = subprocess.Popen(cmd, stdout=LOG, stderr=subprocess.STDOUT, cwd=cwd, env=e, preexec_fn=os.setsid)
+    for c in cmds:
+        log("$ " + " ".join(str(x) for x in c))
+    children = [_start([str(x) for x in c], e, cwd) for c in cmds]
     last = 0
-    while child.poll() is None:
-        time.sleep(2)
+    while any(p.poll() is None for p in children):
+        time.sleep(1)
         if cancelled():
-            stop_child()
+            stop_children()
             raise Stopped()
+        if any(p.poll() not in (None, 0) for p in children):
+            break
         if time.time() - last > 5:
             update_progress()
             save_status()
             last = time.time()
-    rc = child.returncode
-    child = None
-    if rc != 0:
-        raise RuntimeError("%s failed (exit %d): see log.txt" % (os.path.basename(cmd[1] if cmd[0] in ("bash", "python3") else cmd[0]), rc))
+    bad = [(c, p.returncode) for c, p in zip(cmds, children) if p.poll() not in (None, 0)]
+    if bad:
+        stop_children()
+        c, rc = bad[0]
+        prog = c[1] if os.path.basename(str(c[0])).lower().startswith("python") and len(c) > 1 else c[0]
+        raise RuntimeError("%s failed (exit %d): see log.txt" % (os.path.basename(str(prog)), rc))
+    children = []
 
 
-def stop_child():
+children = []
 
-    if child is None or child.poll() is not None:
-        return
-    try:
-        os.killpg(child.pid, signal.SIGTERM)
-        for _ in range(20):
-            if child.poll() is not None:
-                break
-            time.sleep(0.5)
-        else:
-            os.killpg(child.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
+
+def stop_children():
+    global children
+    for p in children:
+        if p.poll() is not None:
+            continue
+        try:
+            if WIN:
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
+            else:
+                os.killpg(p.pid, signal.SIGTERM)
+                for _ in range(20):
+                    if p.poll() is not None:
+                        break
+                    time.sleep(0.5)
+                else:
+                    os.killpg(p.pid, signal.SIGKILL)
+        except (ProcessLookupError, OSError):
+            pass
+    children = []
     # files being written when the step stopped may be cut short: remove the newest ones, their step makes them again
-    subprocess.run("find %s -type f -mmin -2 -delete 2>/dev/null" % WORK, shell=True)
+    cut = time.time() - 120
+    for root, dirs, files in os.walk(WORK):
+        for f in files:
+            q = os.path.join(root, f)
+            try:
+                if not os.path.islink(q) and os.path.getmtime(q) > cut:
+                    os.remove(q)
+            except OSError:
+                pass
 
 
 # ------------------------------------------------------------------ 1. recordings
@@ -271,15 +318,38 @@ def f0_range():
     return {"RHV_F0_MIN": str(cfg.get("f0_min") or lo), "RHV_F0_MAX": str(cfg.get("f0_max") or hi)}
 
 
+LANG_DIRS = {"Arabic": "lang/Arabic", "English": "third_party/rhvoice-english", "French": "lang_fr/French", "ArabicEnglish": "lang/ArabicEnglish"}
+
+
+def lang_dir():
+    if os.environ.get("FASIH_LANGS"):
+        return os.path.join(os.environ["FASIH_LANGS"], LANG)
+    d = os.path.join(CODE, LANG_DIRS[LANG])
+    if LANG == "ArabicEnglish" and not exists(d, "en", "cmulex.fst"):
+        run(["bash", os.path.join(CODE, "lang", "build_bilingual.sh"), d], env={"RH": os.path.join(CODE, "build", "rhvoice")}, cwd=CODE)
+    return d
+
+
+def ctx():
+    def stage(s):
+        log("== " + s)
+    c = pipeline_py.Ctx(CODE, os.path.dirname(lang_dir()), LABELS, BIN, LIB, run, CORES, LANG, GENDER, env=f0_range(), stage=stage)
+    c.ldir = lang_dir()
+    c.env.update(RHVOICE_LABELS=LABELS, WORKERS=str(CORES))
+    return c
+
+
 def train():
-    env = dict(f0_range(), WORKERS=str(CORES), RHV_BUILD=CODE + "/build/rhvoice/b")
-    script = "train_compact_voice.sh" if QUALITY == "compact" else "train_premium_voice.sh"
-    run(["bash", os.path.join(CODE, script), NAME, SRC, WORK, LANG, GENDER], env=env, cwd=CODE)
-    if QUALITY == "premium" and not exists(HOME, "pruned"):
-        state.update(stage="prune")
-        save_status()
-        run(["bash", os.path.join(CODE, "unit", "prune_voice.sh"), WORK, NAME], env=env, cwd=CODE)
-        open(os.path.join(HOME, "pruned"), "w").close()
+    c = ctx()
+    if QUALITY == "compact":
+        pipeline_py.compact(c, NAME, SRC, WORK)
+    else:
+        pipeline_py.premium(c, NAME, SRC, WORK)
+        if not exists(HOME, "pruned"):
+            state.update(stage="prune")
+            save_status()
+            pipeline_py.prune(c, WORK, NAME)
+            open(os.path.join(HOME, "pruned"), "w").close()
 
 
 # ------------------------------------------------------------------ 3. pack and sample
@@ -345,7 +415,8 @@ def sample():
     """sample.wav: the new voice saying the sample text (prepared by the add-on the way Fasih prepares text when speaking)."""
     text = cfg.get("sample_text") or NAME
     data = os.path.join(HOME, "sampledata")
-    shutil.rmtree(data, ignore_errors=True)
+    if os.path.exists(data):
+        pipeline_py._rmtree_links(data)
     vd = os.path.join(data, "voices", NAME)
     if QUALITY == "compact":
         os.makedirs(os.path.join(vd, "24000"))
@@ -356,11 +427,8 @@ def sample():
         if exists(V, "variants", "ms_gain.txt"):
             shutil.copy(os.path.join(V, "variants", "ms_gain.txt"), os.path.join(vd, "24000"))
     else:
-        os.makedirs(os.path.dirname(vd))
-        os.symlink(V, vd)
-    langdir = {"Arabic": "lang/Arabic", "English": "third_party/rhvoice-english", "French": "lang_fr/French", "ArabicEnglish": "lang/ArabicEnglish"}[LANG]
-    os.makedirs(os.path.join(data, "languages"))
-    os.symlink(os.path.join(CODE, langdir), os.path.join(data, "languages", LANG))
+        pipeline_py.link_dir(V, vd)
+    pipeline_py.link_dir(lang_dir(), os.path.join(data, "languages", LANG))
     code = r'''
 import sys, os, tempfile, wave, numpy as np
 from ctypes import *
@@ -397,9 +465,7 @@ print("sample: %.1f s" % (len(x) / rate[0]))
 '''
     open(os.path.join(HOME, "sample.py"), "w").write(code)
     open(os.path.join(HOME, "sample.txt"), "w", encoding="utf-8").write(text)
-    lib = os.path.join(CODE, "build", "rhvoice", "b", "src", "lib", "libRHVoice.so")
-    env = {"LD_LIBRARY_PATH": os.path.join(CODE, "build", "rhvoice", "b", "src", "core")}
-    run(["python3", os.path.join(HOME, "sample.py"), lib, data, NAME, os.path.join(JOB, "sample.wav.tmp"), os.path.join(HOME, "sample.txt")], env=env)
+    run([sys.executable, os.path.join(HOME, "sample.py"), LIB, data, NAME, os.path.join(JOB, "sample.wav.tmp"), os.path.join(HOME, "sample.txt")])
     os.replace(os.path.join(JOB, "sample.wav.tmp"), os.path.join(JOB, "sample.wav"))
 
 
@@ -407,7 +473,12 @@ print("sample: %.1f s" % (len(x) / rate[0]))
 def main():
     lock = open(os.path.join(HOME, "lock"), "w")
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if WIN:
+            import msvcrt
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         log("already running")
         return 0
@@ -441,7 +512,7 @@ def main():
         state.update(state="stopped")
         log("stopped; run again to continue")
     except Exception as e:
-        stop_child()
+        stop_children()
         state.update(state="failed", error=str(e) or e.__class__.__name__)
         log("FAILED: %s" % state["error"])
     finally:
@@ -455,6 +526,7 @@ def _term(*a):
 
 
 signal.signal(signal.SIGTERM, _term)
-signal.signal(signal.SIGHUP, _term)
+if not WIN:
+    signal.signal(signal.SIGHUP, _term)
 if __name__ == "__main__":
     sys.exit(main())

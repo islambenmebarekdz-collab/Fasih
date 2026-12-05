@@ -8,7 +8,10 @@ import os, sys
 import numpy as np
 import soundfile as sf
 import pyworld as pw
-import pysptk
+try:
+    import pysptk
+except ImportError:      # no pysptk build for Windows: the same function in numpy
+    import sptk_lite as pysptk
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SR, FP, ALPHA = 24000, 5.0, 0.466

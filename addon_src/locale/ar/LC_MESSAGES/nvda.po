@@ -1193,3 +1193,39 @@ msgstr "تنبيه: ليس في فصيح اللغة {lang}، لذا قد لا ي
 
 msgid "Voice packs"
 msgstr "حزم الأصوات"
+
+msgid "checking"
+msgstr "الفحص"
+
+msgid "The trainer makes a new Fasih voice from recordings of one speaker, on this computer, exactly the way Fasih's own voices are made. You choose the language, the quality and the recordings, give the voice a name, and the trainer does the rest: it prepares the recordings, trains the voice, packs it and records a sample of it saying its name. Then you can install it in Fasih, keep it for yourself, or submit it to become an official Fasih voice.\n\nWhat it needs:\n- Once, an internet connection to download the trainer's own Python and its libraries (about 120 MB). No administrator rights, no restart and nothing else to install.\n- Free disk space: about 2 GB plus three times the size of the recordings.\n- Time: a compact voice takes many hours (often a night or more), a premium voice one to a few hours. The computer must stay on; the trainer keeps it awake while NVDA runs. You can close this window and even NVDA: the training goes on, and you can come back here to follow it.\n- Recordings of one speaker: at least two hours for a compact voice, five or more for a premium one. Each recording needs its text."
+msgstr "يصنع المدرِّب صوتًا جديدًا لفصيح من تسجيلات متحدّث واحد، على هذا الحاسوب، بالطريقة نفسها التي صُنعت بها أصوات فصيح. تختار اللغة والجودة والتسجيلات، وتسمّي الصوت، ويتولّى المدرِّب الباقي: يجهّز التسجيلات، ويدرّب الصوت، ويحزمه، ويسجّل عيّنة منه يقول فيها اسمه. بعدها يمكنك تثبيته في فصيح، أو الاحتفاظ به لنفسك، أو إرساله ليصبح صوتًا رسميًا من أصوات فصيح.\n\nما يحتاج إليه:\n- اتصال بالإنترنت مرة واحدة لتنزيل نسخة بايثون الخاصة بالمدرِّب ومكتباتها (نحو 120 ميغابايت). بلا صلاحيات مسؤول، ولا إعادة تشغيل، ولا أي شيء آخر يُثبَّت.\n- مساحة فارغة على القرص: نحو 2 غيغابايت، إضافة إلى ثلاثة أضعاف حجم التسجيلات.\n- الوقت: يستغرق الصوت المدمج ساعات كثيرة (ليلة أو أكثر غالبًا)، والصوت الممتاز من ساعة إلى بضع ساعات. يجب أن يبقى الحاسوب يعمل، ويُبقيه المدرِّب مستيقظًا ما دام NVDA يعمل. يمكنك إغلاق هذه النافذة بل وإغلاق NVDA: يستمرّ التدريب، ويمكنك العودة إلى هنا لمتابعته.\n- تسجيلات متحدّث واحد: ساعتان على الأقل للصوت المدمج، وخمس أو أكثر للممتاز. ويحتاج كل تسجيل إلى نصّه."
+
+msgid "The trainer is not set up yet. Set it up to download its own Python and libraries (about 120 MB, a few minutes)."
+msgstr "لم يُعَدّ المدرِّب بعد. اختر إعداده لتنزيل نسخة بايثون الخاصة به ومكتباتها (نحو 120 ميغابايت، بضع دقائق)."
+
+msgid "This version of Fasih needs newer training libraries. Set up the trainer again to download them."
+msgstr "يحتاج هذا الإصدار من فصيح إلى مكتبات تدريب أحدث. أعِد إعداد المدرِّب لتنزيلها."
+
+msgid "&Set up the trainer again"
+msgstr "إعادة إ&عداد المدرِّب"
+
+msgid "The trainer could not be checked: {e}"
+msgstr "تعذّر فحص المدرِّب: {e}"
+
+msgid "Setting up the trainer: file {n} of {t}, {name}\nDownloaded: {d:.0f} of {all:.0f} MB\nTime left: {left}"
+msgstr "إعداد المدرِّب: الملف {n} من {t}، {name}\nالمنزَّل: {d:.0f} من {all:.0f} ميغابايت\nالوقت المتبقّي: {left}"
+
+msgid "The trainer's Python does not work: {e}"
+msgstr "نسخة بايثون الخاصة بالمدرِّب لا تعمل: {e}"
+
+msgid "a moment"
+msgstr "لحظة"
+
+msgid "The setup was stopped. Set up the trainer again to continue: what was downloaded is kept."
+msgstr "أُوقف الإعداد. أعِد إعداد المدرِّب للمتابعة: ما نُزِّل محفوظ."
+
+msgid "{name} is damaged (checksum mismatch). Try again."
+msgstr "الملف {name} تالف (المجموع الاختباري غير مطابق). حاول مرة أخرى."
+
+msgid "The setup failed: {e}\nCheck your internet connection and try again."
+msgstr "فشل الإعداد: {e}\nتحقّق من اتصالك بالإنترنت وحاول مرة أخرى."

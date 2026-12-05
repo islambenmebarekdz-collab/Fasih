@@ -25,7 +25,11 @@ def write_bpf(path, taps=89):
 
 
 def analyze(x):
-    import pyworld as pw, pysptk
+    import pyworld as pw
+    try:
+        import pysptk
+    except ImportError:
+        import sptk_lite as pysptk
     x = x.astype(np.float64) * 32768.0  # RHVoice vocoder works in int16 units
     f0, t = pw.harvest(x, SR, f0_floor=F0_MIN, f0_ceil=F0_MAX, frame_period=FP_MS)
     sp = pw.cheaptrick(x, f0, t, SR)
