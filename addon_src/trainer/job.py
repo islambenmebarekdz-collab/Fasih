@@ -57,11 +57,36 @@ def log(msg):
 
 
 def save_status():
+    """status.json for the window. On Windows the swap is refused while the window happens to be reading the file:
+    it is tried again a few times, and if the file stays busy this update is skipped (the next one comes in seconds).
+    A progress report never stops the training."""
     state["heartbeat"] = time.time()
     tmp = os.path.join(JOB, "status.json.tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False)
-    os.replace(tmp, os.path.join(JOB, "status.json"))
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False)
+    except OSError:
+        return
+    for i in range(20):
+        try:
+            os.replace(tmp, os.path.join(JOB, "status.json"))
+            return
+        except PermissionError:
+            time.sleep(0.05 * (i + 1))
+        except OSError:
+            return
+
+
+def _replace(src, dst):
+    """os.replace that waits while Windows has dst open in another program (the window, a player)."""
+    for i in range(60):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i == 59:
+                raise
+            time.sleep(0.5)
 
 
 def cancelled():
@@ -396,7 +421,7 @@ def pack():
             readme = readme.replace("compact HTS voice", "premium unit-selection voice")
         zf.writestr("README.md", readme)
         zf.writestr("fasih-voice.json", json.dumps(manifest(), ensure_ascii=False, indent=1))
-    os.replace(tmp, z)
+    _replace(tmp, z)
     log("voice pack: %s (%.1f MB)" % (z, os.path.getsize(z) / 1e6))
     return z
 
@@ -466,7 +491,7 @@ print("sample: %.1f s" % (len(x) / rate[0]))
     open(os.path.join(HOME, "sample.py"), "w").write(code)
     open(os.path.join(HOME, "sample.txt"), "w", encoding="utf-8").write(text)
     run([sys.executable, os.path.join(HOME, "sample.py"), LIB, data, NAME, os.path.join(JOB, "sample.wav.tmp"), os.path.join(HOME, "sample.txt")])
-    os.replace(os.path.join(JOB, "sample.wav.tmp"), os.path.join(JOB, "sample.wav"))
+    _replace(os.path.join(JOB, "sample.wav.tmp"), os.path.join(JOB, "sample.wav"))
 
 
 # ------------------------------------------------------------------ main
@@ -517,7 +542,11 @@ def main():
         log("FAILED: %s" % state["error"])
     finally:
         state["finished"] = time.time()
-        save_status()
+        for _ in range(10):
+            save_status()
+            if not os.path.exists(os.path.join(JOB, "status.json.tmp")):
+                break
+            time.sleep(1)
     return 0
 
 

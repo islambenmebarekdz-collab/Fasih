@@ -240,11 +240,19 @@ class Job:
 			return {}
 
 	def status(self):
-		try:
-			with open(os.path.join(self.path, "status.json"), encoding="utf-8") as f:
-				st = json.load(f)
-		except (OSError, ValueError):
-			return {"state": "new"}
+		st = None
+		for _i in range(3):
+			try:
+				with open(os.path.join(self.path, "status.json"), "rb") as f:
+					st = json.loads(f.read().decode("utf-8"))
+				break
+			except ValueError:
+				break
+			except OSError:
+				time.sleep(0.05)       # being swapped by the training right now
+		if st is None:
+			return getattr(self, "_last", None) or {"state": "new"}
+		self._last = st
 		if st.get("state") == "running" and time.time() - st.get("heartbeat", 0) > 90:
 			st["state"] = "interrupted"         # the computer was turned off or restarted
 		return st
