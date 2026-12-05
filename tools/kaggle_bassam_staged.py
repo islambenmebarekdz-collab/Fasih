@@ -6,7 +6,7 @@
 import subprocess, os, glob, zipfile, sys, time, json, signal
 T0 = time.time()
 STOP_AT = 10.75 * 3600          # stop training at 10 h 45 min: the save needs time before the 12-hour limit
-SAVE_EVERY = 4 * 3600           # and save a copy every 4 hours, in case the session dies early
+SAVE_EVERY = 25 * 60            # and save a copy every 25 minutes, so a session that dies early loses little
 def sh(c, check=True): print("$", c, flush=True); return subprocess.run(c, shell=True, check=check)
 def hrs(): return "%.1f h" % ((time.time() - T0) / 3600)
 os.environ["KAGGLE_API_TOKEN"] = "YOUR_KAGGLE_TOKEN"
@@ -116,7 +116,9 @@ def run(cmd, label):
             print("SESSION DONE: press Run All again in a new session to continue", flush=True)
             return False
         if time.time() - last > SAVE_EVERY:
-            save(label + ": periodic copy"); last = time.time()
+            changed = subprocess.run(f"find {C} {P} -type f -newer {C}/saved_at 2>/dev/null | head -1", shell=True, capture_output=True, text=True).stdout.strip() if os.path.exists(f"{C}/saved_at") else "yes"
+            if changed: save(label + ": periodic copy")
+            last = time.time()
     if pr.returncode != 0:
         progress(label + " FAILED (exit %d) at %s" % (pr.returncode, hrs())); save(label + ": failed")
         raise SystemExit("training failed: see the log above")
