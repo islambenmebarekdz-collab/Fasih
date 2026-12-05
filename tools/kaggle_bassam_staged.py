@@ -1,4 +1,5 @@
 # %% [code]
+# %% [code]
 # Fasih: train Bassam (bilingual Arabic + English), compact first, then premium, over as many Kaggle sessions as needed.
 # Every session picks up where the last one stopped: before Kaggle's 12-hour limit the work so far is saved to the
 # private dataset riadassoum/bassam-work, and the next session restores it. Finished voices go to riadassoum/bassam-voices.
@@ -84,10 +85,17 @@ def save(why):
     sh("rm -rf /tmp/st && mkdir -p /tmp/st")
     open(f"{C}/saved_at", "w").write(str(time.time()))
     dirs = " ".join(d[1:] for d in (C, P) if os.path.isdir(d))
-    sh(f"tar -cf /tmp/st/state.dat -C / --exclude=tmp/comp/corpus/wav --exclude=tmp/prem/corpus/wav {dirs} && ls -la /tmp/st")
+    # training keeps writing while this runs: tar then warns "file changed as we read it" and exits with 1, which is only a
+    # warning (2 is a real error). Such files are newer than saved_at, so the next restore removes them and their step redoes them.
+    r = sh(f"tar -cf /tmp/st/state.dat -C / --warning=no-file-changed --warning=no-file-removed --ignore-failed-read --exclude=tmp/comp/corpus/wav --exclude=tmp/prem/corpus/wav {dirs}", check=False)
+    if r.returncode not in (0, 1) or not os.path.exists("/tmp/st/state.dat"):
+        print("the copy could not be packed (tar exit %d): training goes on, the next save tries again" % r.returncode, flush=True)
+        sh("rm -rf /tmp/st"); return
+    sh("ls -la /tmp/st")
     json.dump({"title": "Bassam work (Fasih)", "id": STATE, "licenses": [{"name": "other"}]}, open("/tmp/st/dataset-metadata.json", "w"))
     if sh(f"cd /tmp/st && kaggle datasets version -p . -m '{why}' -q", check=False).returncode != 0:
-        sh("cd /tmp/st && kaggle datasets create -p . -q")
+        if sh("cd /tmp/st && kaggle datasets create -p . -q", check=False).returncode != 0:
+            print("the upload failed: training goes on, the next save tries again", flush=True)
     sh("rm -rf /tmp/st"); print("saved at", hrs(), flush=True)
 
 def publish(folder, name):
