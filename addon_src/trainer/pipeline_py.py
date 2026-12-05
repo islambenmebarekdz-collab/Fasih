@@ -131,13 +131,73 @@ def corpus(c, src, R):
 
 
 def labels(c, R):
-    if ok(R, "work", "ids.txt"):
+    if ok(R, "work", "ids.txt") and count(os.path.join(R, "work", "lab0"), ".lab") >= n_ids(R):
         return
     c.stage("labels")
-    c.py(["scripts/make_ssml.py", "corpus/text.tsv", "work/input.ssml", "work/ids.txt"], cwd=R)
-    os.makedirs(os.path.join(R, "work", "lab0"), exist_ok=True)
     e = dict(c.env, RHVOICE_DATA_PATH=os.path.join(R, "data"), RHVOICE_CONFIG_PATH=os.path.join(R, "labelcfg"))
-    c.run([c.labels, "-p", "u", "work/input.ssml", "work/lab0"], env=e, cwd=R)
+    for attempt in range(2):
+        c.py(["scripts/make_ssml.py", "corpus/text.tsv", "work/input.ssml", "work/ids.txt"], cwd=R)
+        lab0 = os.path.join(R, "work", "lab0")
+        shutil.rmtree(lab0, ignore_errors=True)
+        os.makedirs(lab0)
+        try:
+            c.run([c.labels, "-p", "u", "work/input.ssml", "work/lab0"], env=e, cwd=R)
+            return
+        except RuntimeError:
+            if attempt:
+                raise
+        # one sentence the language cannot read at all (only symbols, only foreign letters...) stops the labeller for
+        # every sentence: find those sentences, leave them out (the log lists them) and label again
+        bad = _unreadable(c, R, e)
+        if not bad:
+            raise RuntimeError("the labeller failed, but no single sentence could be blamed: see log.txt")
+        rows = open(os.path.join(R, "corpus", "text.tsv"), encoding="utf-8").read().splitlines(True)
+        if len(bad) > max(20, len(rows) // 20):
+            raise RuntimeError("%d sentences cannot be read in this language: is the language right?" % len(bad))
+        keep = [r for r in rows if r.split("\t", 1)[0] not in bad]
+        for r in rows:
+            if r.split("\t", 1)[0] in bad:
+                c.stage("left out, unreadable text: " + r.rstrip("\n"))
+        with open(os.path.join(R, "corpus", "text.tsv"), "w", encoding="utf-8") as f:
+            f.writelines(keep)
+
+
+def _unreadable(c, R, e):
+    """The ids of the sentences the labeller refuses, found by labelling the document in pieces and halving the pieces that fail."""
+    import re
+    ssml = open(os.path.join(R, "work", "input.ssml"), encoding="utf-8").read()
+    head = ssml.split("\n", 1)[0] + "\n"
+    sents = re.findall(r"^<s>.*</s>$", ssml, re.M)
+    ids = open(os.path.join(R, "work", "ids.txt")).read().split()
+    T = os.path.join(R, "work", "labtest")
+    c.stage("finding the sentences the language cannot read")
+
+    def fails(lo, hi):
+        shutil.rmtree(T, ignore_errors=True)
+        os.makedirs(os.path.join(T, "out"))
+        with open(os.path.join(T, "t.ssml"), "w", encoding="utf-8") as f:
+            f.write(head + "\n".join(sents[lo:hi]) + "\n</speak>\n")
+        try:
+            c.run([c.labels, "-p", "u", os.path.join(T, "t.ssml"), os.path.join(T, "out")], env=e, cwd=R)
+            return False
+        except RuntimeError:
+            return True
+    bad, stack = [], []
+    step = 500
+    for lo in range(0, len(sents), step):
+        if fails(lo, min(len(sents), lo + step)):
+            stack.append((lo, min(len(sents), lo + step)))
+    while stack:
+        lo, hi = stack.pop()
+        if hi - lo == 1:
+            bad.append(ids[lo])
+            continue
+        mid = (lo + hi) // 2
+        for a, b in ((lo, mid), (mid, hi)):
+            if fails(a, b):
+                stack.append((a, b))
+    shutil.rmtree(T, ignore_errors=True)
+    return set(bad)
 
 
 def n_ids(R):
