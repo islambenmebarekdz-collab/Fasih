@@ -724,6 +724,28 @@ def _x_numbers(t, opts):
         fem = _noun_gender(noun.group(1), int(s)) if noun and int(s) % 100 not in (1, 2) else False
         return before + _cardinal(s, fem=fem, gen=gen) + after
 
+    _NOT_DUAL = {"بستان", "فستان", "كتان", "سلطان", "شيطان", "بركان", "عنوان", "إنسان", "ديوان", "ميدان", "لسان",
+                 "مكان", "زمان", "بيان", "سكان", "أمان", "إيمان", "ميزان", "حيوان", "عدوان", "طوفان", "إحسان", "برهان",
+                 "فنان", "عثمان", "سليمان", "رمضان", "شعبان", "لبنان", "عمان", "بنيان", "دين", "طين", "تين", "سنين",
+                 "مسكين", "ياسمين", "بساتين", "سكين", "تنين", "قانون", "يقين", "حين", "عجين", "تخمين", "جنين", "سجين"}
+
+    _MASC_COUNTED = {"كتاب", "ملف", "يوم", "شهر", "عام", "أسبوع", "تعليق", "إشعار", "طلب", "منشور", "مقطع", "فيديو",
+                     "رابط", "تحديث", "خطأ", "تطبيق", "جهاز", "حساب", "مستخدم", "عضو", "شخص", "صديق", "مجلد", "برنامج",
+                     "سطر", "حرف", "رقم", "اتصال", "موعد", "درس", "سؤال", "جواب", "رد", "متابع", "مشترك", "ألبوم", "مرفق"}
+
+    def _is_dual(w):
+        if w in _NOT_DUAL or len(w) < 4:
+            return False
+        if w.endswith(("تان", "تين")) and len(w) >= 5:
+            return True                           # رسالتان، ساعتين، دقيقتان
+        if w.endswith(("انان", "ينين", "انين", "ينان")):
+            return True                           # already doubled once: never again
+        if w.endswith(("ان", "ين")):
+            stem = w[:-2]
+            # كتابان، يومين: a known singular + ان/ين
+            return stem in _SINGULAR.values() or stem in _FEM_SING or stem in _MASC_COUNTED
+        return False
+
     # 2.1: one and two come after their noun, two as the dual: 1 رسالة جديدة -> رسالة واحدة جديدة,
     # منذ 2 ساعة -> منذ ساعتين, 2 رسائل -> رسالتان (a plural is turned to its singular first)
     def _one_two(m):
@@ -733,6 +755,12 @@ def _x_numbers(t, opts):
         if (bare in _COUNT_STOP or len(bare) < 2 or re.match("^[وفبلك]?ال", bare)
                 or (prev_word.startswith("ال") and prev_word not in _GEN_BEFORE)):
             return m.group(0)            # not a counted noun, or the number labels the noun before it (المرتبة 1)
+        # 2.1.1: the noun is already a dual, as WhatsApp writes it (2 رسالتان, 2 ساعتين, 2 كتابان): the number
+        # is dropped and the dual kept as written, instead of being made dual again (رسالتانان)
+        if n == 2 and _is_dual(bare):
+            return (m.group(1) or "") + noun
+        if n == 1 and re.match(r"\s*واحد", m.string[m.end():]):
+            return (m.group(1) or "") + noun     # 1 رسالة واحدة: واحدة is already there
         sing = _SINGULAR.get(bare, bare)
         if sing == bare and (bare in _FEM_BROKEN or bare in _MASC_AT or bare.endswith("ات")):
             return m.group(0)            # a plural whose singular is not known: left to the general rule

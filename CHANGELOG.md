@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- **Two of something, as WhatsApp writes it**: «2 رسالتان», «2 ساعتين» or «2 ملفين», where the noun is already a dual, is now read «رسالتان», «ساعتين», «ملفين», instead of being made dual a second time («رسالتانان»). «2 رسالة» is still read «رسالتان», and «1 رسالة واحدة» no longer says «واحدة» twice.
+
 ## 2.1
 
 ### Voices
