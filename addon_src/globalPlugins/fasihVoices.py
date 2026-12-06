@@ -580,7 +580,8 @@ class VoicesDialog(wx.Dialog):
 		lang = self.lang()
 		self.voiceList.DeleteAllItems()
 		self.bundles = []
-		for voice in lang.get("voices", []):
+		# 2.1: alphabetical, whatever order the catalogue lists them in (a premium voice right after its compact one)
+		for voice in sorted(lang.get("voices", []), key=lambda v: str(v.get("name", "")).casefold()):
 			b = FasihVoiceBundle(voice) if lang.get("fasih") else VoiceBundle(lang, voice)
 			self.bundles.append(b)
 			if b.isInstalled:
