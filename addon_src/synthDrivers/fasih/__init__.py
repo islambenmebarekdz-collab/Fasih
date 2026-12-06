@@ -513,6 +513,18 @@ class DoneCallback:
             log.error("RHVoice done callback", exc_info=True)
 
 
+# 2.1: what the speech thread is doing, so a stop that is not honoured can be reported
+# ([phase, voice, text, since]); read by SynthDriver.cancel's check
+_busy = [None, None, b"", 0.0]
+
+
+def _report_if_stuck(token):
+    """A second after a stop: if the same piece of speech is still running, say what it is in the log."""
+    if _busy[0] is not None and _busy[3] == token:
+        log.warning("Fasih: a stop was not honoured after 1 s: %s, voice %s, %.1f s in, text %r" % (
+            _busy[0], _busy[1], time.time() - token, _busy[2][:300].decode("utf-8", "replace")))
+
+
 class SpeakText:
     def __init__(self, lib, tts_engine, text, cancel_flag, player):
         self.__lib = lib
@@ -566,9 +578,15 @@ class SpeakText:
         if msg:
             self.__player.final = getattr(self, "final", True)
             self.__player.on_new_message()
-            self.__lib.RHVoice_speak(msg)
-            if getattr(self, "final", True):
-                self.__player.idle()
+            vp = self.__synth_params.voice_profile
+            _busy[:] = ["engine", vp.decode("utf-8", "replace") if vp else None, self.__text, time.time()]
+            try:
+                self.__lib.RHVoice_speak(msg)
+                if getattr(self, "final", True):
+                    _busy[0] = "playing out"
+                    self.__player.idle()
+            finally:
+                _busy[0] = None
             self.__lib.RHVoice_delete_message(msg)
         else:
             log.error("Fasih: the engine refused a message")
@@ -1471,6 +1489,10 @@ class SynthDriver(SynthDriver):
             self.__cancel_flag.set()
             self.__tts_queue.put(self.__cancel_flag.clear)
             self.__player.stop()
+            if _busy[0] is not None:
+                t = threading.Timer(1.0, _report_if_stuck, (_busy[3],))
+                t.daemon = True
+                t.start()
 
     def clamp(self, value, minValue=0, maxValue=100):
         return max(minValue, min(maxValue, value))
