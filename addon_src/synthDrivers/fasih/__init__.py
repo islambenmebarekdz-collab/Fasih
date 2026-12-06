@@ -1052,6 +1052,27 @@ def _apply_quality(st, packs_only=False):
     return changed
 
 
+def _migrate_diacritizer(v):
+    """2.1: Rawi + Barq is the new default. Rawi was 2.0's default, so a saved "rawi" is moved to Rawi + Barq once;
+    whoever picks Rawi again afterwards keeps it."""
+    flag = os.path.join(config_path, "diacritizer-2.1")
+    if os.path.exists(flag):
+        return v
+    try:
+        os.makedirs(config_path, exist_ok=True)
+        open(flag, "w").close()
+    except OSError:
+        return v
+    if v != "rawi":
+        return v
+    try:
+        import config
+        config.conf["speech"]["fasih"]["diacritizer"] = "rawi_barq"   # saved with NVDA's settings
+    except Exception:
+        pass
+    return "rawi_barq"
+
+
 class SynthDriver(SynthDriver):
     name = "fasih"
     description = "Fasih (فصيح), RHVoice Arabic"
@@ -1309,6 +1330,7 @@ class SynthDriver(SynthDriver):
         return arabic_pipeline.options.get("diacritizer", "rawi_barq")
 
     def _set_diacritizer(self, v):
+        v = _migrate_diacritizer(v)
         if v in dict(_DIAC):
             arabic_pipeline.set_diacritizer(v)
 

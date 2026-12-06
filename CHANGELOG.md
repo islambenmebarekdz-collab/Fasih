@@ -26,7 +26,7 @@ New voices are published in the download window as they are ready, whatever the 
 
 ### Reading
 
-- **Rawi + Barq, the new default diacritizer**: Rawi reads the text, and wherever it is unsure of a word, the whole word is taken from Barq, since the two make different mistakes. It makes fewer mistakes than either one alone: in a test of Modern Standard Arabic news and articles, about one word error in seven fewer than Rawi. Rawi and Barq remain available on their own in the Diacritizer setting.
+- **Rawi + Barq, the new default diacritizer**: Rawi reads the text, and wherever it is unsure of a word, the whole word is taken from Barq, since the two make different mistakes. It makes fewer mistakes than either one alone: in a test of Modern Standard Arabic news and articles, about one word error in seven fewer than Rawi. If you used Rawi, the default of 2.0, Fasih switches you to Rawi + Barq once; you can pick Rawi again in the Diacritizer setting, and Fasih keeps your choice. Rawi and Barq remain available on their own there.
 - **Rawi without onnxruntime**: Rawi now runs on Fasih's own small engine, with exactly the same results, a faster start, and a smaller add-on.
 - **Newer Barq**: Barq, the diacritizer you can choose instead of Rawi, is updated to Shamseddin's release of December 2, 2026. It makes fewer diacritic mistakes, especially in case endings, and knows about 4,400 more words.
 - **صلى الله and similar phrases**: a long vowel before the article is now shortened even when its letter carries a shadda, so «صَلَّى ٱللَّهُ» is read ṣalla-llāhu, not ṣallā-llāhu.
