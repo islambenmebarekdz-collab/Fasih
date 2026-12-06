@@ -1442,6 +1442,9 @@ class SynthDriver(SynthDriver):
             latin = [secondary]
             # a bilingual voice (language ArabicEnglish, shown as ar_EN) reads English itself, in the same breath
             bilingual = langs.get(primary, "").upper().endswith("_EN")
+            # a long Arabic stretch without punctuation gets a forced breath only with a bilingual voice, whose
+            # phrasing was learned on less Arabic and rushed the end of such a stretch
+            arabic_pipeline.options["long_run_breaks"] = bilingual
 
             def emit_latin(chunk):
                 v = latin[0]

@@ -438,7 +438,7 @@ def _phrase_breaks(text):
     # last three words, until no stretch is that long
     def run_ends(i):
         return re.search(r"[\u060c,.;:!?\u061f\u061b]$", tokens[idx[i]]) is not None
-    changed = True
+    changed = options.get("long_run_breaks", False)    # only for the bilingual voices (set by the driver)
     while changed:
         changed = False
         start = 0
