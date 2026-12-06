@@ -815,10 +815,44 @@ def _en_bilingual(text):
         t = re.sub(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d])",
                    lambda m: (" " if m.start() and t[m.start() - 1].isalpha() else "") + num(m) +
                    (" " if m.end() < len(t) and t[m.end()].isalpha() else ""), t)
-        return t
     except Exception:
         log.error("Fasih: English numbers for a bilingual voice failed", exc_info=True)
-        return t
+    return _en_bilingual_breaks(_en_spell_vowelless(t))
+
+
+# a word of two or more letters without a vowel (https, ftp, nvm): the bilingual language said nothing for it. Spelled.
+_VOWELLESS = re.compile(r"(?<![\w'])([BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz]{2,})(?![\w'])")
+_KEEP_VOWELLESS = {"hmm", "shh", "psst", "brr", "nth", "pfft", "grr"}
+
+
+def _en_spell_vowelless(t):
+    return _VOWELLESS.sub(lambda m: m.group(1) if m.group(1).lower() in _KEEP_VOWELLESS else " ".join(m.group(1).upper()), t)
+
+
+# Words a phrase may start with. A long English stretch without punctuation got no pause from the bilingual
+# language (its phrasing was learned on Arabic) and its last words ran together; a comma before one of these, near
+# the middle, gives the breath a reader would take.
+_PHRASE_START = {"and", "but", "or", "so", "because", "that", "which", "who", "where", "when", "while", "if",
+                 "are", "is", "was", "were", "to", "for", "with", "from", "after", "before", "until", "although"}
+
+
+def _en_bilingual_breaks(t, longest=11):
+    out = []
+    for part in re.split(r"([.,;:!?()\[\]{}\n\u060c\u061b\u061f-]+\s*)", t):
+        words = part.split(" ")
+        while len([w for w in words if w]) > longest:
+            real = [i for i, w in enumerate(words) if w]
+            mid = len(real) // 2
+            cands = [i for k, i in enumerate(real) if 4 <= k <= len(real) - 4 and words[i].lower() in _PHRASE_START]
+            if not cands:
+                break
+            i = min(cands, key=lambda i: abs(real.index(i) - mid))
+            j = real[real.index(i) - 1]
+            words[j] += ","
+            out.append(" ".join(words[:i]) + " ")
+            words = words[i:]
+        out.append(" ".join(words))
+    return "".join(out)
 
 
 def _split_by_script(text):
