@@ -402,7 +402,7 @@ def _pause_norm(w):
     return re.sub(r"[^\u0621-\u064a0-9]", "", w)
 
 
-_PAUSE_THRESHOLD, _PAUSE_MIN_WORDS = 0.7, 3
+_PAUSE_THRESHOLD, _PAUSE_MIN_WORDS, _MAX_RUN = 0.7, 3, 14
 
 
 def _phrase_breaks(text):
@@ -415,6 +415,7 @@ def _phrase_breaks(text):
     bias, W = model
     words = [_pause_norm(tokens[k]) or "_" for k in idx]
     since = 0
+    zs = {}
     for i in range(len(idx) - 1):
         tok = tokens[idx[i]]
         if re.search(r"[\u060c,.;:!?\u061f\u061b]$", tok):
@@ -426,11 +427,31 @@ def _phrase_breaks(text):
         feats = ("w=" + w, "n=" + n, "p=" + p, "wn=" + w + "|" + n, "ws=" + w[-2:], "np=" + n[:2], "np1=" + n[:1],
                  "n2p=" + n2[:2], "s=%d" % min(since, 15), "r=%d" % min(len(words) - 1 - i, 6), "nlen=%d" % min(len(n), 8))
         z = bias + sum(W.get(f, 0.0) for f in feats)
+        zs[i] = z
         if z > math.log(_PAUSE_THRESHOLD / (1 - _PAUSE_THRESHOLD)) and since >= _PAUSE_MIN_WORDS and len(words) - 1 - i >= 2:
             tokens[idx[i]] = tok + "\u060c"
             since = 0
         else:
             since += 1
+    # 2.1: a stretch still longer than _MAX_RUN words (a list of nouns joined by و, where a writer puts no comma) got
+    # no breath at all and its end was rushed: a pause goes at the gap the model finds likeliest, not in its first or
+    # last three words, until no stretch is that long
+    def run_ends(i):
+        return re.search(r"[\u060c,.;:!?\u061f\u061b]$", tokens[idx[i]]) is not None
+    changed = True
+    while changed:
+        changed = False
+        start = 0
+        for end in range(len(idx)):
+            if end == len(idx) - 1 or run_ends(end):
+                if end - start + 1 > _MAX_RUN:
+                    cands = [i for i in range(start + 3, end - 2) if i in zs]
+                    if cands:
+                        best = max(cands, key=lambda i: zs[i])
+                        tokens[idx[best]] += "\u060c"
+                        changed = True
+                        break
+                start = end + 1
     return "".join(tokens)
 
 
