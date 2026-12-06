@@ -525,6 +525,11 @@ def _report_if_stuck(token):
             _busy[0], _busy[1], time.time() - token, _busy[2][:300].decode("utf-8", "replace")))
 
 
+# English letter names, as words the bilingual voices' English dictionary knows
+_EN_LETTERS = dict(zip("abcdefghijklmnopqrstuvwxyz", ("ay", "bee", "see", "dee", "ee", "ef", "gee", "aitch", "eye", "jay",
+    "kay", "el", "em", "en", "oh", "pee", "cue", "ar", "ess", "tee", "you", "vee", "double you", "ex", "why", "zee")))
+
+
 class SpeakText:
     def __init__(self, lib, tts_engine, text, cancel_flag, player):
         self.__lib = lib
@@ -1396,6 +1401,14 @@ class SynthDriver(SynthDriver):
                             emit(v, name)
                             emit(v, CharacterModeCommand(True))
                             return
+                    if bilingual and chunk.strip():
+                        # 2.1: spelling a Latin letter with a bilingual voice sent the engine into seconds of work (and
+                        # on Windows, gigabytes of memory) and said nothing: its language has no Latin letter names.
+                        # Each letter is named in English and read as a word, then character mode resumes.
+                        emit(primary, CharacterModeCommand(False))
+                        emit(primary, " ".join(_EN_LETTERS.get(c.lower(), c) for c in chunk if not c.isspace()))
+                        emit(primary, CharacterModeCommand(True))
+                        return
                     emit(primary if bilingual or not v else v, chunk)
                 elif bilingual:
                     emit(primary, _en_bilingual(chunk))  # its own English lexicon (no homograph keys); numbers spelled in English
