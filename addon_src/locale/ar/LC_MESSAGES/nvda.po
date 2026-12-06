@@ -1229,3 +1229,48 @@ msgstr "الملف {name} تالف (المجموع الاختباري غير م�
 
 msgid "The setup failed: {e}\nCheck your internet connection and try again."
 msgstr "فشل الإعداد: {e}\nتحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
+
+msgid "Save voices"
+msgstr "حفظ الأصوات"
+
+msgid "Voice &pack (.zip): install it with Tools > Fasih > Install a voice from a file, or share it"
+msgstr "&حزمة صوت (‎.zip): تثبّتها من أدوات > فصيح > تثبيت صوت من ملف، أو تشاركها"
+
+msgid "Ready &add-on (.nvda-addon): installs by opening it, like any NVDA add-on"
+msgstr "إ&ضافة جاهزة (‎.nvda-addon): تُثبَّت بفتحها، مثل أي إضافة لـNVDA"
+
+msgid "&Save to a folder..."
+msgstr "&حفظ في مجلد..."
+
+msgid "Installed: {voices}. They will be available after NVDA restarts, among Fasih's voices."
+msgstr "ثُبِّت: {voices}. ستتاح بعد إعادة تشغيل NVDA، ضمن أصوات فصيح."
+
+msgid "Installed: {voices}. They will be available after NVDA restarts, as secondary voices in Fasih."
+msgstr "ثُبِّت: {voices}. ستتاح بعد إعادة تشغيل NVDA، أصواتًا ثانوية في فصيح."
+
+msgid "Voices installed"
+msgstr "ثُبِّتت الأصوات"
+
+msgid "Folder to save the voices in"
+msgstr "المجلد الذي تُحفظ فيه الأصوات"
+
+msgid "Voices saved"
+msgstr "حُفظت الأصوات"
+
+msgid "Remove voices"
+msgstr "إزالة الأصوات"
+
+msgid "{voice} could not be downloaded: {error}\nCheck your internet connection and try again."
+msgstr "تعذّر تنزيل {voice}: {error}\nتحقّق من اتصالك بالإنترنت وحاول مرة أخرى."
+
+msgid "{voice} could not be installed."
+msgstr "تعذّر تثبيت {voice}."
+
+msgid "Saved in {folder}:\n{files}"
+msgstr "حُفظت في {folder}:\n{files}"
+
+msgid "Remove {voices}? They will be removed when NVDA restarts."
+msgstr "أتزيل {voices}؟ ستُزال عند إعادة تشغيل NVDA."
+
+msgid "{voice} could not be saved: {error}"
+msgstr "تعذّر حفظ {voice}: {error}"

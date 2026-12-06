@@ -448,6 +448,73 @@ def _play_sample(path):
 	threading.Thread(target=run, daemon=True).start()
 
 
+class SaveFormatDialog(wx.Dialog):
+	"""How to save voices: voice packs or ready add-ons."""
+
+	def __init__(self, parent, fasih):
+		super().__init__(parent, title=_("Save voices"))
+		s = wx.BoxSizer(wx.VERTICAL)
+		self.pack = wx.RadioButton(self, label=_("Voice &pack (.zip): install it with Tools > Fasih > Install a voice from a file, or share it"), style=wx.RB_GROUP)
+		self.addon = wx.RadioButton(self, label=_("Ready &add-on (.nvda-addon): installs by opening it, like any NVDA add-on"))
+		for c in (self.pack, self.addon):
+			s.Add(c, flag=wx.ALL, border=8)
+		if not fasih:
+			self.addon.SetValue(True)
+			self.pack.Disable()            # RHVoice's own voices come only as add-ons (their language goes with them)
+		s.Add(self.CreateButtonSizer(wx.OK | wx.CANCEL), flag=wx.ALL | wx.ALIGN_CENTER, border=8)
+		self.SetSizerAndFit(s)
+		self.CentreOnScreen()
+
+
+def _extract_to(bundle, dest):
+	"""bundle.extract() into dest instead of NVDA's pending-install folder."""
+	cls = type(bundle)
+	shim = type("At", (cls,), {"pendingInstallPath": property(lambda self: dest)})
+	bundle.__class__ = shim
+	try:
+		bundle.extract()
+	finally:
+		bundle.__class__ = cls
+
+
+def _package(bundle, folder, dest, as_addon):
+	"""A voice folder (an add-on's files) -> dest/NAME.nvda-addon, or dest/Fasih-voice-NAME.zip (the pack layout)."""
+	voice = bundle._voice
+	safe = re.sub(r"[^\w.-]+", "-", voice["name"]).strip("-")
+	if as_addon or not isinstance(bundle, FasihVoiceBundle):
+		out = os.path.join(dest, "%s-%s.nvda-addon" % (bundle._conf["name"], bundle._conf["version"]))
+		names = None
+	else:
+		out = os.path.join(dest, "Fasih-voice-%s.zip" % safe)
+		names = ("data", "variants")
+	tmp = out + ".part"
+	with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+		has_variants = os.path.isfile(os.path.join(folder, "variants", "base.data"))
+		for root, dirs, files in os.walk(folder):
+			rel = os.path.relpath(root, folder).replace("\\", "/")
+			top = rel.split("/")[0]
+			if names and top not in names:
+				continue
+			for f in files:
+				r = (f if rel == "." else rel + "/" + f)
+				if names and rel == "." :
+					continue
+				# the compact voice's voice.data is written from variants/ when NVDA starts: not needed in the file
+				if has_variants and r.startswith("data/24000/voice.data"):
+					continue
+				z.write(os.path.join(root, f), r, compress_type=zipfile.ZIP_STORED if f == "audio.opa" else zipfile.ZIP_DEFLATED)
+		if names:
+			meta = {k: voice.get(k, "") for k in ("id", "name", "name_ar", "gender", "quality", "version", "author",
+				"description", "description_ar", "source", "license")}
+			meta["language"] = "Arabic"
+			info = os.path.join(folder, "data", "voice.info")
+			if os.path.isfile(info):
+				meta["language"] = _voice_info(open(info, encoding="utf-8").read()).get("language", "Arabic")
+			z.writestr("fasih-voice.json", json.dumps(meta, ensure_ascii=False, indent=1))
+	os.replace(tmp, out)
+	return out
+
+
 class VoicesDialog(wx.Dialog):
 	"""Languages and voices of the RHVoice catalogue, with Install and Remove."""
 
@@ -470,6 +537,14 @@ class VoicesDialog(wx.Dialog):
 		sizer.Add(self.langChoice, flag=wx.EXPAND | wx.ALL, border=8)
 		sizer.Add(wx.StaticText(self, label=_("&Voices:")), flag=wx.LEFT, border=8)
 		self.voiceList = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL, size=(480, 220))
+		# 2.1: Space checks or unchecks a voice; Install, Remove and Save act on all the checked voices
+		# (or on the current one when none is checked)
+		try:
+			self.voiceList.EnableCheckBoxes(True)
+			self.voiceList.Bind(wx.EVT_LIST_ITEM_CHECKED, lambda e: self.updateButtons())
+			self.voiceList.Bind(wx.EVT_LIST_ITEM_UNCHECKED, lambda e: self.updateButtons())
+		except Exception:
+			pass
 		for label in (_("Name"), _("Status"), _("Version")):
 			self.voiceList.AppendColumn(label, width=150)
 		self.voiceList.Bind(wx.EVT_LIST_ITEM_SELECTED, lambda e: self.updateButtons())
@@ -481,13 +556,15 @@ class VoicesDialog(wx.Dialog):
 		self.installButton = wx.Button(self, label=_("&Install"))
 		self.removeButton = wx.Button(self, label=_("&Remove"))
 		self.listenButton = wx.Button(self, label=_("&Listen"))
+		self.saveButton = wx.Button(self, label=_("&Save to a folder..."))
 		closeButton = wx.Button(self, wx.ID_CLOSE, _("Cl&ose"))
-		for b in (self.installButton, self.removeButton, self.listenButton, closeButton):
+		for b in (self.installButton, self.removeButton, self.listenButton, self.saveButton, closeButton):
 			buttons.Add(b, flag=wx.ALL, border=4)
 		sizer.Add(buttons, flag=wx.ALIGN_CENTER | wx.ALL, border=4)
 		self.installButton.Bind(wx.EVT_BUTTON, self.onInstall)
 		self.removeButton.Bind(wx.EVT_BUTTON, self.onRemove)
 		self.listenButton.Bind(wx.EVT_BUTTON, self.onListen)
+		self.saveButton.Bind(wx.EVT_BUTTON, self.onSave)
 		closeButton.Bind(wx.EVT_BUTTON, lambda e: self.Close())
 		self.Bind(wx.EVT_CLOSE, self.onClose)
 		self.SetEscapeId(wx.ID_CLOSE)
@@ -527,6 +604,20 @@ class VoicesDialog(wx.Dialog):
 		i = self.voiceList.GetFirstSelected()
 		return (i, self.bundles[i]) if 0 <= i < len(self.bundles) else (None, None)
 
+	def targets(self):
+		"""The checked voices, or the current one when none is checked."""
+		try:
+			checked = [(i, b) for i, b in enumerate(self.bundles) if self.voiceList.IsItemChecked(i)]
+		except Exception:
+			checked = []
+		if checked:
+			return checked
+		i, b = self.selected()
+		return [(i, b)] if b is not None else []
+
+	def _installable(self, b):
+		return not b.requiresRestart and (not b.isInstalled or _newer(b.version, _installed_version(b)))
+
 	def updateButtons(self):
 		_i, b = self.selected()
 		voice = getattr(b, "_voice", None) if b else None
@@ -534,8 +625,10 @@ class VoicesDialog(wx.Dialog):
 		pending = b is None or b.requiresRestart
 		update = bool(b) and b.isInstalled and not pending and _newer(b.version, _installed_version(b))
 		self.installButton.SetLabel(_("&Update") if update else _("&Install"))
-		self.installButton.Enable(bool(b) and not pending and (not b.isInstalled or update))
-		self.removeButton.Enable(bool(b) and not pending and b.isInstalled)
+		targets = [t for _j, t in self.targets()]
+		self.installButton.Enable(any(self._installable(t) for t in targets))
+		self.removeButton.Enable(any(not t.requiresRestart and t.isInstalled for t in targets))
+		self.saveButton.Enable(bool(targets))
 		self.listenButton.Enable(bool(b) and _sample(b) is not None)
 
 	def onListen(self, evt):
@@ -548,14 +641,33 @@ class VoicesDialog(wx.Dialog):
 				log.error("Fasih: could not play the sample", exc_info=True)
 
 	def onInstall(self, evt):
-		i, bundle = self.selected()
-		if bundle is None:
-			return
+		todo = [(i, b) for i, b in self.targets() if self._installable(b)]
+		done = []
+		for n, (i, bundle) in enumerate(todo, 1):
+			res = self._installOne(bundle, n, len(todo))
+			if res is None:
+				break                      # cancelled: the rest is not installed
+			if res:
+				done.append(bundle._voice["name"])
+		if done:
+			self.restart = True
+			fasih = any(isinstance(b, FasihVoiceBundle) for _i, b in todo)
+			msg = (_("Installed: {voices}. They will be available after NVDA restarts, among Fasih's voices.") if fasih
+				else _("Installed: {voices}. They will be available after NVDA restarts, as secondary voices in Fasih."))
+			messageBox(msg.format(voices=", ".join(done)), _("Voices installed"), style=wx.OK | wx.ICON_INFORMATION, parent=self)
+		self.refresh(todo[0][0] if todo else 0)
+		self.voiceList.SetFocus()
+
+	def _download(self, bundle, n=1, total=1):
+		"""Downloads a voice's files into a new folder: (folder, ok); ok is None when cancelled."""
 		base = Path(globalVars.appArgs.configPath, "Fasih-config", "downloads")
 		base.mkdir(parents=True, exist_ok=True)
 		folder = Path(tempfile.mkdtemp(dir=str(base)))     # one folder per download
 		items = [(key, asset["dataUrl"], asset.get("dataMd5")) for key, asset in bundle.assets]
-		dlg = DownloadDialog(self, _("Downloading {voice}").format(voice=bundle._voice["name"]), items, folder)
+		title = _("Downloading {voice}").format(voice=bundle._voice["name"])
+		if total > 1:
+			title += " (%d/%d)" % (n, total)
+		dlg = DownloadDialog(self, title, items, folder)
 		result = dlg.ShowModal()
 		worker = dlg.worker
 		error = worker.error
@@ -566,13 +678,19 @@ class VoicesDialog(wx.Dialog):
 				worker.join(60)
 				shutil.rmtree(folder, ignore_errors=True)
 			threading.Thread(target=cleanup, daemon=True).start()
-			self.voiceList.SetFocus()
-			return
+			return folder, None
 		if result != wx.ID_OK:
 			shutil.rmtree(folder, ignore_errors=True)
-			messageBox(_("The voice could not be downloaded: {error}\nCheck your internet connection and try again.").format(error=error),
-				_("Error"), style=wx.OK | wx.ICON_ERROR, parent=self)
-			return
+			messageBox(_("{voice} could not be downloaded: {error}\nCheck your internet connection and try again.").format(
+				voice=bundle._voice["name"], error=error), _("Error"), style=wx.OK | wx.ICON_ERROR, parent=self)
+			return folder, False
+		return folder, True
+
+	def _installOne(self, bundle, n, total):
+		"""True when installed, False when it failed, None when the user cancelled."""
+		folder, ok = self._download(bundle, n, total)
+		if not ok:
+			return ok
 		try:
 			update = bundle.isInstalled
 			addon = addonHandler.installAddonBundle(bundle)
@@ -586,26 +704,64 @@ class VoicesDialog(wx.Dialog):
 		shutil.rmtree(folder, ignore_errors=True)
 		if addon is None:
 			shutil.rmtree(bundle.pendingInstallPath, ignore_errors=True)
-			messageBox(_("The voice could not be installed."), _("Error"), style=wx.OK | wx.ICON_ERROR, parent=self)
+			messageBox(_("{voice} could not be installed.").format(voice=bundle._voice["name"]), _("Error"),
+				style=wx.OK | wx.ICON_ERROR, parent=self)
+			return False
+		return True
+
+	def onSave(self, evt):
+		"""Saves the chosen voices in a folder, as voice packs (.zip) or ready add-ons (.nvda-addon): an installed voice is
+		exported from its files, the others are downloaded."""
+		todo = self.targets()
+		if not todo:
 			return
-		self.restart = True
-		msg = (_("{voice} is installed. It will be available after NVDA restarts, among Fasih's voices.") if isinstance(bundle, FasihVoiceBundle)
-			else _("{voice} is installed. It will be available after NVDA restarts, as a secondary voice in Fasih."))
-		messageBox(msg.format(voice=bundle._voice["name"]),
-			_("Voice installed"), style=wx.OK | wx.ICON_INFORMATION, parent=self)
-		self.refresh(i)
+		with SaveFormatDialog(self, any(isinstance(b, FasihVoiceBundle) for _i, b in todo)) as d:
+			if d.ShowModal() != wx.ID_OK:
+				return
+			as_addon = d.addon.GetValue()
+		with wx.DirDialog(self, _("Folder to save the voices in")) as d:
+			if d.ShowModal() != wx.ID_OK:
+				return
+			dest = d.GetPath()
+		saved = []
+		for n, (_i, bundle) in enumerate(todo, 1):
+			work = Path(tempfile.mkdtemp(dir=str(Path(globalVars.appArgs.configPath, "Fasih-config"))))
+			try:
+				if bundle.isInstalled and not bundle.isPendingRemove:
+					shutil.copytree(bundle.installPath, str(work / "voice"),
+						ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.unpruned"))
+				else:
+					folder, ok = self._download(bundle, n, len(todo))
+					if ok is None:
+						break
+					if not ok:
+						continue
+					_extract_to(bundle, str(work / "voice"))
+					shutil.rmtree(folder, ignore_errors=True)
+				saved.append(_package(bundle, str(work / "voice"), dest, as_addon))
+			except Exception as e:
+				log.error("Fasih: saving a voice failed", exc_info=True)
+				messageBox(_("{voice} could not be saved: {error}").format(voice=bundle._voice["name"], error=e),
+					_("Error"), style=wx.OK | wx.ICON_ERROR, parent=self)
+			finally:
+				shutil.rmtree(str(work), ignore_errors=True)
+		if saved:
+			messageBox(_("Saved in {folder}:\n{files}").format(folder=dest, files="\n".join(os.path.basename(f) for f in saved)),
+				_("Voices saved"), style=wx.OK | wx.ICON_INFORMATION, parent=self)
 		self.voiceList.SetFocus()
 
 	def onRemove(self, evt):
-		i, bundle = self.selected()
-		if bundle is None:
+		todo = [(i, b) for i, b in self.targets() if not b.requiresRestart and b.isInstalled]
+		if not todo:
 			return
-		if messageBox(_("Remove {voice}? It will be removed when NVDA restarts.").format(voice=bundle._voice["name"]),
-				_("Remove voice"), style=wx.YES_NO | wx.ICON_QUESTION, parent=self) != wx.YES:
+		names = ", ".join(b._voice["name"] for _i, b in todo)
+		if messageBox(_("Remove {voices}? They will be removed when NVDA restarts.").format(voices=names),
+				_("Remove voices"), style=wx.YES_NO | wx.ICON_QUESTION, parent=self) != wx.YES:
 			return
-		addonHandler.Addon(bundle.installPath).requestRemove()
+		for _i, b in todo:
+			addonHandler.Addon(b.installPath).requestRemove()
 		self.restart = True
-		self.refresh(i)
+		self.refresh(todo[0][0])
 		self.voiceList.SetFocus()
 
 	def onClose(self, evt):
