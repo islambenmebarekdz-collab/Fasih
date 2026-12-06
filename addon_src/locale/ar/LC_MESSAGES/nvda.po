@@ -1274,3 +1274,45 @@ msgstr "أتزيل {voices}؟ ستُزال عند إعادة تشغيل NVDA."
 
 msgid "{voice} could not be saved: {error}"
 msgstr "تعذّر حفظ {voice}: {error}"
+
+msgid "Fasih voices in &other programs (SAPI5)"
+msgstr "أصوات فصيح في البرامج الأ&خرى (SAPI5)"
+
+msgid "Lets JAWS, book readers and other programs that use Windows voices speak with Fasih"
+msgstr "يتيح لـJAWS وقارئات الكتب وغيرها من البرامج التي تستخدم أصوات ويندوز أن تنطق بفصيح"
+
+msgid "Fasih in other programs"
+msgstr "فصيح في البرامج الأخرى"
+
+msgid "Setting up..."
+msgstr "جارٍ الإعداد..."
+
+msgid "Fasih's voices are hidden from other programs. Turning them on again will be instant.\n\nAlso remove them from Windows completely? Windows will ask for administrator permission."
+msgstr "أُخفيت أصوات فصيح عن البرامج الأخرى، وإعادة تشغيلها فورية.\n\nأتزيلها من ويندوز تمامًا أيضًا؟ سيطلب ويندوز إذن المسؤول."
+
+msgid "Fasih's voices will be listed among Windows' voices (SAPI5), for JAWS, book readers and other programs. They speak through this add-on, with your Fasih settings and dictionary, and follow its updates.\n\nWindows will ask once for administrator permission, to register them. Continue?"
+msgstr "ستُدرج أصوات فصيح ضمن أصوات ويندوز (SAPI5)، لـJAWS وقارئات الكتب وغيرها من البرامج. وهي تنطق عبر هذه الإضافة، بإعدادات فصيح وقاموسك، وتتبع تحديثاتها.\n\nسيطلب ويندوز إذن المسؤول مرة واحدة لتسجيلها. أتتابع؟"
+
+msgid "Waiting for administrator permission..."
+msgstr "في انتظار إذن المسؤول..."
+
+msgid "Checking that Fasih speaks..."
+msgstr "جارٍ التحقق من أن فصيح ينطق..."
+
+msgid "Fasih was removed from Windows' voices."
+msgstr "أُزيل فصيح من أصوات ويندوز."
+
+msgid "Fasih could not be removed from Windows' voices (no administrator permission). They stay hidden."
+msgstr "تعذّرت إزالة فصيح من أصوات ويندوز (لم يُمنح إذن المسؤول). تبقى مخفية."
+
+msgid "Windows did not give the permission, or registering failed."
+msgstr "لم يمنح ويندوز الإذن، أو فشل التسجيل."
+
+msgid "Downloading Python ({done} of {total} MB)..."
+msgstr "جارٍ تنزيل بايثون ({done} من {total} ميغابايت)..."
+
+msgid "Fasih's voices are now available in other programs: {voices}.\nPrograms that are already open must be restarted to see them. The first sentence can take a few seconds, while Fasih starts."
+msgstr "أصبحت أصوات فصيح متاحة في البرامج الأخرى: {voices}.\nالبرامج المفتوحة الآن يجب إعادة تشغيلها لتراها. قد تستغرق الجملة الأولى بضع ثوانٍ ريثما يبدأ فصيح."
+
+msgid "Fasih could not be made available to other programs: {error}"
+msgstr "تعذّر إتاحة فصيح للبرامج الأخرى: {error}"

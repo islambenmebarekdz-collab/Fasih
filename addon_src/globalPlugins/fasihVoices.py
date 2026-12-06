@@ -887,6 +887,20 @@ def _trainer():
 	return mod
 
 
+def _sapi():
+	"""Fasih in other programs (sapi/fasih_sapi_setup.py in the add-on), loaded when first used."""
+	import importlib.util
+	import sys
+	mod = sys.modules.get("fasih_sapi_setup")
+	if mod is None:
+		path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sapi", "fasih_sapi_setup.py")
+		spec = importlib.util.spec_from_file_location("fasih_sapi_setup", path)
+		mod = importlib.util.module_from_spec(spec)
+		sys.modules["fasih_sapi_setup"] = mod
+		spec.loader.exec_module(mod)
+	return mod
+
+
 def _catalogue():
 	"""The voice catalogue, cached for the time it says (shared with RHVoice Voice Manager's cache)."""
 	folder = Path(globalVars.appArgs.configPath, "RHVoice-config", "packages")
@@ -1619,6 +1633,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onTrainer, item)
 		item = self.menu.Append(wx.ID_ANY, _("&Install a voice from a file..."), _("Install a voice pack (.zip), official or not"))
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onInstallFile, item)
+		self.sapiItem = self.menu.AppendCheckItem(wx.ID_ANY, _("Fasih voices in &other programs (SAPI5)"),
+			_("Lets JAWS, book readers and other programs that use Windows voices speak with Fasih"))
+		try:
+			self.sapiItem.Check(_sapi().enabled())
+		except Exception:
+			log.error("Fasih: SAPI5 state", exc_info=True)
+		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, self.onSapi, self.sapiItem)
 		self.menu.AppendSeparator()
 		item = self.menu.Append(wx.ID_ANY, _("Check for &updates..."), _("See whether a newer Fasih or newer voices are available"))
 		gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU, lambda e: self.updater.check(manual=True), item)
@@ -1633,6 +1654,90 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		wx.CallLater(6000, self._movedVoiceNotice)
 		wx.CallLater(20000, self.updater.maybe_auto)
 		wx.CallLater(15000, self._trainerMonitor)
+		wx.CallLater(10000, lambda: threading.Thread(target=self._sapiRefresh, daemon=True).start())
+
+	def _sapiRefresh(self):
+		"""The SAPI5 voices follow this add-on: new DLLs, paths and voice list after an update or a voice install."""
+		try:
+			_sapi().refresh()
+		except Exception:
+			log.error("Fasih: SAPI5 refresh", exc_info=True)
+
+	def onSapi(self, evt=None):
+		mod = _sapi()
+		if not self.sapiItem.IsChecked():
+			self._sapiOff(mod)
+			return
+		self.sapiItem.Check(False)          # checked again once it works
+		if not mod.machine_ready() and messageBox(
+				_("Fasih's voices will be listed among Windows' voices (SAPI5), for JAWS, book readers and other programs. They speak "
+				  "through this add-on, with your Fasih settings and dictionary, and follow its updates.\n\n"
+				  "Windows will ask once for administrator permission, to register them. Continue?"),
+				_("Fasih in other programs"), wx.YES_NO | wx.ICON_QUESTION) != wx.YES:
+			return
+		progress = wx.ProgressDialog(_("Fasih in other programs"), _("Setting up..."), maximum=100, parent=gui.mainFrame,
+			style=wx.PD_APP_MODAL | wx.PD_AUTO_HIDE | wx.PD_CAN_ABORT)
+		state = {"cancel": False}
+
+		def report(done, total):
+			def upd():
+				keep, _skip = progress.Update(min(99, done * 100 // max(total, 1)), _("Downloading Python ({done} of {total} MB)...").format(
+					done=done >> 20, total=total >> 20))
+				if not keep:
+					state["cancel"] = True
+			wx.CallAfter(upd)
+
+		def work():
+			try:
+				mod.get_python(report, lambda: state["cancel"])
+				wx.CallAfter(progress.Update, 99, _("Waiting for administrator permission..."))
+				if not mod.machine_ready() and not mod.run_elevated(True):
+					raise RuntimeError(_("Windows did not give the permission, or registering failed."))
+				wx.CallAfter(progress.Update, 99, _("Checking that Fasih speaks..."))
+				mod.copy_dlls()
+				mod.write_settings(True)
+				voices = mod.write_voices()
+				err = mod.test_host()
+				if err:
+					raise RuntimeError(err)
+				wx.CallAfter(done, None, voices)
+			except KeyboardInterrupt:
+				wx.CallAfter(done, "", [])
+			except Exception as e:
+				log.error("Fasih: SAPI5 setup", exc_info=True)
+				wx.CallAfter(done, str(e), [])
+
+		def done(err, voices):
+			progress.Destroy()
+			if err is None:
+				self.sapiItem.Check(True)
+				messageBox(_("Fasih's voices are now available in other programs: {voices}.\nPrograms that are already open must be "
+					"restarted to see them. The first sentence can take a few seconds, while Fasih starts.").format(
+					voices=", ".join("Fasih " + v[0] for v in voices)), _("Fasih in other programs"), wx.OK | wx.ICON_INFORMATION)
+			elif err:
+				messageBox(_("Fasih could not be made available to other programs: {error}").format(error=err), _("Error"), wx.OK | wx.ICON_ERROR)
+
+		threading.Thread(target=work, daemon=True).start()
+
+	def _sapiOff(self, mod):
+		try:
+			mod.write_settings(False)        # hidden at once, without administrator rights
+		except Exception:
+			log.error("Fasih: SAPI5 off", exc_info=True)
+		if messageBox(_("Fasih's voices are hidden from other programs. Turning them on again will be instant.\n\n"
+				"Also remove them from Windows completely? Windows will ask for administrator permission."),
+				_("Fasih in other programs"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) != wx.YES:
+			return
+
+		def work():
+			ok = mod.run_elevated(False)
+			if ok:
+				mod.remove_user_part()
+				shutil.rmtree(mod.SHARED, ignore_errors=True)      # a DLL still loaded by a program stays until it closes
+			wx.CallAfter(messageBox, _("Fasih was removed from Windows' voices.") if ok else
+				_("Fasih could not be removed from Windows' voices (no administrator permission). They stay hidden."),
+				_("Fasih in other programs"), wx.OK | (wx.ICON_INFORMATION if ok else wx.ICON_WARNING))
+		threading.Thread(target=work, daemon=True).start()
 
 	def _trainerMonitor(self):
 		"""Voices being trained when NVDA starts: keep the computer awake and say when they are ready."""
