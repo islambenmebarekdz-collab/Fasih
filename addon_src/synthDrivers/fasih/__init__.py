@@ -1431,6 +1431,11 @@ class SynthDriver(SynthDriver):
                     # otherwise, and for Arabic, the script decides as before
                     latin[0] = self._voice_for_language(item.lang) or secondary
                     continue
+                if isinstance(item, str) and not char_mode and cur[1] and isinstance(cur[1][-1], str) \
+                        and cur[1][-1][-1:].strip() and item[:1].strip():
+                    # 2.1: NVDA sends a name, a role and a position as separate pieces; joined with nothing in
+                    # between, "Fasih.nvda-addon" and "1 of 4249" became "addonone of"
+                    cur[1][-1] += " "
                 if isinstance(item, str) and not char_mode and (len(item) > 300 or len(_sentences(item)) > 1):
                     # a long text (say all, a whole page) is prepared and spoken sentence
                     # group by sentence group: speech starts after the first one, and a

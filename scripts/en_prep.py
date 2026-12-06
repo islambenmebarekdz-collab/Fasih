@@ -97,7 +97,12 @@ def say_address(s):
 
 def _ext(e):
     e = e.lower()
-    return e if e in EXT_WORD else _spell(e)
+    if e in EXT_WORD:
+        return e
+    if "-" in e:
+        # nvda-addon: each part on its own (N V D A addon), not one long spelling
+        return " ".join(_ext(x) for x in e.split("-") if x)
+    return _spell(e) if len(e) <= 4 else e      # pdf, docx: spelled; longer ones are words (addon, sqlite)
 
 
 KEYS = {"ctrl": "Control", "control": "Control", "alt": "Alt", "shift": "Shift", "del": "Delete", "delete": "Delete",
