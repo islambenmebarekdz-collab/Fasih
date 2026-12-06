@@ -26,6 +26,8 @@ import time
 import types
 
 RATE_OUT = 24000
+# settings that rewrite the voice files: NVDA's Fasih applies them, the host only reads the files
+QUALITY = ("clarity", "breathiness", "sharpening", "consonantRepair", "modulationPostfilter")
 ADDON = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.environ.get("FASIH_NVDA_CONFIG") or os.path.dirname(os.path.dirname(ADDON))
 IDLE_EXIT = float(os.environ.get("FASIH_SAPI_IDLE", "300"))   # seconds without a request: the host exits (restarted on demand)
@@ -184,6 +186,7 @@ class _WavePlayer:
 				import audioop
 				data, self.state = audioop.ratecv(bytes(data), 2, 1, self.rate, RATE_OUT, self.state)
 			if _host.live():
+				_host.audio += len(data)
 				send(b"A", bytes(data))
 		if onDone:
 			onDone()
@@ -247,6 +250,8 @@ class Host:
 		self.current = None          # id of the request being spoken
 		self.last = time.time()
 		self.synth = None
+		self.audio = 0
+		self.request = None
 
 	def live(self):
 		return self.current is not None
@@ -261,12 +266,22 @@ class Host:
 		sys.modules["synthDriverHandler"].synthIndexReached.handler = lambda synth=None, index=None, **k: (
 			self.live() and send(b"M", struct.pack("<i", int(index))))
 		self.fasih = fasih
+		# The voice files belong to NVDA's Fasih: the host never rewrites them (NVDA may have them open, and rewriting
+		# a voice while an engine uses it silenced it). Only a pack installed since NVDA last ran, which has no
+		# voice.data yet, gets one.
+		original = fasih._apply_quality
+
+		def apply_missing(st, packs_only=False):
+			missing = any(p and not os.path.isfile(os.path.join(vd, "24000", "voice.data"))
+				for _n, vd, _v2, p in fasih._voice_dirs())
+			return original(st, packs_only=True) if missing else False
+		fasih._apply_quality = apply_missing
 		self.synth = fasih.SynthDriver()
 		# the user's own Fasih options from NVDA (secondary voice, diacritizer, emojis, case endings...); rate, volume and the
 		# voice come from the SAPI5 program
 		settings = _nvda_ini_settings()
 		for k, v in settings.items():
-			if k in ("voice", "rate", "volume") or not hasattr(self.synth, "_set_" + k):
+			if k in QUALITY or k in ("voice", "rate", "volume") or not hasattr(self.synth, "_set_" + k):
 				continue
 			try:
 				val = {"True": True, "False": False}.get(v, v)
@@ -291,6 +306,10 @@ class Host:
 			with self.lock:
 				if self.current == rid:
 					self.current = None
+					req = self.request or {}
+					text = "".join(x for x in req.get("items", []) if isinstance(x, str))
+					if not self.audio and text.strip() and not req.get("cancelled"):
+						_log("no sound: voice %r, %d characters: %r" % (req.get("voice"), len(text), text[:200]))
 					send(b"D", struct.pack("<i", rid))
 		return done
 
@@ -314,6 +333,8 @@ class Host:
 		rid = int(req.get("id", 0))
 		with self.lock:
 			self.current = rid
+			self.audio = 0
+			self.request = req
 		s.speak(seq)
 		self.queue().put(self.fence(rid))
 
@@ -321,6 +342,8 @@ class Host:
 		with self.lock:
 			rid = self.current
 		if rid is not None:
+			if self.request:
+				self.request["cancelled"] = True
 			self.synth.cancel()
 			self.queue().put(self.fence(rid))
 

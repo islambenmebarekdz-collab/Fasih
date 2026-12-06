@@ -1331,7 +1331,14 @@ class SynthDriver(SynthDriver):
                         items[i] = re.sub("^(\\s*)\u0671", "\\1\u0627", x)
                         break
                 conv = SsmlConverter(self, langs.get(voice, "ar"))
-                task = SpeakText(self.__lib, self.__tts_engine, conv.convertToXml(items), cancel, self.__player)
+                ssml = conv.convertToXml(items)
+                if langs.get(voice, "").upper().endswith("_EN"):
+                    # a bilingual voice: with xml:lang="ar-EN" (or "ar") the engine hands Latin text to the
+                    # Arabic or English language instead of the voice's own ArabicEnglish one, and with an
+                    # English language installed it said nothing for English (and could hang). Without a
+                    # language, the voice's language reads both scripts.
+                    ssml = re.sub(r'(<speak\b[^>]*?)\s+xml:lang="[^"]*"', r"\1", ssml, count=1)
+                task = SpeakText(self.__lib, self.__tts_engine, ssml, cancel, self.__player)
                 task.final = final
                 task.set_voice_profile(voice)
                 task.set_rate(rate)
