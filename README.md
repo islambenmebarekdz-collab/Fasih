@@ -62,9 +62,12 @@ To handle several voices at once, check them with Space: Install, Remove and Sav
 **Fasih > Fasih voices in other programs (SAPI5)** puts Fasih's voices among Windows' voices, for JAWS, Balabolka and other book readers, and anything else that speaks with Windows voices, 64-bit or 32-bit. I didn't want a second Fasih to keep up to date, so they speak through the add-on itself: the same reading, your settings and your pronunciation dictionary, and every update of the add-on, or voice you install or remove, reaches the other programs at the next NVDA start. Windows asks once for administrator permission to register them; after that, turning them off and on is instant. The first time it downloads python.org's small Python (11 MB) unless the trainer already brought one, and the first sentence in a program takes a few seconds while Fasih starts.
 
 
-## Fasih on Apple devices
+## Fasih on iPhone, iPad, Mac and Android
 
-Abdulmajeed Almarzoqi ported Fasih to iPhone, iPad and Mac, as a system voice for VoiceOver and Read & Speak, with the same engine, voices, text processing and Rawi and Barq diacritization. It is the official Fasih for Apple devices, free and open source: [Fasih: Arabic Voices on the App Store](https://apps.apple.com/app/id6839130639), source at [github.com/AbdulmajeedAlmarzoqi/fasih-apple](https://github.com/AbdulmajeedAlmarzoqi/fasih-apple).
+Fasih has been ported to other systems by others, with my blessing; I have no part in making or maintaining these versions, so questions and problems about them go to their authors.
+
+- **iPhone, iPad and Mac**: Abdulmajeed Almarzoqi's port works as a system voice for VoiceOver and Read & Speak, with the same engine, voices, text processing and Rawi and Barq diacritization. It is free and open source: [Fasih: Arabic Voices on the App Store](https://apps.apple.com/app/id6839130639), source at [github.com/AbdulmajeedAlmarzoqi/fasih-apple](https://github.com/AbdulmajeedAlmarzoqi/fasih-apple).
+- **Android**: PlanetBlindTech's port, at [github.com/PlanetBlindTech/fasih-Android](https://github.com/PlanetBlindTech/fasih-Android).
 ## Train your own voice
 
 **Fasih > Train a voice** makes a new Fasih voice from recordings of one speaker, on your own computer, the same way I make Fasih's voices. A few explained steps ask for the language (Arabic, English, French, or Arabic and English in one bilingual voice), the quality (compact: two hours of recordings or more; premium: five or more), the speaker's gender and the recordings. You can give it a folder, a zip file or the files themselves, and it finds out by itself which text belongs to which recording, from a metadata.csv or any table of names and texts, a JSON file, a text file next to each recording, or a numbered list of sentences. Arabic texts without harakat can be diacritized with Rawi and Barq first. You name the voice in Latin letters and in Arabic, and it records a sample of itself saying its name.
