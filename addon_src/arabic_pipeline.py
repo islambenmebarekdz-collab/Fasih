@@ -12,6 +12,7 @@ Any failure falls back to the text so far, so speech never stops.
 """
 import os
 import re
+import unicodedata
 import threading
 
 _AR = re.compile(r"[؀-ۿ]")
@@ -221,6 +222,7 @@ def process(text, diacritize=True, is_cancelled=None):
     text = re.sub("[\ue000-\uf8ff]", "", text)
     if not text.strip():
         return text
+    text = _fold_digits(text)
     if _INVISIBLE.search(text) or _TATWEEL in text:
         new = _clean_invisible(text)
         if new != text and not new.strip():
@@ -290,9 +292,46 @@ _BAD_ZH = re.compile("(?<=[\u0627\u0671])[\u0698\u06A8]|[\u0698\u06A8](?=\u0651)
 _WASL_AFTER_PAUSE = re.compile("(^|[.!?\u061F:\u061B\u060C,;\n\"'\u00AB\u00BB()\\[\\]{}\u2013\u2014\u2026-])(\\s*)\u0671")
 
 
+# 2.1.1: digits written in other forms (fullwidth ０, superscript ⁰, subscript ₀, mathematical 𝟎, circled ⓪) were not
+# read as numbers and reached the engine as they were; the Arabic language has no rules for digits, and a 0 could
+# freeze RHVoice (found by Abdulmajeed Almarzoqi in the Apple version). They become ordinary digits first, and any
+# digit or number sign still left when the text goes to the engine is spoken as a word, never passed on.
+_DIGIT_WORDS = ("صفر", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة")
+_FRACTION_WORDS = {"½": "نصف", "¼": "ربع", "¾": "ثلاثة أرباع", "⅓": "ثلث", "⅔": "ثلثان", "⅛": "ثمن"}
+
+
+def _fold_digits(text):
+    if text.isascii():
+        return text
+    out = []
+    for ch in text:
+        if "\u2150" <= ch <= "\u218b" and ch not in _FRACTION_WORDS:
+            out.append(unicodedata.normalize("NFKC", ch).replace("\u2044", "/"))   # Ⅻ -> XII, ⅕ -> 1/5
+        elif ch in _FRACTION_WORDS and not (out and (out[-1].isdigit() or out[-1] == " ")) and not text.strip() != ch:
+            out.append(_FRACTION_WORDS[ch])          # a fraction on its own (3½ is left to the number reader)
+        elif ch.isdigit() and not ("0" <= ch <= "9" or "\u0660" <= ch <= "\u0669" or "\u06f0" <= ch <= "\u06f9"):
+            d = unicodedata.digit(ch, None)
+            out.append(str(d) if d is not None else ch)
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _numbers_to_words(s):
+    def word(m):
+        ch = m.group(0)
+        if ch in _FRACTION_WORDS:
+            return " %s " % _FRACTION_WORDS[ch]
+        d = unicodedata.digit(ch, None)
+        return " %s " % _DIGIT_WORDS[d] if d is not None else " "
+    return re.sub(r"[^\W_]", lambda m: word(m) if unicodedata.numeric(m.group(0), None) is not None else m.group(0), s) \
+        if any(unicodedata.numeric(c, None) is not None for c in s) else s
+
+
 def _engine_safe(s):
     if not s:
         return s
+    s = _numbers_to_words(s)
     s = _WASL_AFTER_PAUSE.sub(lambda m: m.group(1) + m.group(2) + "\u0627", s)
     s = _BAD_WASL.sub("\u0627", s.translate(_RARE))
     return _BAD_ZH.sub(lambda m: "\u062C" if m.group(0) == "\u0698" else "\u06AF", s)

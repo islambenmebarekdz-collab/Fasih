@@ -2,6 +2,7 @@
 
 ## 2.1.1
 
+- **Digits in other forms**: fullwidth (０), superscript (⁰), subscript (₀), mathematical (𝟎) and circled (⓪) digits are now read as numbers, a fraction such as ½ or ⅕ on its own is read as a word, and «3½» is «ثلاثة ونصف». They used to reach the speech engine as they were, which has no rules for them; with a 0, that could make it freeze (thanks to Abdulmajeed, who found it in the Apple version).
 - **Two of something, as WhatsApp writes it**: «2 رسالتان», «2 ساعتين» or «2 ملفين», where the noun is already a dual, is now read «رسالتان», «ساعتين», «ملفين», instead of being made dual a second time («رسالتانان»). «2 رسالة» is still read «رسالتان», and «1 رسالة واحدة» no longer says «واحدة» twice.
 
 ## 2.1

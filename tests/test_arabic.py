@@ -97,7 +97,7 @@ check("split tashkeel stays Arabic", ns["_split_by_script"]("مَرْحَبًا"
 
 # invisible characters and stray marks on alif
 _aps = open(os.path.join(REPO, "addon_src", "arabic_pipeline.py"), encoding="utf-8").read()
-_apn = {"re": re}; exec(_aps[_aps.index("_INVISIBLE ="):_aps.index("def _tanween_post")], _apn)
+_apn = {"re": re, "unicodedata": unicodedata}; exec(_aps[_aps.index("_INVISIBLE ="):_aps.index("def _tanween_post")], _apn)
 check("ZWNJ and direction marks removed", _apn["_INVISIBLE"].sub("", "مر\u200cحبا\u200f \u200dكتاب"), "مرحبا كتاب")
 check("haraka on bare alif dropped", _apn["_alif_marks"]("اُكْتُبْ مَاْ"), "اكْتُبْ مَا")
 check("haraka on madda dropped", _apn["_alif_marks"]("آَمَنَ"), "آمَنَ")
@@ -179,7 +179,7 @@ for _v in sorted(os.listdir(os.path.join(REPO, "voices"))):
         check(_v + " repair patch applies", repr(e), "ok")
 
 # Latin text read by the Arabic voice when no other voice is installed
-_lat = {"re": re}; exec(_aps[_aps.index("# ---------------------------------------------------------------- Latin text without"):], _lat)
+_lat = {"re": re, "unicodedata": unicodedata}; exec(_aps[_aps.index("# ---------------------------------------------------------------- Latin text without"):], _lat)
 check("Latin fallback: a word is spoken", _lat["latin_to_arabic"]("Hello"), "هِلُو")
 check("Latin fallback: acronym spelled", _lat["latin_to_arabic"]("NVDA"), "إِن ڤِي دِي إِيه")
 check("Latin fallback: digits kept", _lat["latin_to_arabic"]("file 2"), "فِيلْ 2")
@@ -275,7 +275,7 @@ check("textnorm emoji selector dropped", "\uFE0F" in _tn.normalize("أحبك \u2
 check("no shadda on mi'a", _tsn["_restore_hamza"]("مئة", "مِئَّةُ"), "مِئَةُ")
 _ap2 = open(os.path.join(REPO, "addon_src", "arabic_pipeline.py"), encoding="utf-8").read()
 _k = "return _engine_safe(s).translate(_PUNCT) if s else s"
-_apn2 = {"re": re}; exec(_ap2[_ap2.index("_PUNCT ="):_ap2.index(_k) + len(_k)], _apn2)
+_apn2 = {"re": re, "unicodedata": unicodedata}; exec(_ap2[_ap2.index("_PUNCT ="):_ap2.index(_k) + len(_k)], _apn2)
 check("engine thread uses the standard number format", "_use_c_numbers_in_this_thread()\n        while True" in _drv and "with _CNumbers():" in _drv, True)
 check("Arabic question mark reaches the engine as ?", _apn2["_engine_punct"]("هل ذهبت؟ نعم؛ ثم"), "هل ذهبت? نعم; ثم")
 check("no wasl after a bare letter reaches the engine", _apn2["_engine_punct"]("تركنا پٱلجبوب"), "تركنا پالجبوب")
@@ -363,7 +363,7 @@ for _t, _w in [("الفصل 3", "الفصل الثالث"), ("الصفحة 12", 
     check("ordinal: " + _t, _atn.normalize(_t), _w)
 
 # 2.1: the learned pause model
-_pz = {"re": re, "os": os, "__file__": os.path.join(REPO, "addon_src", "arabic_pipeline.py"), "options": {}, "_MARKS_RE": re.compile("[\u064b-\u0652]")}
+_pz = {"re": re, "unicodedata": unicodedata, "os": os, "__file__": os.path.join(REPO, "addon_src", "arabic_pipeline.py"), "options": {}, "_MARKS_RE": re.compile("[\u064b-\u0652]")}
 exec(_ap3[_ap3.index("_BREAK_WORDS ="):_ap3.index("# ---------------------------------------------------------------- Qur'an")], _pz)
 check("pause model loads", bool(_pz["_pause_model"]()), True)
 check("pause before وقال in a long sentence", "المعدية\u060c وقال" in _pz["_phrase_breaks"]("أعلنت وزارة الصحة اليوم عن إطلاق حملة وطنية جديدة للتطعيم ضد الأمراض المعدية وقال الوزير إن الحملة ستشمل جميع المحافظات خلال الأشهر المقبلة"), True)
@@ -400,7 +400,7 @@ for _src, _want in {
 'الساعة 12:05': 'الساعة الثانية عشرة وخمس دقائق ظهرا',
 '13:45': 'الساعة الثانية إلا ربعا مساء',
 '1 رسالة جديدة': 'رسالة واحدة جديدة',
-'2 رسالتان': 'رسالتان', '2 رسالتانان': 'رسالتانان', 'منذ 2 ساعتين': 'منذ ساعتين', '2 كتابان': 'كتابان', '2 ملفين': 'ملفين', '1 رسالة واحدة': 'رسالة واحدة', '2 عنوان': 'عنوانان', '2 ملف': 'ملفان',
+'2 رسالتان': 'رسالتان', '3½': 'ثلاثة ونصف', '2¼ ساعة': 'اثنان وربع ساعة', '2 رسالتانان': 'رسالتانان', 'منذ 2 ساعتين': 'منذ ساعتين', '2 كتابان': 'كتابان', '2 ملفين': 'ملفين', '1 رسالة واحدة': 'رسالة واحدة', '2 عنوان': 'عنوانان', '2 ملف': 'ملفان',
 'منذ 2 ساعة': 'منذ ساعتين',
 'منذ 1 يوم': 'منذ يوم واحد',
 '2 رسائل': 'رسالتان',
@@ -421,7 +421,7 @@ for _src, _want in {
     check("textnorm " + _src, _tn.normalize(_src), _want)
 # a wasl alif at the start of speech or after a pause is spoken (الله أكبر, «قال: الله»); inside a sentence it stays silent
 _ap_src = open(os.path.join(REPO, "addon_src", "arabic_pipeline.py"), encoding="utf-8").read()
-_i = _ap_src.index("_WASL_AFTER_PAUSE ="); _ns = {"re": re}
+_i = _ap_src.index("_WASL_AFTER_PAUSE ="); _ns = {"re": re, "unicodedata": unicodedata}
 exec(_ap_src[_i:_ap_src.index("\n", _i)], _ns)
 for _src, _want in {"ٱللَّه أَكبر": "اللَّه أَكبر", "قَال: ٱللَّه": "قَال: اللَّه", "«ٱللَّه»": "«اللَّه»", "بِسْمِ ٱللَّه": "بِسْمِ ٱللَّه"}.items():
     check("wasl after a pause: " + _src, _ns["_WASL_AFTER_PAUSE"].sub(lambda m: m.group(1) + m.group(2) + "\u0627", _src), _want)
