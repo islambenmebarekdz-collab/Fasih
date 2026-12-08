@@ -275,6 +275,12 @@ msgstr "مرشّح التعديل (صوت أكثر حيوية وأقل كتما�
 msgid "Arabic: Fasih voices"
 msgstr "العربية: أصوات فصيح"
 
+msgid "English: Fasih voices"
+msgstr "الإنجليزية: أصوات فصيح"
+
+msgid "French: Fasih voices"
+msgstr "الفرنسية: أصوات فصيح"
+
 msgid "female"
 msgstr "نسائي"
 

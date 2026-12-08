@@ -77,7 +77,8 @@ for name in sorted(os.listdir(os.path.join(REPO, "voices"))):
     if rec is None or rec["sha256"] != sha:
         rec = REG[name] = {"version": VER, "sha256": sha}
     ar, gender, desc = INFO.get(name, (name, "male", ""))
-    voices.append({"id": name.lower(), "name": name, "name_ar": ar, "gender": gender, "description": desc, "quality": "compact",
+    lang = dict(l.strip().split("=", 1) for l in open(os.path.join(src, "voice.info"), encoding="utf-8") if "=" in l).get("language", "Arabic")
+    voices.append({"id": name.lower(), "name": name, "name_ar": ar, "gender": gender, "description": desc, "quality": "compact", "language": lang,
                    "version": rec["version"], "dataUrl": BASE + os.path.basename(zpath),
                    "dataMd5": base64.b64encode(hashlib.md5(data).digest()).decode(), "size": len(data)})
     # voices newer than the add-on's bundled samples get an online one, uploaded next to the packs
@@ -156,7 +157,7 @@ for src in [x for x in os.environ.get("FASIH_PREMIUM", "").split(os.pathsep) if 
     if os.path.exists(os.path.join(src, "about.txt")):
         about = dict(l.rstrip("\n").split("=", 1) for l in open(os.path.join(src, "about.txt"), encoding="utf-8") if "=" in l)
     voices.append({"id": slug, "name": name, "name_ar": about.get("name_ar", name), "gender": info.get("gender", "male"),
-                   "description": about.get("description", "Premium concatenative voice."), "quality": "premium",
+                   "description": about.get("description", "Premium concatenative voice."), "quality": "premium", "language": info.get("language", "Arabic"),
                    "version": rec["version"], "dataUrl": BASE + os.path.basename(zpath),
                    "dataMd5": base64.b64encode(hashlib.md5(data).digest()).decode(), "size": len(data)})
     smp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "samples_online", name + ".wav")

@@ -71,6 +71,7 @@
    "description": "English voice for reading English text (choose it as Fasih's English voice instead of BDL), trained on speech from OpenEVV's Adult Male 1. Its voice data is IBM's (Embedded ViaVoice), not covered by Fasih's licence: personal, non-commercial use only; see the NOTICE in the pack.",
    "gender": "male",
    "id": "evan",
+   "language": "English",
    "name": "Evan",
    "name_ar": "\u0625\u064a\u0641\u0627\u0646",
    "quality": "compact",

@@ -236,6 +236,14 @@ check("sample shipped (or online) for each pack voice", all(os.path.isfile(os.pa
 check("sample found for a Fasih voice", bool(_fv["_sample"](_vb)), True)
 _vb2 = _fv["FasihVoiceBundle"].__new__(_fv["FasihVoiceBundle"]); _vb2._voice = {"name": "Haytham", "sampleUrl": "https://github.com/riadassoum/Fasih/releases/download/voices/Fasih-sample-Haytham.wav"}
 check("online sample used when none is bundled", _fv["_sample"](_vb2), _vb2._voice["sampleUrl"])
+# the download window lists Fasih's voices under their own language: its English and French voices are not under Arabic
+_g = _fv["_fasih_groups"]([{"name": "Nour"}, {"name": "Bassam", "language": "ArabicEnglish"}, {"name": "Gilles Premium", "language": "French"},
+                           {"name": "Arthur", "language": "EnglishGB"}, {"name": "Evan", "language": "English"}, {"name": "Sami", "language": "Arabic"}])
+check("Fasih voices by language: Arabic first, then English, then French", [g["lang2code"] for g in _g], ["ar", "en", "fr"])
+check("Fasih voices by language: no language means Arabic, bilingual voices are Arabic", [v["name"] for v in _g[0]["voices"]], ["Nour", "Bassam", "Sami"])
+check("Fasih voices by language: British and American English together", [v["name"] for v in _g[1]["voices"]], ["Arthur", "Evan"])
+check("Fasih voices by language: every group is Fasih's", all(g["fasih"] for g in _g), True)
+check("Fasih voices by language: a list without languages is all Arabic, as before", [g["lang2code"] for g in _fv["_fasih_groups"]([{"name": "Nour"}])], ["ar"])
 for _m, _v in _stubs.items():
     if _v is None: sys.modules.pop(_m, None)
     else: sys.modules[_m] = _v

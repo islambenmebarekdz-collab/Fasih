@@ -60,6 +60,19 @@ LANG_LABELS = {
 	"sr": _("Serbian"), "tk": _("Turkmen"), "tn": _("Setswana"), "tr": _("Turkish"), "tt": _("Tatar"),
 	"uk": _("Ukrainian"), "uz": _("Uzbek"), "vi": _("Vietnamese"),
 }
+# Fasih's own voices, listed under their language: its English and French voices are found under English and French
+FASIH_GROUPS = (("ar", _("Arabic: Fasih voices")), ("en", _("English: Fasih voices")), ("fr", _("French: Fasih voices")))
+
+
+def _fasih_groups(voices):
+	"""voices.json's voices as languages of the download window, Arabic first. Bilingual voices (ArabicEnglish)
+	are Arabic, and so is a voice without a language (voices.json from before 2.2)."""
+	found = {}
+	for v in voices:
+		lang = str(v.get("language") or "Arabic")
+		code = "en" if lang.startswith("English") else "fr" if lang.startswith("French") else "ar"
+		found.setdefault(code, []).append(v)
+	return [{"lang2code": code, "name": label, "fasih": True, "voices": found[code]} for code, label in FASIH_GROUPS if code in found]
 
 
 def _size(n):
@@ -531,7 +544,7 @@ class VoicesDialog(wx.Dialog):
 			defIndex = next((i for i, l in enumerate(langs) if l.get("lang2code") == "en"), 0)
 		sizer = wx.BoxSizer(wx.VERTICAL)
 		sizer.Add(wx.StaticText(self, label=_("&Language:")), flag=wx.LEFT | wx.TOP, border=8)
-		self.langChoice = wx.Choice(self, choices=[(_("Arabic: Fasih voices") if l.get("fasih") else LANG_LABELS.get(l.get("lang2code"), l.get("name", "?"))) for l in langs])
+		self.langChoice = wx.Choice(self, choices=[(l["name"] if l.get("fasih") else LANG_LABELS.get(l.get("lang2code"), l.get("name", "?"))) for l in langs])
 		self.langChoice.SetSelection(defIndex)
 		self.langChoice.Bind(wx.EVT_CHOICE, lambda e: self.refresh())
 		sizer.Add(self.langChoice, flag=wx.EXPAND | wx.ALL, border=8)
@@ -1808,7 +1821,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			try:
 				fv = requests.get(FASIH_URL, timeout=TIMEOUT).json()
 				if fv.get("voices"):
-					langs.append({"lang2code": "ar", "name": "Arabic (Fasih)", "fasih": True, "voices": fv["voices"]})
+					langs += _fasih_groups(fv["voices"])
 			except Exception:
 				log.error("Fasih: Fasih voice list unavailable", exc_info=True)
 			try:
